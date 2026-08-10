@@ -232,7 +232,7 @@
     {
       "name": "星光演唱会（自动券版）",
       "entry": "Entry_StarConcert",
-      "doc": "使用游戏自带自动券开启内置自动演出，不执行maa精密打歌，遇到活动曲点击取消退出。面向平板有线ADB出差场景",
+      "doc": "使用游戏自带自动券开启内置自动演出，不执行maa精密打歌，遇到活动曲点击取消退出。面向平板有线ADB出差场景。增量扩展：新增使用自动券开关（关闭=大光球优化版maa打歌流程，开启=自动券版流程）、活动曲单独编队能力（活动曲使用'活动曲使用的编队'option 独立配置编队）",
       "pipeline_override": {
         "for_end_after_concert_1": {
           "next": "Flag_星光演唱会"
@@ -246,7 +246,7 @@
         },
         "确认歌曲_星光ver": {
           "next": [
-            "Feat_难度调整"
+            "曲目类型分流"
           ]
         },
         "Feat_难度调整_End": {
@@ -261,12 +261,12 @@
         },
         "Feat_BP调整_End": {
           "next": [
-            "自动券版_检查自动"
+            "非活动曲_开关分流"
           ]
         },
         "Flag_开始演唱会_next": {
           "next": [
-            "自动券版_检查自动"
+            "非活动曲_开关分流"
           ]
         },
         "彩歌需要数据下载_好的": {
@@ -366,11 +366,189 @@
             "for_end_after_concert_1",
             "for_end_after_concert_2"
           ]
+        },
+        "曲目类型分流": {
+          "doc": "编队调整前通过自动按钮存在性识别活动曲/非活动曲，next前部为非活动曲特征识别，末尾为活动曲兜底分支",
+          "next": [
+            "非活动曲_自动按钮亮",
+            "非活动曲_自动按钮暗",
+            "活动曲_分流命中"
+          ]
+        },
+        "非活动曲_自动按钮亮": {
+          "doc": "检测到亮的自动按钮（ON状态），说明当前为非活动曲且自动已开启，仅识别曲目类型不点击自动按钮",
+          "roi": [504, 602, 105, 85],
+          "recognition": "TemplateMatch",
+          "template": ["Concert/星光演唱会_自动_亮.png"],
+          "threshold": 0.7,
+          "next": "非活动曲_分流命中"
+        },
+        "非活动曲_自动按钮暗": {
+          "doc": "检测到暗的自动按钮（OFF状态），说明当前为非活动曲且自动未开启，仅识别曲目类型不点击自动按钮",
+          "roi": [504, 602, 105, 85],
+          "recognition": "TemplateMatch",
+          "template": ["Concert/星光演唱会_自动_暗.png"],
+          "threshold": 0.7,
+          "next": "非活动曲_分流命中"
+        },
+        "非活动曲_分流命中": {
+          "doc": "非活动曲分流命中汇聚点，进入非活动曲编队调整流程（使用'调整使用的编队'option）",
+          "recognition": "DirectHit",
+          "next": "Feat_难度调整"
+        },
+        "活动曲_分流命中": {
+          "doc": "活动曲分流命中兜底分支，DirectHit必定成功。当亮/暗模板均识别失败时（说明自动按钮不存在即活动曲）由此分支命中，进入活动曲编队调整流程（使用'活动曲使用的编队'option）",
+          "recognition": "DirectHit",
+          "next": "Feat_活动曲编队调整"
+        },
+        "Feat_活动曲编队调整": {
+          "doc": "活动曲编队调整入口，复用原版Feat_编队调整机制，仅节点名不同实现分支隔离。在interface中通过'活动曲使用的编队'option替换Flag_活动曲目标编队的expected",
+          "next": "调整_活动曲_回到编队01"
+        },
+        "调整_活动曲_回到编队01": {
+          "doc": "活动曲编队调整：回到编队01，复用原版调整_回到编队01的interrupt逻辑",
+          "next": "调整_活动曲_Flag_编队01",
+          "interrupt": "调整_Click左箭头"
+        },
+        "调整_活动曲_Flag_编队01": {
+          "doc": "活动曲编队调整：识别编队01，复用原版调整_Flag_编队01的roi/recognition/expected",
+          "roi": [89, 158, 269, 150],
+          "recognition": "OCR",
+          "expected": ["演唱会组队01"],
+          "next": "调整_活动曲_寻找目标编队"
+        },
+        "调整_活动曲_寻找目标编队": {
+          "doc": "活动曲编队调整：寻找目标编队，复用原版调整_寻找目标编队的interrupt逻辑",
+          "next": "Flag_活动曲目标编队",
+          "interrupt": "调整_Click右箭头"
+        },
+        "Flag_活动曲目标编队": {
+          "doc": "活动曲目标编队识别，复用原版Flag_目标编队的roi/recognition/expected，但expected由'活动曲使用的编队'option覆盖",
+          "roi": [89, 158, 269, 150],
+          "recognition": "OCR",
+          "expected": ["演唱会组队01"],
+          "next": "Feat_活动曲编队调整_End"
+        },
+        "Feat_活动曲编队调整_End": {
+          "doc": "活动曲编队调整完成汇聚点，进入活动曲难度调整",
+          "recognition": "DirectHit",
+          "next": "Feat_活动曲难度调整"
+        },
+        "Feat_活动曲难度调整": {
+          "doc": "活动曲难度调整入口，复用原版Feat_难度调整的interrupt逻辑，但next指向活动曲专属节点",
+          "next": "Flag_活动曲目标难度",
+          "interrupt": ["Back难度调整_in选组", "难度调整"]
+        },
+        "Flag_活动曲目标难度": {
+          "doc": "活动曲目标难度识别，复用原版Flag_目标难度，但next指向活动曲专属出口",
+          "roi": [46, 33, 348, 217],
+          "recognition": "TemplateMatch",
+          "template": "难度上标_简单.png",
+          "next": "Feat_活动曲难度调整_End"
+        },
+        "Feat_活动曲难度调整_End": {
+          "doc": "活动曲难度调整完成汇聚点，进入活动曲BP调整",
+          "recognition": "DirectHit",
+          "next": "Feat_活动曲BP调整"
+        },
+        "Feat_活动曲BP调整": {
+          "doc": "活动曲BP调整入口，复用原版Feat_BP调整的next列表，但指向活动曲专属节点",
+          "next": ["Flag_活动曲BP消耗icon_next", "Flag_活动曲开始演唱会_next"]
+        },
+        "Flag_活动曲BP消耗icon_next": {
+          "doc": "活动曲BP消耗icon识别，复用原版Flag_BP消耗icon_next，但next指向活动曲专属节点",
+          "roi": [563, 528, 220, 192],
+          "recognition": "OCR",
+          "expected": "BP消耗",
+          "next": "Feat_活动曲BP调整_true"
+        },
+        "Feat_活动曲BP调整_true": {
+          "doc": "活动曲BP调整true分支，复用原版Feat_BP调整_true的next列表，但指向活动曲专属节点",
+          "next": ["Flag_活动曲已在目标BP", "BP调整_活动曲BP消耗icon"]
+        },
+        "Flag_活动曲已在目标BP": {
+          "doc": "活动曲已在目标BP识别，复用原版Flag_已在目标BP，但next指向活动曲专属出口",
+          "roi": [563, 528, 220, 192],
+          "recognition": "OCR",
+          "expected": "BP消耗",
+          "next": "Feat_活动曲BP调整_End"
+        },
+        "BP调整_活动曲BP消耗icon": {
+          "doc": "活动曲BP消耗icon点击，复用原版BP调整_BP消耗icon，但next指向活动曲专属出口",
+          "roi": [563, 528, 220, 192],
+          "recognition": "OCR",
+          "expected": "BP消耗",
+          "action": "Click",
+          "next": "Feat_活动曲BP调整_End"
+        },
+        "Flag_活动曲开始演唱会_next": {
+          "doc": "活动曲开始演唱会next识别，复用原版Flag_开始演唱会_next，但next指向活动曲专属出口",
+          "roi": [934, 580, 238, 109],
+          "recognition": "OCR",
+          "expected": "开始演唱会",
+          "next": "Feat_活动曲BP调整_End"
+        },
+        "Feat_活动曲BP调整_End": {
+          "doc": "活动曲BP调整完成汇聚点，进入活动曲开始演唱会",
+          "recognition": "DirectHit",
+          "next": "StartTheConcert_活动曲"
+        },
+        "StartTheConcert_活动曲": {
+          "doc": "活动曲开始演唱会，OCR识别'开始演唱会'并Click，next默认指向开关关闭分支（由'使用自动券'option开启case覆盖为开关开启分支）",
+          "roi": [934, 580, 238, 109],
+          "recognition": "OCR",
+          "expected": "开始演唱会",
+          "action": "Click",
+          "next": ["选择消耗通行证的数量_活动曲_开关关闭", "彩歌需要数据下载"]
+        },
+        "选择消耗通行证的数量_活动曲_开关关闭": {
+          "doc": "活动曲弹窗识别（开关关闭）：识别到选择消耗通行证的数量弹窗，点击弹窗内'开始演唱会'按钮消耗通行证后maa打歌",
+          "roi": [419, 0, 442, 136],
+          "recognition": "OCR",
+          "expected": "选择消耗通行证的数量",
+          "next": "通行证确认_开始演唱会_活动曲"
+        },
+        "通行证确认_开始演唱会_活动曲": {
+          "doc": "活动曲弹窗内'开始演唱会'按钮（开关关闭），OCR识别'开始演唱会'并Click，消耗通行证后进入maa打歌",
+          "roi": [651, 548, 240, 139],
+          "recognition": "OCR",
+          "expected": "开始演唱会",
+          "action": "Click",
+          "next": "星光演唱会打歌中_测试"
+        },
+        "选择消耗通行证的数量_活动曲_开关开启": {
+          "doc": "活动曲弹窗识别（开关开启）：识别到选择消耗通行证的数量弹窗，点击弹窗'取消'按钮退出/自动停止任务",
+          "roi": [419, 0, 442, 136],
+          "recognition": "OCR",
+          "expected": "选择消耗通行证的数量",
+          "next": "自动券版_点击取消退出"
+        },
+        "非活动曲_开关分流": {
+          "doc": "非活动曲开关分流节点，DirectHit必定成功，next由'使用自动券'option覆盖：关闭case指向StartTheConcert_非活动曲_开关关闭（maa打歌），开启case指向自动券版_检查自动（自动券版流程）",
+          "recognition": "DirectHit",
+          "next": "StartTheConcert_非活动曲_开关关闭"
+        },
+        "StartTheConcert_非活动曲_开关关闭": {
+          "doc": "非活动曲开始演唱会（开关关闭），OCR识别'开始演唱会'并Click，next分流到非活动曲误判兜底/maa打歌/彩歌数据下载",
+          "roi": [934, 580, 238, 109],
+          "recognition": "OCR",
+          "expected": "开始演唱会",
+          "action": "Click",
+          "next": ["选择消耗通行证的数量_非活动曲误判兜底", "星光演唱会打歌中_测试", "彩歌需要数据下载"]
+        },
+        "选择消耗通行证的数量_非活动曲误判兜底": {
+          "doc": "非活动曲误判为活动曲的兜底处理：开关关闭时非活动曲误判为活动曲（自动按钮未及时渲染导致分流误判），点击开始演唱会后出现弹窗，按活动曲开关关闭处理（消耗通行证maa打歌）",
+          "roi": [419, 0, 442, 136],
+          "recognition": "OCR",
+          "expected": "选择消耗通行证的数量",
+          "next": "通行证确认_开始演唱会_活动曲"
         }
       },
       "option": [
         "调整消耗的BP数",
-        "调整使用的编队"
+        "调整使用的编队",
+        "使用自动券",
+        "活动曲使用的编队"
       ]
     },
     {
@@ -1015,6 +1193,154 @@
               "expected": [
                 "演唱会组队12"
               ]
+            }
+          }
+        }
+      ],
+      "default_case": "在当前编队使用自动组队"
+    },
+    "使用自动券": {
+      "doc": "控制打歌模式在大光球优化版流程（maa打歌）与自动券版流程（自动券/点取消退出）之间切换。关闭=大光球优化版流程，开启=自动券版流程",
+      "cases": [
+        {
+          "name": "关闭",
+          "pipeline_override": {
+            "非活动曲_开关分流": {
+              "next": "StartTheConcert_非活动曲_开关关闭"
+            },
+            "StartTheConcert_活动曲": {
+              "next": ["选择消耗通行证的数量_活动曲_开关关闭", "彩歌需要数据下载"]
+            }
+          }
+        },
+        {
+          "name": "开启",
+          "pipeline_override": {
+            "非活动曲_开关分流": {
+              "next": "自动券版_检查自动"
+            },
+            "StartTheConcert_活动曲": {
+              "next": ["选择消耗通行证的数量_活动曲_开关开启", "彩歌需要数据下载"]
+            }
+          }
+        }
+      ],
+      "default_case": "关闭"
+    },
+    "活动曲使用的编队": {
+      "doc": "活动曲专属目标编队，与非活动曲的'调整使用的编队'独立配置。cases结构与'调整使用的编队'一致，但pipeline_override覆盖Flag_活动曲目标编队.expected",
+      "cases": [
+        {
+          "name": "不调整编队",
+          "pipeline_override": {
+            "Feat_活动曲编队调整": {
+              "next": ["Flag_活动曲目标编队"]
+            },
+            "Flag_活动曲目标编队": {
+              "expected": [".*"]
+            }
+          }
+        },
+        {
+          "name": "在当前编队使用自动组队",
+          "pipeline_override": {
+            "Feat_活动曲编队调整": {
+              "next": ["Feat_自动组队"]
+            },
+            "Feat_自动组队_End": {
+              "next": "Feat_活动曲编队调整_End"
+            }
+          }
+        },
+        {
+          "name": "演唱会组队01",
+          "pipeline_override": {}
+        },
+        {
+          "name": "演唱会组队02",
+          "pipeline_override": {
+            "Flag_活动曲目标编队": {
+              "expected": ["演唱会组队02"]
+            }
+          }
+        },
+        {
+          "name": "演唱会组队03",
+          "pipeline_override": {
+            "Flag_活动曲目标编队": {
+              "expected": ["演唱会组队03"]
+            }
+          }
+        },
+        {
+          "name": "演唱会组队04",
+          "pipeline_override": {
+            "Flag_活动曲目标编队": {
+              "expected": ["演唱会组队04"]
+            }
+          }
+        },
+        {
+          "name": "演唱会组队05",
+          "pipeline_override": {
+            "Flag_活动曲目标编队": {
+              "expected": ["演唱会组队05"]
+            }
+          }
+        },
+        {
+          "name": "演唱会组队06",
+          "pipeline_override": {
+            "Flag_活动曲目标编队": {
+              "expected": ["演唱会组队06"]
+            }
+          }
+        },
+        {
+          "name": "演唱会组队07",
+          "pipeline_override": {
+            "Flag_活动曲目标编队": {
+              "expected": ["演唱会组队07"]
+            }
+          }
+        },
+        {
+          "name": "演唱会组队08",
+          "pipeline_override": {
+            "Flag_活动曲目标编队": {
+              "expected": ["演唱会组队08"]
+            }
+          }
+        },
+        {
+          "name": "演唱会组队09",
+          "pipeline_override": {
+            "Flag_活动曲目标编队": {
+              "expected": ["演唱会组队09"]
+            }
+          }
+        },
+        {
+          "name": "演唱会组队10",
+          "pipeline_override": {
+            "Flag_活动曲目标编队": {
+              "expected": ["演唱会组队10"]
+            }
+          }
+        },
+        {
+          "name": "演唱会组队11",
+          "pipeline_override": {
+            "Flag_活动曲目标编队": {
+              "expected": ["演唱会组队11"]
+            }
+          }
+        },
+        {
+          "name": "演唱会组队12",
+          "pipeline_override": {
+            "Flag_活动曲目标编队": {
+              "expected": ["演唱会组队12"]
             }
           }
         }
