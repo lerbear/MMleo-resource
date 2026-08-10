@@ -230,6 +230,150 @@
       ]
     },
     {
+      "name": "星光演唱会（自动券版）",
+      "entry": "Entry_StarConcert",
+      "doc": "使用游戏自带自动券开启内置自动演出，不执行maa精密打歌，遇到活动曲点击取消退出。面向平板有线ADB出差场景",
+      "pipeline_override": {
+        "for_end_after_concert_1": {
+          "next": "Flag_星光演唱会"
+        },
+        "Flag_星光演唱会": {
+          "next": "奖励领取_星光ver"
+        },
+        "奖励领取_星光ver": {
+          "next": "for_search_music_in_star",
+          "interrupt": []
+        },
+        "确认歌曲_星光ver": {
+          "next": [
+            "Feat_难度调整"
+          ]
+        },
+        "Feat_难度调整_End": {
+          "next": [
+            "Feat_编队调整"
+          ]
+        },
+        "Feat_编队调整_End": {
+          "next": [
+            "Feat_BP调整"
+          ]
+        },
+        "Feat_BP调整_End": {
+          "next": [
+            "自动券版_检查自动"
+          ]
+        },
+        "Flag_开始演唱会_next": {
+          "next": [
+            "自动券版_检查自动"
+          ]
+        },
+        "彩歌需要数据下载_好的": {
+          "next": "等待演唱会结束_自动券版"
+        },
+        "自动券版_检查自动": {
+          "doc": "自动券版入口：检测星光演唱会自动按钮ON/OFF状态，复用普通演唱会Feat_普通打歌开启自动的亮/暗双模板分流模式",
+          "next": [
+            "自动券版_自动已开启",
+            "自动券版_自动未开启"
+          ]
+        },
+        "自动券版_自动已开启": {
+          "doc": "检测到亮的自动按钮（ON状态），无需点击直接汇聚",
+          "roi": [
+            504,
+            602,
+            105,
+            85
+          ],
+          "recognition": "TemplateMatch",
+          "template": [
+            "Concert/星光演唱会_自动_亮.png"
+          ],
+          "threshold": 0.7,
+          "next": "自动券版_检查自动完成"
+        },
+        "自动券版_自动未开启": {
+          "doc": "未检测到亮的自动按钮（OFF状态），点击暗的自动按钮切换为ON",
+          "roi": [
+            504,
+            602,
+            105,
+            85
+          ],
+          "recognition": "TemplateMatch",
+          "template": [
+            "Concert/星光演唱会_自动_暗.png"
+          ],
+          "threshold": 0.7,
+          "action": "Click",
+          "post_wait_freezes": 500,
+          "next": "自动券版_检查自动完成"
+        },
+        "自动券版_检查自动完成": {
+          "doc": "自动按钮检测完成汇聚点，进入开始演唱会",
+          "recognition": "DirectHit",
+          "next": "StartTheConcert_星光ver_自动券版"
+        },
+        "StartTheConcert_星光ver_自动券版": {
+          "doc": "自动券版开始演唱会，覆盖原StartTheConcert_星光ver_优化版，next分流到活动曲弹窗识别/等待结束/彩歌下载",
+          "roi": [
+            934,
+            580,
+            238,
+            109
+          ],
+          "recognition": "OCR",
+          "expected": "开始演唱会",
+          "action": "Click",
+          "next": [
+            "选择消耗通行证的数量_自动券版_活动曲退出",
+            "等待演唱会结束_自动券版",
+            "彩歌需要数据下载"
+          ]
+        },
+        "选择消耗通行证的数量_自动券版_活动曲退出": {
+          "doc": "自动券版活动曲识别：识别到选择消耗通行证的数量弹窗说明当前为活动曲，点击取消退出",
+          "roi": [
+            419,
+            0,
+            442,
+            136
+          ],
+          "recognition": "OCR",
+          "expected": "选择消耗通行证的数量",
+          "next": "自动券版_点击取消退出"
+        },
+        "自动券版_点击取消退出": {
+          "doc": "活动曲弹窗取消按钮，OCR识别'取消'文字后点击（非直接按roi点击），点击后关闭弹窗任务结束。roi=[333,548,240,139]为扩大后的OCR识别范围，与原版'通行证确认_开始演唱会'节点roi=[651,548,240,139]同量级，弹窗底部左右对称",
+          "roi": [
+            333,
+            548,
+            240,
+            139
+          ],
+          "recognition": "OCR",
+          "expected": "取消",
+          "action": "Click",
+          "post_wait_freezes": 1000,
+          "next": []
+        },
+        "等待演唱会结束_自动券版": {
+          "doc": "自动券版等待游戏内置自动演出结束，替代maa打歌（星光演唱会打歌中_测试）。复用AfterConcert.json中等待演唱会结束的timeout和next逻辑",
+          "timeout": 180000,
+          "next": [
+            "for_end_after_concert_1",
+            "for_end_after_concert_2"
+          ]
+        }
+      },
+      "option": [
+        "调整消耗的BP数",
+        "调整使用的编队"
+      ]
+    },
+    {
       "name": "自动普通演唱会",
       "entry": "Entry_AutoRegularConcert",
       "doc": "自动打开游戏内置自动打歌打同一首歌并循环特定次数",
