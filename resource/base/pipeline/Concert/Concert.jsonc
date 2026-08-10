@@ -1,0 +1,805 @@
+{
+    "Feat_Check自动": {
+        "doc": "需在队伍调整界面，使用该feat后自动会是打开的状态",
+        "next": [
+            "EnableAutomatic",
+            "NoNeedToEnableAutomatic"
+        ]
+    },
+    "Feat_Check自动_End": {
+        "doc": "用来在interface中连接其他功能",
+        "roi": [
+            832,
+            571,
+            105,
+            118
+        ],
+        "recognition": "TemplateMatch",
+        "template": [
+            "亮的自动.png"
+        ]
+    },
+    "EnableAutomatic": {
+        "doc": "开启自动",
+        "roi": [
+            832,
+            571,
+            105,
+            118
+        ],
+        "recognition": "TemplateMatch",
+        "template": [
+            "暗的自动.png"
+        ],
+        "action": "Click",
+        "next": "Feat_Check自动_End"
+    },
+    "NoNeedToEnableAutomatic": {
+        "doc": "无需开启自动",
+        "roi": [
+            832,
+            571,
+            105,
+            118
+        ],
+        "recognition": "TemplateMatch",
+        "template": [
+            "亮的自动.png"
+        ],
+        "next": "Feat_Check自动_End"
+    },
+    "Feat_自动组队": {
+        "doc": "需要已在组合选择界面",
+        "recognition": "OCR",
+        "roi": [
+            955,
+            459,
+            187,
+            72
+        ],
+        "expected": "^\\自动组队$",
+        "action": "Click",
+        "next": [
+            "自动组队_高级自动组队"
+        ],
+        "on_error": "Feat_自动组队_End"
+    },
+    "自动组队_高级自动组队": {
+        "doc": "高级自动组队",
+        "recognition": "OCR",
+        "roi": [
+            465,
+            0,
+            322,
+            152
+        ],
+        "expected": "^\\高级自动组队$",
+        "next": [
+            "Feat_自动组队_End"
+        ],
+        "interrupt": "高级自动组队_确认组队"
+    },
+    "高级自动组队_确认组队": {
+        "doc": "click确认组队",
+        "recognition": "OCR",
+        "roi": [
+            279,
+            527,
+            725,
+            193
+        ],
+        "expected": "^\\确认组队$",
+        "action": "Click",
+        "post_wait_freezes": 1000
+    },
+    "Feat_自动组队_End": {
+        "doc": "组合选择界面",
+        "recognition": "OCR",
+        "roi": [
+            955,
+            459,
+            187,
+            72
+        ],
+        "expected": "^\\自动组队$"
+    },
+    "Feat_BP回复": {
+        "doc": "识别到恢复弹窗后，根据BP回复选项分流：哨子模式走哨子分支，钻石模式走钻石分支，不回复走取消",
+        "recognition": "OCR",
+        "roi": [
+            229,
+            505,
+            806,
+            115
+        ],
+        "expected": "回复并开始",
+        "next": [
+            "Flag_哨子回复_next",
+            "Flag_钻石回复_next",
+            "BP回复_不回复_取消"
+        ],
+        "enabled": false
+    },
+    "BP回复_不回复_取消": {
+        "doc": "BP耗尽且选择不回复时，点击取消按钮关闭恢复体力弹窗回到编队界面。哨子模式哨子用完时也走这里",
+        "recognition": "OCR",
+        "roi": [
+            333,
+            566,
+            191,
+            85
+        ],
+        "expected": "取消",
+        "action": "Click",
+        "post_wait_freezes": 1000
+    },
+    "Flag_哨子回复_next": {
+        "doc": "只匹配纯哨子场景（无钻石），点击哨子图标后自动点击回复并开始。出现钻石说明哨子不够了，走取消结束",
+        "recognition": "TemplateMatch",
+        "roi": [
+            239,
+            61,
+            846,
+            562
+        ],
+        "template": [
+            "BP回复_只有哨子.png",
+            "BP回复_限时和不限时哨子.png"
+        ],
+        "action": "Click",
+        "green_mask": true,
+        "threshold": 0.9,
+        "target": "Feat_BP回复",
+        "enabled": false,
+        "next": "Feat_BP回复_End"
+    },
+    "Flag_钻石回复_next": {
+        "doc": "匹配所有有钻石的场景，点击钻石图标选中后再点击回复并开始",
+        "roi": [
+            239,
+            61,
+            846,
+            562
+        ],
+        "recognition": "TemplateMatch",
+        "enabled": false,
+        "threshold": 0.9,
+        "green_mask": true,
+        "template": [
+            "BP回复_有钻石.png",
+            "BP回复_只有钻石.png",
+            "BP回复_哨子们和钻石.png"
+        ],
+        "action": "Click",
+        "post_wait_freezes": 500,
+        "next": "钻石回复_使用"
+    },
+    "钻石回复_使用": {
+        "doc": "Flag_钻石回复_next的使用节点",
+        "roi": [
+            229,
+            505,
+            806,
+            115
+        ],
+        "expected": "回复并开始",
+        "recognition": "OCR",
+        "action": "Click",
+        "next": "Feat_BP回复_End"
+    },
+    "Feat_BP回复_End": {
+        "doc": "连接打歌",
+        "next": [
+            "Feat_打歌"
+        ],
+        "interrupt": [
+            "开始演唱会_通行证的数量",
+            "彩歌需要数据下载"
+        ]
+    },
+    "Feat_难度调整": {
+        "doc": "需要哪个难度就在interface中修改Flag的template和'难度调整'node的expected",
+        "next": "Flag_目标难度",
+        "interrupt": [
+            "Back难度调整_in选组",
+            "难度调整"
+        ]
+    },
+    "Feat_难度调整_End": {
+        "doc": "在interface中连接后续节点",
+        "next": []
+    },
+    "Back难度调整_in选组": {
+        "doc": "在组合选择界面",
+        "roi": [
+            29,
+            0,
+            279,
+            140
+        ],
+        "recognition": "OCR",
+        "expected": "^\\组合选择$",
+        "action": "Key",
+        "key": 111,
+        "post_wait_freezes": {
+            "time": 2000,
+            "target": [
+                1071,
+                655,
+                209,
+                65
+            ]
+        },
+        "next": "难度调整"
+    },
+    "难度调整": {
+        "doc": "在选曲界面，巡演可用",
+        "roi": [
+            603,
+            369,
+            677,
+            182
+        ],
+        "recognition": "OCR",
+        "expected": "^\\简单$",
+        "action": "Click",
+        "post_wait_freezes": {
+            "time": 500,
+            "target": [
+                1071,
+                655,
+                209,
+                65
+            ]
+        },
+        "next": [
+            "下载歌曲",
+            "确认歌曲"
+        ]
+    },
+    "Flag_目标难度": {
+        "doc": "编队界面左上标,在interface中修改难度",
+        "roi": [
+            46,
+            33,
+            348,
+            217
+        ],
+        "recognition": "TemplateMatch",
+        "template": "难度上标_简单.png",
+        "next": "Feat_难度调整_End"
+    },
+    "Feat_BP调整": {
+        "doc": "默认已组合伍选择界面,默认路径为0BP,活动歌曲不存在BP调整,应该加入辨别BP按钮是否存在的选项",
+        "next": [
+            "Flag_BP消耗icon_next",
+            "Flag_开始演唱会_next"
+        ]
+    },
+    "Feat_BP调整_End": {
+        "doc": "BP调整不使用这个，因为已经用flag作为出口了：Flag_已在目标BP",
+        "next": []
+    },
+    "Feat_BP调整_true": {
+        "doc": "存在BPicon才会进入调整，不存在直接开始演唱会,从interrupt改到next了，BPicon识别不了就直接进调整",
+        "next": [
+            "Flag_已在目标BP",
+            "BP调整_BP消耗icon"
+        ]
+    },
+    //已废弃，选用了template方案
+    // "Flag_已在目标BP": {
+    //     "doc": "在interface中拿后续模版覆盖,这个位置中BP和-中间会分框，增加适配",
+    //     "roi": [
+    //         532,
+    //         570,
+    //         305,
+    //         78
+    //     ],
+    //     "recognition": "OCR",
+    //     "expected": [
+    //         "BP -0",
+    //         "BP-0",
+    //         "^\\-0$"
+    //     ],
+    //     "only_rec": true,
+    //     "replace": [
+    //         "O",
+    //         "0"
+    //     ]
+    // },
+        "Flag_已在目标BP": {
+        "doc": "在interface中拿后续模版覆盖,这个位置中BP和-中间会分框，增加适配",
+        "roi": [
+            532,
+            570,
+            305,
+            130
+        ],
+        "recognition": "TemplateMatch",
+        "threshold": 0.99,
+        "template": "BPicon-BP0.png",
+        "next":"Feat_BP调整_End"
+    },
+    "Flag_已在目标BP-0": {
+        "doc": "interface中更改,'BP -O'、'BP -1'、'BP- 3'、'BP- 6'、'BP-10'、'BP-30'",
+        "roi": [
+            532,
+            570,
+            305,
+            130
+        ],
+        "recognition": "TemplateMatch",
+        "threshold": 0.99,
+        "template": "BPicon-BP0.png"
+    },
+        "Flag_已在目标BP-1": {
+        "doc": "测试用",
+        "roi": [
+            532,
+            570,
+            305,
+            130
+        ],
+        "recognition": "TemplateMatch",
+        "count": 110,
+        "threshold": 0.97,
+        "template": "BP消耗-0.png"
+    },
+    "Flag_BP消耗icon_next": {
+        "doc": "BP消耗icon，所有的TO_BP应当都在BP调整栏内",
+        "roi": [
+            563,
+            528,
+            220,
+            192
+        ],
+        "recognition": "OCR",
+        "expected": "BP消耗",
+        "next": "Feat_BP调整_true"
+    },
+    "Flag_开始演唱会_next": {
+        "doc": "interface中连接到星光演唱会的循环中",
+        "roi": [
+            934,
+            580,
+            238,
+            109
+        ],
+        "recognition": "OCR",
+        "expected": "开始演唱会"
+    },
+    "BP调整_BP消耗icon": {
+        "doc": "BP消耗icon，所有的TO_BP应当都在BP调整栏内",
+        "roi": [
+            563,
+            528,
+            220,
+            192
+        ],
+        "recognition": "OCR",
+        "expected": "BP消耗",
+        "action": "Click",
+        "post_wait_freezes": 1000,
+        "next": "Flag_BP消耗设置_next"
+    },
+    "Flag_BP消耗设置_next": {
+        "doc": "BP消耗设置,下划已是循环，不能放进interrupt",
+        "roi": [
+            464,
+            0,
+            349,
+            145
+        ],
+        "recognition": "OCR",
+        "expected": "BP消耗设置",
+        "next": [
+            "BP调整_TO",
+            "BP调整_下划"
+        ]
+    },
+    "BP调整_TO": {
+        "doc": "不需要,识别范围为BP消耗弹窗内，找其他BP通过上下划设置出口",
+        // "roi": [
+        //     276,
+        //     156,
+        //     181,
+        //     400
+        // ],
+        "roi": [711,176,121,383],
+        "recognition": "TemplateMatch",
+        // "recognition": "OCR",
+        // "expected": [
+        //     "消耗OBP",
+        //     "消耗0BP",
+        //     "^\\0BP$",
+        //     "^\\OBP$"
+        // ],
+        "template":["消耗0BP.png","消耗0BP1.png"],
+        "target_offset": [
+            100,
+            0,
+            0,
+            0
+        ],
+        "action": "Click",
+        "post_wait_freezes": 1000,
+        "threshold":0.9,
+        "next": "BP调整_Click_正中下端_关闭"
+    },
+        "BP调整_Click_正中下端_关闭": {
+        "doc": "出现在屏幕正中的弹窗，下端中央有关闭按钮",
+        "roi": [
+            490,
+            474,
+            294,
+            188
+        ],
+        "recognition": "OCR",
+        "expected": "^\\关闭$",
+        "action": "Click",
+        "post_wait_freezes": 2000,
+        "next":["Feat_BP调整_End"]
+    },
+    "BP调整_下划": {
+        "roi": [
+            464,
+            0,
+            349,
+            145
+        ],
+        "recognition": "OCR",
+        "expected": "BP消耗设置",
+        "action": "Swipe",
+        "begin": [
+            585,
+            209,
+            45,
+            38
+        ],
+        "end": [
+            585,
+            473,
+            45,
+            38
+        ],
+        "post_wait_freezes": {
+            "time": 1000,
+            "target": [
+                238,
+                106,
+                826,
+                498
+            ]
+        },
+        "next": [
+            "BP调整_TO",
+            "Flag_BP调整界面最顶端_next",
+            "BP调整_下划"
+        ]
+    },
+    "Flag_BP调整界面最顶端_next": {
+        // "roi": [
+        //     283,
+        //     172,
+        //     163,
+        //     95
+        // ],
+        // "recognition": "OCR",
+        // "expected": [
+        //     "消耗OBP",
+        //     "消耗0BP",
+        //     "^\\0BP$",
+        //     "^\\OBP$"
+        // ],
+        "roi": [711,176,121,383],
+        "recognition": "TemplateMatch",
+        "template": ["消耗0BP.png","消耗0BP1.png"],
+        "next": [
+            "BP调整_TO",
+            "BP调整_上划"
+        ]
+    },
+    "BP调整_上划": {
+        "roi": [
+            464,
+            0,
+            349,
+            145
+        ],
+        "recognition": "OCR",
+        "expected": "BP消耗设置",
+        "action": "Swipe",
+        "begin": [
+            585,
+            473,
+            45,
+            38
+        ],
+        "end": [
+            585,
+            259,
+            45,
+            38
+        ],
+        "duration": 1000,
+        "post_wait_freezes": {
+            "time": 1000,
+            "target": [
+                238,
+                106,
+                826,
+                498
+            ]
+        }
+    },
+    "Feat_编队调整": {
+        "doc": "在interface中替换Flag_目标编队的expected就行,注意必须在组合选择界面使用，出口为Flag",
+        "next": "调整_回到编队01"
+    },
+    "调整_寻找目标编队": {
+        "next": "Flag_目标编队",
+        "interrupt": "调整_Click右箭头"
+    },
+    "调整_回到编队01": {
+        "next": "调整_Flag_编队01",
+        "interrupt": "调整_Click左箭头"
+    },
+    "Feat_编队调整_End": {
+        "doc": "作为出口，便于在interface中连接",
+        "next": []
+    },
+    "Flag_目标编队": {
+        "roi": [
+            89,
+            158,
+            269,
+            150
+        ],
+        "recognition": "OCR",
+        "expected": [
+            "演唱会组队01"
+        ],
+        "next": "Feat_编队调整_End"
+    },
+    "调整_Flag_编队01": {
+        "roi": [
+            89,
+            158,
+            269,
+            150
+        ],
+        "recognition": "OCR",
+        "expected": [
+            "演唱会组队01"
+        ],
+        "next": "调整_寻找目标编队"
+    },
+    "调整_Click左箭头": {
+        "doc":"改成在编队界面点击目标位置了",
+        "roi": [
+            29,
+            0,
+            279,
+            140
+        ],
+        "recognition": "OCR",
+        "expected": "^\\组合选择$",
+        "action": "Click",
+        "target": [5,312,62,87]
+    },
+    "调整_Click右箭头": {
+        "doc":"改成在编队界面点击目标位置了",
+        "roi": [
+            29,
+            0,
+            279,
+            140
+        ],
+        "recognition": "OCR",
+        "expected": "^\\组合选择$",
+        "action": "Click",
+        "target": [1210,309,65,85]
+    },
+    "StartTheConcert": {
+        "roi": [
+            934,
+            580,
+            238,
+            109
+        ],
+        "recognition": "OCR",
+        "expected": "开始演唱会",
+        "action": "Click"
+    },
+    "ComeToConcert_ByMenu": {
+        "doc": "点击右上角菜单",
+        "roi": [
+            1145,
+            0,
+            135,
+            126
+        ],
+        "recognition": "TemplateMatch",
+        "template": "菜单icon.png",
+        "action": "Click",
+        "next": [
+            "ComeToConcert"
+        ]
+    },
+    "ComeToConcert": {
+        "doc": "点击演唱会图标，主界面也在相同位置",
+        "roi": [1022,472,258,248],
+        "recognition": "FeatureMatch",
+        "template": "演唱会icon.png",
+        "count": 100,
+        "action": "Click",
+        "post_wait_freezes": {
+            "time": 2000,
+            "target": [
+                1071,
+                655,
+                209,
+                65
+            ]
+        }
+    },
+    "下载歌曲": {
+        "roi": [
+            886,
+            491,
+            394,
+            229
+        ],
+        "recognition": "OCR",
+        "expected": "下载歌曲",
+        "action": "Click",
+        "next": "确认下载"
+    },
+    "确认下载": {
+        "roi": [
+            654,
+            533,
+            179,
+            79
+        ],
+        "recognition": "OCR",
+        "expected": "好的",
+        "action": "Click",
+        "post_wait_freezes": {
+            "time": 2000,
+            "target": [
+                1071,
+                655,
+                209,
+                65
+            ]
+        },
+        "next": "确认歌曲"
+    },
+    "确认歌曲": {
+        "roi": [
+            886,
+            491,
+            394,
+            229
+        ],
+        "recognition": "OCR",
+        "expected": [
+            "确认",
+            "确定"
+        ],
+        "action": "Click",
+        "post_wait_freezes": {
+            "time": 2000,
+            "target": [
+                1071,
+                655,
+                209,
+                65
+            ]
+        }
+    },
+    "Feat_开始演唱会": {
+        "doc": "从点击演唱会到多种意外的处理，终点是回到选曲界面，带上了BP回复选项",
+        "roi": [
+            934,
+            580,
+            238,
+            109
+        ],
+        "recognition": "OCR",
+        "expected": "开始演唱会",
+        "action": "Click",
+        "next": [
+            "Feat_打歌",
+            "Feat_BP回复"
+        ],
+        "interrupt": [
+            "开始演唱会_通行证的数量",
+            "彩歌需要数据下载"
+        ]
+    },
+    "Feat_打歌": {
+        "doc": "中途退出和中途暂停都丢入内层了",
+        "timeout": 600000,
+        "recognition": "OCR",
+        "roi": [
+            0,
+            0,
+            416,
+            71
+        ],
+        "expected": [
+            "演唱会热度",
+            "CLEAR"
+        ],
+        "action": "Custom",
+        "custom_action": "MusicPlayer",
+        "next": [
+            "Feat_演唱会结算"
+        ]
+    },
+    "开始演唱会_通行证的数量": {
+        "doc": "只做识别用，不推荐加动作（不会真有人喜欢5倍通行证打A吧）",
+        "roi": [
+            238,
+            75,
+            810,
+            549
+        ],
+        "recognition": "OCR",
+        "expected": "选择消耗通行证的数量",
+        "next": [
+            "通行证确认_开始演唱会"
+        ]
+    },
+    "开始演唱会_通行证确认": {
+        "roi": [
+            638,
+            506,
+            230,
+            108
+        ],
+        "recognition": "OCR",
+        "expected": "开始演唱会",
+        "action": "Click",
+        "next": "Feat_打歌"
+    },
+    "彩歌需要数据下载": {
+        "roi": [
+            417,
+            261,
+            410,
+            178
+        ],
+        "recognition": "OCR",
+        "expected": "估计下载时间",
+        "next": "彩歌需要数据下载_好的"
+    },
+    "彩歌需要数据下载_好的": {
+        "timeout": 180000,
+        "roi": [
+            652,
+            516,
+            190,
+            102
+        ],
+        "recognition": "OCR",
+        "expected": "好的",
+        "action": "Click"
+    },
+    "打歌界面识别": {
+        "recognition": "OCR",
+        "roi": [
+            7,
+            7,
+            416,
+            71
+        ],
+        "expected": [
+            "演唱会热度",
+            "通关"
+        ]
+    }
+}

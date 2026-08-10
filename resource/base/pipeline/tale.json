@@ -1,0 +1,353 @@
+{
+    "Entry_AutoContinuousReading": {
+        "doc": "自动连续阅读功能入口",
+        "action": "Custom",
+        "custom_action": "AutoContinuousReadingLoop",
+        "custom_action_param": {
+            "loop_count": 50
+        }
+    },
+    "Feat_点击仅显示未读": {
+        "doc": "智能checkbox控制(TemplateMatch方案，参考偶像工作)。检测'不打勾'状态→点击打勾。模板:故事未读_不打勾.png",
+        "roi": [
+            880,
+            32,
+            35,
+            36
+        ],
+        "recognition": "TemplateMatch",
+        "template": "故事未读_不打勾.png",
+        "threshold": 0.7,
+        "action": "Click",
+        "next": "Checkbox_AlreadyChecked"
+    },
+    "Checkbox_AlreadyChecked": {
+        "doc": "checkbox已经处于打勾状态(未匹配到不打勾模板)，无需操作",
+        "recognition": "DirectHit",
+        "focus": "checkbox已开启"
+    },
+    "Entry_NormalTale": {
+        "doc": "找寻入口",
+        "next": [
+            "TaleIcon",
+            "Flag_Tale_next"
+        ],
+        "interrupt": [
+            "CallOutMenu",
+            "BackMainInMenu"
+        ],
+        "enabled": false
+    },
+    "TaleIcon": {
+        "doc": "寻找故事入口，注意roi范围包括整个侧边四栏，可复用",
+        "roi": [
+            1080,
+            95,
+            187,
+            342
+        ],
+        "recognition": "OCR",
+        "expected": "^\\故事$",
+        "action": "Click",
+        "post_wait_freezes": {
+            "time": 2000,
+            "target": [
+                1071,
+                655,
+                209,
+                65
+            ]
+        },
+        "next": "Flag_Tale_next"
+    },
+    "Flag_Tale": {
+        "doc": "已在故事界面的标志",
+        "roi": [
+            0,
+            0,
+            359,
+            172
+        ],
+        "recognition": "OCR",
+        "expected": "故事"
+    },
+    "Flag_Tale_next": {
+        "doc": "已在故事界面的标志",
+        "roi": [
+            0,
+            0,
+            359,
+            172
+        ],
+        "recognition": "OCR",
+        "expected": "^\\故事$",
+        "next": "Tale_选择_活动故事"
+    },
+    "Tale_选择_活动故事": {
+        "doc": "选择活动故事",
+        "recognition": "OCR",
+        "expected": "^\\活动故事$",
+        "action": "Click",
+        "post_wait_freezes": {
+            "time": 2000,
+            "target": [
+                1071,
+                655,
+                209,
+                65
+            ]
+        },
+        "next": "Flag_活动故事_next"
+    },
+    "Flag_活动故事_next": {
+        "doc": "已在活动故事界面的标志",
+        "roi": [
+            0,
+            0,
+            359,
+            172
+        ],
+        "recognition": "OCR",
+        "expected": "^\\活动故事$",
+        "next": "Tale_活动故事_选择左上"
+    },
+    "Tale_活动故事_选择左上": {
+        "target": [
+            269,
+            130,
+            183,
+            146
+        ],
+        "action": "Click",
+        "post_wait_freezes": {
+            "time": 2000,
+            "target": [
+                1071,
+                655,
+                209,
+                65
+            ]
+        },
+        "next": "StartReading"
+    },
+    "Tale_活动故事_红点匹配": {
+        "doc": "开发环境下count200能识别到红点，不行捏，有颜色相近的",
+        "roi": [
+            0,
+            0,
+            0,
+            0
+        ],
+        "recognition": "ColorMatch",
+        "upper": [
+            255,
+            41,
+            106
+        ],
+        "lower": [
+            255,
+            41,
+            106
+        ],
+        "count": 150,
+        "connected": true,
+        "action": "Click",
+        "post_wait_freezes": 2000
+    },
+    "StartReading": {
+        "doc": "默认已在选择话数界面",
+        "roi": [
+            1145,
+            120,
+            93,
+            600
+        ],
+        "recognition": "OCR",
+        "expected": "详情",
+        "action": "Click",
+        "order_by": "Vertical",
+        "target_offset": [
+            -300,
+            0,
+            0,
+            0
+        ],
+        "next": "RequiredClickForMenu",
+        "interrupt": "语音下载_无语音"
+    },
+    "语音下载_无语音": {
+        "doc": "语音下载提示，选择无语音模式",
+        "roi": [
+            162,
+            452,
+            873,
+            221
+        ],
+        "recognition": "OCR",
+        "action": "Click",
+        "expected": "无语音模式"
+    },
+    "RequiredClickForMenu": {
+        "timeout": 60000,
+        "doc": "呼出菜单，启动跳过，但是要先点击",
+        "roi": [
+            909,
+            578,
+            156,
+            142
+        ],
+        "recognition": "TemplateMatch",
+        "template": [
+            "talestar1.png",
+            "talestar2.png",
+            "talestar3.png"
+        ],
+        "threshold": 0.6,
+        "action": "Click",
+        "next": "ClickMenuIntale"
+    },
+    "ClickMenuIntale": {
+        "doc": "点击菜单图标，好执行后续跳过",
+        "roi": [
+            1192,
+            23,
+            68,
+            61
+        ],
+        "recognition": "TemplateMatch",
+        "template": "菜单icon_tale.png",
+        "action": "Click",
+        "next": "Flag_EndReading",
+        "interrupt": "SkipInTale"
+    },
+    "Flag_EndReading": {
+        "doc": "终止阅读的标志",
+        "roi": [
+            1145,
+            120,
+            93,
+            600
+        ],
+        "recognition": "OCR",
+        "expected": "详情"
+    },
+    "SkipInTale": {
+        "doc": "跳过识别",
+        "roi": [
+            1064,
+            198,
+            193,
+            66
+        ],
+        "recognition": "OCR",
+        "expected": "跳过",
+        "action": "Click",
+        "next": "Flag_SureSkip"
+    },
+    "Flag_SureSkip": {
+        "doc": "先识别后点确定，避免bug",
+        "roi": [
+            531,
+            302,
+            214,
+            95
+        ],
+        "recognition": "OCR",
+        "expected": "即将跳过故事。",
+        "next": "SureSkip"
+    },
+    "SureSkip": {
+        "doc": "确定跳过(原版)。之后可能遇到：1)ClickScreenForSkip(奖励页) 2)ContinueRead(继续弹窗) 3)Flag_EndReading(回到列表)",
+        "roi": [
+            655,
+            525,
+            194,
+            90
+        ],
+        "recognition": "OCR",
+        "expected": "好的",
+        "action": "Click",
+        "post_wait_freezes": 2000,
+        "next": [
+            "ClickScreenForSkip",
+            "ContinueRead",
+            "Flag_EndReading"
+        ]
+    },
+    "ClickScreenForSkip": {
+        "doc": "点击屏幕关闭钻石页面,只有未阅读过的故事有",
+        "timeout": 5000,
+        "roi": [
+            578,
+            599,
+            126,
+            46
+        ],
+        "recognition": "OCR",
+        "expected": "点击屏幕",
+        "action": "Click",
+        "post_wait_freezes": 1000,
+        "next": [
+            "ClickScreenForSkip",
+            "ContinueRead",
+            "Flag_EndReading"
+        ]
+    },
+    "ContinueRead": {
+        "doc": "继续阅读",
+        "roi": [
+            643,
+            506,
+            211,
+            117
+        ],
+        "recognition": "OCR",
+        "expected": "阅读",
+        "action": "Click",
+        "next": "RequiredClickForSkip"
+    },
+    "Feat_关闭钻石页面": {
+        "doc": "作为interrupt使用，关闭延迟出现的钻石奖励页面。无next，执行后返回被中断的节点",
+        "roi": [
+            578,
+            599,
+            126,
+            46
+        ],
+        "recognition": "OCR",
+        "expected": "点击屏幕",
+        "action": "Click",
+        "post_wait_freezes": 1000
+    },
+    "StopRead": {
+        "doc": "关闭阅读",
+        "roi": [
+            375,
+            468,
+            296,
+            195
+        ],
+        "recognition": "OCR",
+        "expected": "^\\关闭$",
+        "action": "Click",
+        "next": "Flag_EndReading"
+    },
+    "RequiredClickForSkip": {
+        "timeout": 60000,
+        "doc": "为了继续跳过必要的点击操作,注意，后面不接其他的,这是循环末尾",
+        "roi": [
+            909,
+            578,
+            156,
+            142
+        ],
+        "recognition": "TemplateMatch",
+        "template": [
+            "talestar1.png",
+            "talestar2.png",
+            "talestar3.png"
+        ],
+        "threshold": 0.6,
+        "action": "Click"
+    }
+}

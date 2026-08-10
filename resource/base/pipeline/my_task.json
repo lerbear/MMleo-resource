@@ -1,0 +1,341 @@
+{
+    "MusicTargetAreaSearch": {
+        "doc": "识别是否在打歌界面",
+        "recognition": "OCR",
+        "roi": [
+            7,
+            7,
+            416,
+            71
+        ],
+        "expected": [
+            "演唱会热度",
+            "CLEAR"
+        ],
+        "action": "Custom",
+        "custom_action": "TargetAreaSearchAndSave"
+    },
+    "MusicalTargetRco": {
+        "doc": "用于获取音符目标白圈位置",
+        "recognition": "TemplateMatch",
+        "roi": [
+            0,
+            166,
+            1280,
+            554
+        ],
+        "template": "音符目标5__814_591_68_68__764_541_168_168.png",
+        "threshold": 0.7,
+        "order_by": "Horizontal",
+        "index": 0
+    },
+    "MusicalTargetRco_ByFeature": {
+        "doc": "用于获取音符目标白圈位置,使用特征匹配，会精确识别到只剩一个目标，慎用",
+        "recognition": "FeatureMatch",
+        "roi": [
+            0,
+            166,
+            1280,
+            554
+        ],
+        "template": "音符目标5__814_591_68_68__764_541_168_168.png",
+        "order_by": "Horizontal",
+        "index": 0
+    },
+    "for_MusicCheck": {
+        "doc": "roi在action里设置，用于启动线程",
+        "recognition": "ColorMatch",
+        "lower": [
+            255,
+            255,
+            255
+        ],
+        "upper": [
+            255,
+            255,
+            255
+        ],
+        "roi": [
+            119,
+            349,
+            1,
+            1
+        ]
+    },
+    "for_pause_in_concert": {
+        "doc": "打歌中暂停，使用精确ocr",
+        "recognition": "OCR",
+        "roi": [
+            609,
+            174,
+            60,
+            34
+        ],
+        "expected": [
+            "暂停"
+        ],
+        "only_rec": true
+    },
+    "for_stop_in_concert": {
+        "doc": "打歌中终止，使用精确ocr，二级界面，是选择中止演唱会后出现的",
+        "recognition": "OCR",
+        "roi": [
+            571,
+            349,
+            135,
+            40
+        ],
+        "expected": [
+            "终止演唱会"
+        ],
+        "only_rec": true
+    },
+    "for_end_concert_success": {
+        "doc": "用于终止打歌进程",
+        "recognition": "OCR",
+        "roi": [
+            347,
+            244,
+            616,
+            232
+        ],
+        "expected": [
+            "SUCCESS!!"
+        ],
+        "threshold": 0.9,
+        "only_rec": true
+    },
+    "for_end_concert_live": {
+        "doc": "用于终止打歌进程",
+        "recognition": "OCR",
+        "roi": [
+            347,
+            244,
+            616,
+            232
+        ],
+        "expected": [
+            "LIVE"
+        ],
+        "threshold": 0.9,
+        "only_rec": true
+    },
+    "for_end_after_concert_1": {
+        "doc": "打歌后结束，使用精确ocr，加入interrupt列表，不在打歌前界面会依次识别interrupt可能内容,此处interrup列表除了故事列表都应是不可更改的单层节点",
+        "recognition": "OCR",
+        "roi": [
+            788,
+            600,
+            176,
+            65
+        ],
+        "expected": [
+            "歌曲奖励"
+        ],
+        "only_rec": true,
+        "pre_delay": 500,
+        "next": [
+            "Flag_星光演唱会",
+            "Flag_演唱会"
+        ],
+        "interrupt": [
+            "歌曲奖励达成_NC",
+            "更新记录界面_NC",
+            "退出打歌结算界面_NC",
+            "粉丝数up_NC",
+            "活动奖励领取_NC",
+            "FlagandAction_迷你对话_1",
+            "FlagandAction_迷你对话_2",
+            "OK_pt增加时弹出的奖励界面",
+            "活动期间pt达标跳出的卡面领取",
+            "点击屏幕获取奖励"
+        ]
+    },
+    "for_end_after_concert_2": {
+        "doc": "打歌后结束，使用精确ocr，注意此处涉及好几个动画",
+        "recognition": "OCR",
+        "roi": [
+            608,
+            607,
+            64,
+            34
+        ],
+        "expected": [
+            "关闭"
+        ],
+        "only_rec": true,
+        "action": "Click",
+        "pre_wait_freezes": {
+            "time": 2000,
+            "target": [
+                101,
+                134,
+                1108,
+                557
+            ]
+        },
+        "pre_delay": 2000,
+        "next": [
+            "for_end_after_concert_3",
+            "for_end_after_concert_1"
+        ]
+    },
+    "for_end_after_concert_3": {
+        "doc": "更新记录界面",
+        "recognition": "OCR",
+        "roi": [
+            667,
+            535,
+            170,
+            72
+        ],
+        "expected": [
+            "更新"
+        ],
+        "only_rec": true,
+        "action": "Click",
+        "pre_delay": 500,
+        "next": "for_end_after_concert_1"
+    },
+    "歌曲奖励达成_NC": {
+        "doc": "打歌后结束，使用精确ocr，注意此处涉及好几个动画",
+        "recognition": "OCR",
+        "roi": [
+            608,
+            607,
+            64,
+            34
+        ],
+        "expected": [
+            "关闭"
+        ],
+        "action": "Click",
+        "pre_wait_freezes": {
+            "time": 1000,
+            "target": [
+                101,
+                134,
+                1108,
+                557
+            ]
+        }
+    },
+    "更新记录界面_NC": {
+        "doc": "更新记录界面",
+        "recognition": "OCR",
+        "roi": [
+            667,
+            535,
+            170,
+            72
+        ],
+        "expected": [
+            "更新"
+        ],
+        "action": "Click",
+        "pre_delay": 500
+    },
+    "退出打歌结算界面_NC": {
+        "doc": "识别继续按钮",
+        "recognition": "OCR",
+        "roi": [
+            965,
+            595,
+            272,
+            77
+        ],
+        "expected": [
+            "继续"
+        ],
+        "pre_delay": 500,
+        "action": "Click"
+    },
+    "粉丝数up_NC": {
+        "doc": "点击继续后出现的粉丝数结算界面，识别特征是那个黄色的前往歌曲选择，（ui更新后部分情况下为继续，其他情况有包含）",
+        "recognition": "OCR",
+        "roi": [
+            964,
+            599,
+            267,
+            74
+        ],
+        "expected": [
+            "前往歌曲选择"
+        ],
+        "pre_delay": 500,
+        "action": "Click"
+    },
+    "活动奖励领取_NC": {
+        "doc": "活动奖励领取(比如lb的硬币领取)，一般建议在acitvity文件夹中定期维护，（转为正中下端关闭了，已做替换)",
+        "roi": [
+            490,
+            474,
+            294,
+            188
+        ],
+        "recognition": "OCR",
+        "expected": "^\\关闭$",
+        "pre_delay": 500,
+        "action": "Click"
+    },
+    "Test": {
+        "doc": "测试",
+        "recognition": "TemplateMatch",
+        "roi": [
+            108,
+            65,
+            649,
+            655
+        ],
+        "template": "偶像工作_不打勾.png",
+        "action": "Click"
+    },
+    "Test_OCR_AutoButton": {
+        "doc": "全屏OCR测试:检测自动按钮位置(ON/OFF/自动)。必须在演唱会界面运行",
+        "recognition": "OCR",
+        "roi": [
+            0,
+            0,
+            0,
+            0
+        ],
+        "expected": [
+            "ON",
+            "OFF",
+            "自动",
+            "自动组队"
+        ],
+        "action": "Custom",
+        "custom_action": "TestOCR_AutoButton_Action"
+    },
+    "Test_OCR_Checkbox": {
+        "doc": "全屏OCR测试:检测'仅显示未读'checkbox位置。必须在故事界面运行",
+        "recognition": "OCR",
+        "roi": [
+            0,
+            0,
+            0,
+            0
+        ],
+        "expected": [
+            "示未读",
+            "仅显示",
+            "仅显示未读",
+            "未读"
+        ],
+        "action": "Custom",
+        "custom_action": "TestOCR_Checkbox_Action"
+    },
+    "Test_TM_Checkbox": {
+        "doc": "TemplateMatch测试:检测'故事未读_不打勾.png'模板匹配位置和分数。必须在故事界面运行(checkbox未打勾状态)",
+        "recognition": "TemplateMatch",
+        "roi": [
+            0,
+            0,
+            0,
+            0
+        ],
+        "template": "故事未读_不打勾.png",
+        "threshold": 0.5
+    }
+}

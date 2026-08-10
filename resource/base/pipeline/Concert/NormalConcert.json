@@ -1,0 +1,138 @@
+{
+    "Entry_AutoRegularConcert": {
+        "doc": "自动普通演唱会起点，需要已经在演唱会界面",
+        "action": "Custom",
+        "custom_action": "NormalConcertAutoLoop",
+        "custom_action_param": -1,
+        "next": []
+    },
+    "Entry_AutoRegularConcert_输入": {
+        "doc": "用于高级设置手动输入次数(与普通选项使用不同节点避免冲突)",
+        "action": "Custom",
+        "custom_action": "NormalConcertAutoLoop",
+        "next": [],
+        "enabled": false
+    },
+    "Feat_确认普通歌曲": {
+        "doc": "在打歌列表界面点击下方的确定按钮",
+        "roi": [
+            886,
+            491,
+            394,
+            229
+        ],
+        "recognition": "OCR",
+        "expected": [
+            "确定",
+            "确认"
+        ],
+        "action": "Click",
+        "post_wait_freezes": {
+            "time": 1500,
+            "target": [
+                1071,
+                655,
+                209,
+                65
+            ]
+        }
+    },
+    "Feat_难度调整_普通": {
+        "doc": "难度固定，不作调整，直接进入下一步",
+        "action": "DoNothing",
+        "next": "Feat_难度调整_End"
+    },
+    "Feat_普通打歌开启自动": {
+        "doc": "确保自动打歌已开启(TemplateMatch方案，复用星光演唱会同款成熟逻辑)。先检测亮色=已开启,否则点击暗色切换",
+        "next": [
+            "NoNeedToEnableAutomatic_Normal",
+            "EnableAutomatic_Normal"
+        ]
+    },
+    "NoNeedToEnableAutomatic_Normal": {
+        "doc": "确认自动已开启(检测到亮的自动按钮)",
+        "roi": [
+            801,
+            593,
+            95,
+            103
+        ],
+        "recognition": "TemplateMatch",
+        "template": [
+            "Concert/普通演唱会_自动_亮.png"
+        ],
+        "threshold": 0.7,
+        "next": "自动已经处于开启状态"
+    },
+    "EnableAutomatic_Normal": {
+        "doc": "未检测到亮的自动按钮(=OFF状态)，点击暗的自动按钮位置切换为ON",
+        "roi": [
+            801,
+            593,
+            97,
+            105
+        ],
+        "recognition": "TemplateMatch",
+        "template": [
+            "Concert/普通演唱会_自动_暗.png"
+        ],
+        "threshold": 0.7,
+        "action": "Click",
+        "post_wait_freezes": 500,
+        "next": "自动已经处于开启状态"
+    },
+    "自动已经处于开启状态": {
+        "doc": "确认自动已开启(检测到亮的自动按钮或已点击切换)",
+        "recognition": "DirectHit",
+        "focus": "自动已开启"
+    },
+    "Feat_开始普通演唱会": {
+        "doc": "点击开始演唱会，BP充足时进入打歌，BP不足时弹出恢复窗口（与巡演逻辑一致）",
+        "roi": [
+            934,
+            580,
+            238,
+            109
+        ],
+        "recognition": "OCR",
+        "expected": "开始演唱会",
+        "action": "Click",
+        "next": [
+            "选择消耗通行证的数量",
+            "普通演唱会打歌中",
+            "彩歌需要数据下载",
+            "Feat_BP回复"
+        ]
+    },
+    "普通演唱会打歌中": {
+        "doc": "和星光不一样的点在于完全不用管",
+        "recognition": "OCR",
+        "roi": [
+            7,
+            7,
+            416,
+            71
+        ],
+        "expected": [
+            "演唱会热度",
+            "CLEAR"
+        ],
+        "next": [
+            "for_end_after_concert_1",
+            "for_end_after_concert_2",
+            "for_end_after_concert_3"
+        ]
+    },
+    "Feat_普通演唱会BP恢复调整": {
+        "doc": "直接复用Concert.jsonc中成熟的BP消耗检测和BP回复功能(星光演唱会也在用)",
+        "next": [
+            "Feat_BP调整",
+            "Feat_BP回复"
+        ]
+    },
+    "Feat_普通演唱会组队调整": {
+        "next": [
+            "Feat_编队调整"
+        ]
+    }
+}

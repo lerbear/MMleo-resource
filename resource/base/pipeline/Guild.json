@@ -1,0 +1,175 @@
+{
+    "Entry_GuildNormal": {
+        "doc": "找寻协会入口",
+        "next": [
+            "GuildIcon",
+            "Flag_Guild_next"
+        ],
+        "interrupt": [
+            "CallOutMenu",
+            "BackMainInMenu"
+        ],
+        "enabled": false
+    },
+    "GuildIcon": {
+        "doc": "寻找协会入口，注意roi范围包括整个侧边四栏，可复用",
+        "roi": [
+            1080,
+            95,
+            187,
+            342
+        ],
+        "recognition": "OCR",
+        "expected": "协会",
+        "action": "Click",
+        "post_wait_freezes": {
+            "time": 2000,
+            "target": [
+                1071,
+                655,
+                209,
+                65
+            ]
+        },
+        "next": [
+            "Flag_Guild_next",
+            "协会签到_弹出界面"
+        ]
+    },
+    "协会签到_弹出界面": {
+        "roi": [
+            510,
+            10,
+            265,
+            179
+        ],
+        "recognition": "OCR",
+        "expected": "协会签到",
+        "next": [
+            "NO_协会签到",
+            "协会签到"
+        ]
+    },
+    "协会签到": {
+        "roi": [
+            782,
+            0,
+            498,
+            285
+        ],
+        "recognition": "TemplateMatch",
+        "template": "协会签到右上角退出.png",
+        "post_wait_freezes": {
+            "time": 2000,
+            "target": [
+                782,
+                0,
+                498,
+                285
+            ]
+        },
+        "action": "Click",
+        "next": [
+            "NO_协会签到",
+            "协会签到"
+        ]
+    },
+    "NO_协会签到": {
+        "doc": "标志是右上角没有退出icon",
+        "roi": [
+            782,
+            0,
+            498,
+            285
+        ],
+        "recognition": "TemplateMatch",
+        "template": "协会签到右上角退出.png",
+        "inverse": true,
+        "next": [
+            "Search_协会房间偶像互动",
+            "偶像互动"
+        ]
+    },
+    "Search_协会房间偶像互动": {
+        "doc": "为了便于找聊天框，注意偶像互动结束会自动退出隐藏界面，所以不必加显示",
+        "roi": [
+            782,
+            0,
+            498,
+            285
+        ],
+        "recognition": "TemplateMatch",
+        "template": "协会_隐藏.png",
+        "action": "Click",
+        "next": "偶像互动",
+        "on_error": "Press_ESC"
+    },
+    "偶像互动": {
+        "doc": "偶像互动ing",
+        "roi": [
+            0,
+            0,
+            0,
+            0
+        ],
+        "recognition": "TemplateMatch",
+        "template": "聊天框.png",
+        "green_mask": true,
+        "action": "Click",
+        "post_wait_freezes": {
+            "time": 2000,
+            "target": [
+                1071,
+                655,
+                209,
+                65
+            ]
+        },
+        "interrupt": [
+            "SKIP",
+            "点击屏幕获取奖励",
+            "OK_协会任务奖励"
+        ],
+        "next": "Flag_Guild"
+    },
+    "OK_协会任务奖励": {
+        "roi": [
+            0,
+            0,
+            0,
+            0
+        ],
+        "recognition": "OCR",
+        "expected": "已获得协会每日任务奖励",
+        "next": [
+            "Click_正中下端_关闭",
+            "OK_屏幕中央"
+        ]
+    },
+    "Flag_Guild": {
+        "doc": "已在协会界面的标志",
+        "roi": [
+            0,
+            0,
+            359,
+            172
+        ],
+        "recognition": "OCR",
+        "expected": "制作人协会"
+    },
+    "Flag_Guild_next": {
+        "doc": "已在协会界面的标志",
+        "roi": [
+            0,
+            0,
+            359,
+            172
+        ],
+        "recognition": "OCR",
+        "expected": "制作人协会",
+        "next": [
+            "协会签到",
+            "Search_协会房间偶像互动"
+        ]
+    }
+}

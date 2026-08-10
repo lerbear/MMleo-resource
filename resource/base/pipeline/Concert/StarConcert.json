@@ -1,0 +1,358 @@
+{
+    "Entry_StarConcert": {
+        "doc": "在不同位置进入星光演唱会",
+        "next": [
+            "Flag_StarConcertIcon_on",
+            "Flag_StarConcertIcon_off"
+        ],
+        "interrupt": [
+            "ComeToConcert_ByMenu",
+            "ComeToConcert"
+        ]
+    },
+    "Flag_StarConcertIcon_on": {
+        "doc": "已在星光演唱会界面的识别",
+        "roi": [
+            291,
+            0,
+            212,
+            122
+        ],
+        "recognition": "TemplateMatch",
+        "template": [
+            "StartConcertIcon.png"
+        ],
+        "next": "星光打歌循环"
+    },
+    "Flag_StarConcertIcon_off": {
+        "doc": "不在星光演唱会界面，但存在进入入口",
+        "roi": [
+            291,
+            0,
+            212,
+            122
+        ],
+        "recognition": "TemplateMatch",
+        "template": [
+            "StarConcertIcon_off.png"
+        ],
+        "action": "Click",
+        "next": "Flag_StarConcertIcon_on"
+    },
+    "星光打歌循环": {
+        "doc": "现在是无歌可打，不过还是得上全灰，因为无歌可打唯一性不足",
+        "next": [
+            "Flag_无歌可打"
+        ],
+        "interrupt": "寻找打歌入口"
+    },
+    "Flag_无歌可打": {
+        "doc": "复制的确认歌曲模版，直到识别不到打歌入口（因为只有两种字符显示就这么写，如果有第三种还是更换识别方式吧）为止，本层不放action",
+        "roi": [
+            886,
+            491,
+            394,
+            229
+        ],
+        "recognition": "OCR",
+        "expected": [
+            "确认",
+            "下载歌曲"
+        ],
+        "inverse": true
+    },
+    "寻找打歌入口": {
+        "roi": [
+            886,
+            491,
+            394,
+            229
+        ],
+        "recognition": "OCR",
+        "expected": [
+            "下载歌曲",
+            "确认"
+        ],
+        "next": [
+            "下载歌曲_星光ver",
+            "确认歌曲_星光ver"
+        ]
+    },
+    "下载歌曲_星光ver": {
+        "roi": [
+            886,
+            491,
+            394,
+            229
+        ],
+        "recognition": "OCR",
+        "expected": "下载歌曲",
+        "action": "Click",
+        "next": "确认下载_星光ver"
+    },
+    "确认下载_星光ver": {
+        "roi": [
+            654,
+            533,
+            179,
+            79
+        ],
+        "recognition": "OCR",
+        "expected": "好的",
+        "action": "Click",
+        "post_wait_freezes": {
+            "time": 2000,
+            "target": [
+                1071,
+                655,
+                209,
+                65
+            ]
+        },
+        "next": "确认歌曲_星光ver"
+    },
+    "确认歌曲_星光ver": {
+        "roi": [
+            886,
+            491,
+            394,
+            229
+        ],
+        "recognition": "OCR",
+        "expected": "确认",
+        "action": "Click",
+        "post_wait_freezes": {
+            "time": 2000,
+            "target": [
+                1071,
+                655,
+                209,
+                65
+            ]
+        },
+        "next": "StartTheConcert_星光ver"
+    },
+    "StartTheConcert_星光ver": {
+        "roi": [
+            934,
+            580,
+            238,
+            109
+        ],
+        "recognition": "OCR",
+        "expected": "开始演唱会",
+        "action": "Click",
+        "next": [
+            "选择消耗通行证的数量",
+            "星光演唱会打歌中",
+            "彩歌需要数据下载"
+        ]
+    },
+    "选择消耗通行证的数量": {
+        "doc": "只做识别用，不推荐加动作（不会真有人喜欢5倍通行证打A吧）",
+        "roi": [
+            419,
+            0,
+            442,
+            136
+        ],
+        "recognition": "OCR",
+        "expected": "选择消耗通行证的数量",
+        "next": [
+            "通行证确认_开始演唱会"
+        ]
+    },
+    "通行证确认_开始演唱会": {
+        "roi": [
+            651,
+            548,
+            240,
+            139
+        ],
+        "recognition": "OCR",
+        "expected": "开始演唱会",
+        "action": "Click",
+        "next": "星光演唱会打歌中"
+    },
+    "奖励领取_星光ver": {
+        "doc": "已回到星光界面，领取奖励，然后循环查找未打歌标志",
+        "roi": [
+            496,
+            205,
+            173,
+            155
+        ],
+        "recognition": "TemplateMatch",
+        "threshold": 0.6,
+        "template": [
+            "钻石礼盒.png",
+            "通行证礼盒.png",
+            "宝石礼盒.png"
+        ],
+        "template_doc": "有时候这里会是通信证标志，找到icon放进template列表",
+        "action": "Click",
+        "post_wait_freezes": {
+            "time": 2000,
+            "target": [
+                1071,
+                655,
+                209,
+                65
+            ]
+        },
+        "next": [
+            "找回昨日次数",
+            "寻找打歌入口_星光循环内ver"
+        ],
+        "interrupt": [
+            "点击屏幕获取奖励",
+            "OK_pt增加时弹出的奖励界面",
+            "活动期间pt达标跳出的卡面领取",
+            "Click_星光ver",
+            "礼包提示_REC_星光"
+        ]
+    },
+    "礼包提示_REC_星光": {
+        "doc": "用于误点击未完成的礼包的提示界面的退出",
+        "roi": [
+            217,
+            206,
+            787,
+            263
+        ],
+        "recognition": "OCR",
+        "expected": [
+            "可获得积分奖励",
+            "开启后可以获得随机数量",
+            "开启后可以获得随机颜色"
+        ],
+        "next": "礼包提示_退出_星光"
+    },
+    "礼包提示_退出_星光": {
+        "doc": "识别该界面的确认按钮",
+        "roi": [
+            511,
+            482,
+            247,
+            164
+        ],
+        "recognition": "OCR",
+        "expected": [
+            "确认"
+        ],
+        "action": "Click"
+    },
+    "for_search_music_in_star": {
+        "recognition": "Custom",
+        "custom_recognition": "SearchMusic"
+    },
+    "找回昨日次数": {
+        "doc": "不接next，只做内层再循环结束标志，新ui已适配",
+        "roi": [
+            142,
+            582,
+            358,
+            117
+        ],
+        "recognition": "OCR",
+        "expected": [
+            "找回昨日次",
+            "找回昨日"
+        ],
+        "action": "Click",
+        "post_wait_freezes": {
+            "time": 2000,
+            "target": [
+                1071,
+                655,
+                209,
+                65
+            ]
+        }
+    },
+    "寻找打歌入口_星光循环内ver": {
+        "doc": "不接next，只做内层再循环结束标志",
+        "roi": [
+            886,
+            491,
+            394,
+            229
+        ],
+        "recognition": "OCR",
+        "expected": [
+            "下载歌曲",
+            "确认"
+        ]
+    },
+    "Click_星光ver": {
+        "doc": "不在星光界面也点(",
+        "roi": [
+            291,
+            0,
+            212,
+            122
+        ],
+        "recognition": "TemplateMatch",
+        "template": [
+            "StartConcertIcon.png"
+        ],
+        "action": "Click",
+        "target": [
+            418,
+            173,
+            18,
+            13
+        ],
+        "pre_wait_freezes": {
+            "time": 2000,
+            "target": [
+                1071,
+                655,
+                209,
+                65
+            ]
+        }
+    },
+    "星光演唱会打歌中": {
+        "doc": "中途退出和中途暂停都丢入内层了",
+        "recognition": "OCR",
+        "roi": [
+            7,
+            7,
+            416,
+            71
+        ],
+        "expected": [
+            "演唱会热度",
+            "CLEAR"
+        ],
+        "action": "Custom",
+        "custom_action": "MusicPlayer",
+        "next": [
+            "for_end_after_concert_1",
+            "for_end_after_concert_2",
+            "for_end_after_concert_3"
+        ]
+    },
+    "星光演唱会打歌中_测试": {
+        "doc": "测试专用的优化打歌组件",
+        "recognition": "OCR",
+        "roi": [
+            7,
+            7,
+            416,
+            71
+        ],
+        "expected": [
+            "演唱会热度",
+            "CLEAR"
+        ],
+        "action": "Custom",
+        "custom_action": "MusicPlayer_Test",
+        "next": [
+            "for_end_after_concert_1",
+            "for_end_after_concert_2",
+            "for_end_after_concert_3"
+        ]
+    }
+}

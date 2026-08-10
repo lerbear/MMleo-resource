@@ -1,0 +1,1185 @@
+{
+  "Entry_WorkingHouce": {
+    "doc": "找寻事务所入口",
+    "next": [
+      "WorkingHouceIcon"
+    ],
+    "interrupt": [
+      "CallOutMenu",
+      "BackMainInMenu"
+    ]
+  },
+  "WorkingHouceIcon": {
+    "doc": "主界面的事务所icon",
+    "recognition": "OCR",
+    "roi": [
+      824,
+      554,
+      188,
+      150
+    ],
+    "action": "Click",
+    "expected": "^\\事务所$",
+    "post_wait_freezes": {
+      "time": 2000,
+      "target": [
+        1071,
+        655,
+        209,
+        65
+      ]
+    },
+    "next": "Flag_WorkingHouce_next",
+    "interrupt": "EH_EntryWorkingHouce"
+  },
+  "EH_EntryWorkingHouce": {
+    "doc": "有时候会跳出活动提示框,EH等异常处理仅作为interrup使用，不连接后续节点也不在interface中进行更改",
+    "recognition": "OCR",
+    "roi": [
+      199,
+      526,
+      877,
+      194
+    ],
+    "action": "Click",
+    "expected": "^\\关闭$",
+    "next": "EH_EntryWorkingHouce_End",
+    "interrupt": "EH_EntryWorkingHouce_1"
+  },
+  "EH_EntryWorkingHouce_1": {
+    "doc": "有时候会跳出活动提示框",
+    "recognition": "OCR",
+    "roi": [
+      199,
+      526,
+      877,
+      194
+    ],
+    "action": "Click",
+    "expected": "^\\下一页",
+    "next": "EH_EntryWorkingHouce_2"
+  },
+  "EH_EntryWorkingHouce_2": {
+    "doc": "有时候会跳出活动提示框",
+    "recognition": "OCR",
+    "roi": [
+      199,
+      526,
+      877,
+      194
+    ],
+    "action": "Click",
+    "expected": "^\\关闭$"
+  },
+  "EH_EntryWorkingHouce_End": {
+    "doc": "",
+    "recognition": "OCR",
+    "roi": [
+      1083,
+      128,
+      197,
+      130
+    ],
+    "expected": "拜访事务所",
+    "next": "Flag_WorkingHouce_next"
+  },
+  "Flag_WorkingHouce_next": {
+    "doc": "用拜访事务所作为标志，正好复制一份进拜访",
+    "recognition": "OCR",
+    "roi": [
+      1083,
+      128,
+      197,
+      130
+    ],
+    "expected": "拜访事务所",
+    "next": "Flag_选择偶像工作_next",
+    "interrupt": [
+      "Click_正中下端_关闭",
+      "WH_偶像工作"
+    ]
+  },
+  "WH_偶像工作": {
+    "doc": "单击偶像工作图标",
+    "recognition": "FeatureMatch",
+    "template": "偶像工作icon.png",
+    "count": 80,
+    "action": "Click",
+    "post_wait_freezes": {
+      "time": 2000,
+      "target": [
+        1071,
+        655,
+        209,
+        65
+      ]
+    }
+  },
+  "Flag_选择偶像工作_next": {
+    "doc": "选择偶像工作界面的标志",
+    "recognition": "OCR",
+    "roi": [
+      0,
+      0,
+      359,
+      172
+    ],
+    "expected": "选择偶像工作",
+    "next": "选择偶像工作_每日工作"
+  },
+  "选择偶像工作_期间限定": {
+    "doc": "单击期间限定图标，范围是侧边一栏，可复用，默认路线是直接工作准备，不选择工作",
+    "recognition": "OCR",
+    "roi": [
+      0,
+      67,
+      201,
+      478
+    ],
+    "action": "Click",
+    "expected": "^\\期间限定$",
+    "post_wait_freezes": {
+      "time": 2000,
+      "target": [
+        1071,
+        655,
+        209,
+        65
+      ]
+    },
+    "next": "期间限定_选择第一个"
+  },
+  "期间限定_选择第一个": {
+    "doc": "选择第一个活动工作,严格roi",
+    "recognition": "TemplateMatch",
+    "roi": [
+      203,
+      138,
+      62,
+      82
+    ],
+    "action": "Click",
+    "template": "偶像工作_不打勾.png",
+    "next": [
+      "选择偶像工作_前往工作准备"
+    ]
+  },
+  "期间限定_选择第二个": {
+    "doc": "选择第二个活动工作,严格roi",
+    "recognition": "TemplateMatch",
+    "roi": [
+      161,
+      222,
+      143,
+      140
+    ],
+    "action": "Click",
+    "template": "偶像工作_不打勾.png",
+    "next": [
+      "选择偶像工作_前往工作准备"
+    ]
+  },
+  "选择偶像工作_每日工作": {
+    "doc": "单击每日工作图标，范围是侧边一栏，可复用，默认路线是直接工作准备，不选择工作",
+    "recognition": "OCR",
+    "roi": [
+      0,
+      67,
+      201,
+      478
+    ],
+    "action": "Click",
+    "expected": "^\\每日工作$",
+    "post_wait_freezes": {
+      "time": 2000,
+      "target": [
+        1071,
+        655,
+        209,
+        65
+      ]
+    },
+    "next": "选择偶像工作_前往工作准备"
+  },
+  "选择偶像工作_前往工作准备": {
+    "doc": "进入工作准备的按钮",
+    "recognition": "OCR",
+    "roi": [
+      803,
+      548,
+      372,
+      172
+    ],
+    "action": "Click",
+    "expected": "^\\前往工作准备$",
+    "post_wait_freezes": {
+      "time": 2000,
+      "target": [
+        1071,
+        655,
+        209,
+        65
+      ]
+    },
+    "next": "Flag_参加工作成员_next"
+  },
+  "Flag_参加工作成员_next": {
+    "doc": "参加工作成员界面的标志",
+    "recognition": "OCR",
+    "roi": [
+      0,
+      0,
+      359,
+      172
+    ],
+    "expected": "参加工作成员",
+    "next": [
+      "参加工作成员_开始连续工作"
+    ],
+    "interrupt": "参加工作成员_连续工作"
+  },
+  "Click_辅助工作": {
+    "doc": "识别OFF按钮",
+    "recognition": "TemplateMatch",
+    "roi": [
+      1064,
+      54,
+      216,
+      336
+    ],
+    "pre_wait_freezes": 2000,
+    "action": "Click",
+    "template": "辅助工作_OFF.png",
+    "post_wait_freezes": 1000,
+    "threshold": 0.95,
+    "next": [
+      "Click_推荐编队"
+    ]
+  },
+  "辅助工作_次数用尽": {
+    "doc": "次数用尽template",
+    "recognition": "TemplateMatch",
+    "roi": [
+      1064,
+      54,
+      216,
+      336
+    ],
+    "template": "辅助工作_次数用尽.png",
+    "focus": "辅助工作次数用尽，将以不启用辅助工作状态执行后续操作...",
+    "pre_wait_freezes": 1000,
+    "next": [
+      "Click_推荐编队"
+    ]
+  },
+  "Click_推荐编队": {
+    "doc": "识别推荐编队",
+    "recognition": "OCR",
+    "roi": [
+      1023,
+      376,
+      257,
+      152
+    ],
+    "action": "Click",
+    "expected": "推荐编队",
+    "next": [
+      "参加工作成员_消耗检测"
+    ],
+    "interrupt": "参加工作成员_连续工作"
+  },
+  "参加工作成员_连续工作": {
+    "doc": "同样没做人员调整",
+    "recognition": "OCR",
+    "roi": [
+      1025,
+      539,
+      255,
+      149
+    ],
+    "action": "Click",
+    "expected": "^\\连续工作$",
+    "post_wait_freezes": {
+      "time": 2000,
+      "target": [
+        1071,
+        655,
+        209,
+        65
+      ]
+    }
+  },
+  "参加工作成员_消耗检测": {
+    "doc": "消耗检测",
+    "recognition": "OCR",
+    "roi": [
+      47,
+      399,
+      1174,
+      160
+    ],
+    "expected": "完成\\d*次连续工作预计消耗\\d*工作券、0BP",
+    "next": "参加工作成员_开始连续工作"
+  },
+  "参加工作成员_开始连续工作": {
+    "timeout": 900000,
+    "doc": "没做BP调整和次数调整,postwait尽可能长，5s吧",
+    "recognition": "OCR",
+    "roi": [
+      606,
+      528,
+      333,
+      191
+    ],
+    "action": "Click",
+    "expected": "^\\开始连续工作$",
+    "post_wait_freezes": 5000,
+    "next": "Flag_连续工作结束"
+  },
+  "Flag_连续工作结束": {
+    "doc": "识别连续工作结束弹窗",
+    "recognition": "OCR",
+    "roi": [
+      244,
+      80,
+      776,
+      541
+    ],
+    "expected": "^\\连续工作结束$",
+    "next": "Click_正中下端_关闭"
+  },
+  "选择偶像工作_每日工作_最后": {
+    "doc": "识别最后格子没打钩的状态然后打钩",
+    "recognition": "TemplateMatch",
+    "roi": [
+      202,
+      599,
+      446,
+      87
+    ],
+    "action": "Click",
+    "template": "偶像工作_不打勾.png",
+    "next": [
+      "选择偶像工作_前往工作准备"
+    ]
+  },
+  "Swipe_最后_1": {
+    "doc": "下划最长距离1次",
+    "action": "Swipe",
+    "begin": [
+      371,
+      608,
+      64,
+      38
+    ],
+    "end": [
+      385,
+      170,
+      34,
+      22
+    ],
+    "post_wait_freezes": {
+      "time": 1000,
+      "target": [
+        163,
+        115,
+        512,
+        609
+      ]
+    },
+    "next": "Swipe_最后_2"
+  },
+  "Swipe_最后_2": {
+    "doc": "下划最长距离1次",
+    "action": "Swipe",
+    "begin": [
+      371,
+      608,
+      64,
+      38
+    ],
+    "end": [
+      385,
+      170,
+      34,
+      22
+    ],
+    "post_wait_freezes": {
+      "time": 1000,
+      "target": [
+        163,
+        115,
+        512,
+        609
+      ]
+    },
+    "next": "选择偶像工作_每日工作_最后"
+  },
+  "Flag_WorkingHouce": {
+    "doc": "用拜访事务所作为标志，正好复制一份进拜访",
+    "recognition": "OCR",
+    "roi": [
+      1083,
+      128,
+      197,
+      130
+    ],
+    "expected": "拜访事务所",
+    "next": "Flag_WorkingHouce_next"
+  },
+  "Start_拜访事务所": {
+    "doc": "找寻拜访事务所入口",
+    "recognition": "OCR",
+    "roi": [
+      1083,
+      128,
+      197,
+      130
+    ],
+    "expected": "拜访事务所",
+    "action": "Click",
+    "post_wait_freezes": {
+      "time": 2000,
+      "target": [
+        1071,
+        655,
+        209,
+        65
+      ]
+    },
+    "next": "拜访事务所_随机拜访",
+    "interrupt": [
+      "Click_正中下端_关闭",
+      "Start_拜访事务所_NC",
+      "EH_EntryWorkingHouce"
+    ]
+  },
+  "Start_拜访事务所_NC": {
+    "doc": "找寻拜访事务所入口,纯interrupt会造成嵌套，回溯时会回到循环内,所以后面不接next就行",
+    "recognition": "OCR",
+    "roi": [
+      1083,
+      128,
+      197,
+      130
+    ],
+    "expected": "拜访事务所",
+    "action": "Click",
+    "post_wait_freezes": {
+      "time": 2000,
+      "target": [
+        1071,
+        655,
+        209,
+        65
+      ]
+    }
+  },
+  "拜访事务所_随机拜访": {
+    "doc": "找寻随机拜访入口,新ui改成随机访问了",
+    "recognition": "OCR",
+    "roi": [
+      16,
+      519,
+      218,
+      192
+    ],
+    "expected": "随机访问",
+    "action": "Click",
+    "post_wait_freezes": {
+      "time": 2000,
+      "target": [
+        1071,
+        655,
+        209,
+        65
+      ]
+    },
+    "next": "拜访_Count5次"
+  },
+  "拜访_Count5次": {
+    "action": "Custom",
+    "custom_action": "CountTask",
+    "custom_action_param": {
+      "count": 0,
+      "target_count": 5,
+      "next_node": [
+        "Back_事务所_By_ESC"
+      ]
+    }
+  },
+  "Back_事务所_By_ESC": {
+    "next": "Flag_WorkingHouce_nonext",
+    "interrupt": [
+      "Press_ESC"
+    ]
+  },
+  "Flag_WorkingHouce_nonext": {
+    "doc": "用拜访事务所作为标志，正好复制一份进拜访",
+    "recognition": "OCR",
+    "roi": [
+      1083,
+      128,
+      197,
+      130
+    ],
+    "expected": "拜访事务所"
+  },
+  "拜访_点击红心": {
+    "doc": "识别未点击的红心",
+    "recognition": "TemplateMatch",
+    "roi": [
+      1076,
+      280,
+      204,
+      207
+    ],
+    "template": "拜访_未填充爱心.png",
+    "green_mask": true,
+    "action": "Click",
+    "threshold": 0.9,
+    "post_wait_freezes": {
+      "time": 1000,
+      "target": [
+        1071,
+        655,
+        209,
+        65
+      ]
+    }
+  },
+  "拜访_红心已点": {
+    "doc": "识别已点击的红心",
+    "recognition": "TemplateMatch",
+    "roi": [
+      1076,
+      280,
+      204,
+      207
+    ],
+    "template": "拜访_已填充爱心.png",
+    "green_mask": true,
+    "threshold": 0.9,
+    "post_wait_freezes": {
+      "time": 500,
+      "target": [
+        1071,
+        655,
+        209,
+        65
+      ]
+    },
+    "next": "拜访_随机拜访"
+  },
+  "拜访_随机拜访": {
+    "doc": "拜访内的随机拜访",
+    "recognition": "OCR",
+    "roi": [
+      1066,
+      411,
+      214,
+      192
+    ],
+    "expected": "随机访问",
+    "action": "Click",
+    "post_wait_freezes": {
+      "time": 2000,
+      "target": [
+        1071,
+        655,
+        209,
+        65
+      ]
+    },
+    "next": "拜访_Flag_红心未点"
+  },
+  "拜访_Flag_红心未点": {
+    "doc": "识别未点击的红心",
+    "recognition": "TemplateMatch",
+    "roi": [
+      1076,
+      280,
+      204,
+      207
+    ],
+    "template": "拜访_未填充爱心.png",
+    "green_mask": true,
+    "threshold": 0.9
+  },
+  "WH_点击聊天框": {
+    "doc": "事务所界面的聊天框互动",
+    "timeout": 3000,
+    "roi": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "recognition": "TemplateMatch",
+    "template": [
+      "聊天框.png"
+    ],
+    "action": "Click",
+    "post_wait_freezes": 2000,
+    "interrupt": [
+      "点击屏幕获取奖励"
+    ],
+    "next": "WH_Interaction_Run"
+  },
+  "动物园_点击聊天框": {
+    "doc": "动物园界面的聊天框互动",
+    "timeout": 30000,
+    "roi": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "recognition": "TemplateMatch",
+    "template": [
+      "聊天框.png"
+    ],
+    "action": "Click",
+    "post_wait_freezes": 2000,
+    "next": "Zoo_Interaction",
+    "interrupt": [
+      "点击屏幕获取奖励"
+    ]
+  },
+  "收音符": {
+    "doc": "动物园界面的音符收集",
+    "timeout": 30000,
+    "roi": [
+      355,
+      387,
+      363,
+      307
+    ],
+    "threshold": 0.8,
+    "recognition": "TemplateMatch",
+    "template": [
+      "working_house/音符1.png"
+    ],
+    "action": "Click",
+    "post_wait_freezes": 1000,
+    "next": "Zoo_Interaction",
+    "interrupt": [
+      "点击屏幕获取奖励"
+    ]
+  },
+  "点击聊天框_无限制版": {
+    "timeout": 60000,
+    "roi": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "recognition": "TemplateMatch",
+    "template": [
+      "聊天框.png"
+    ],
+    "threshold": 0.47,
+    "action": "Click",
+    "interrupt": [
+      "点击屏幕获取奖励"
+    ]
+  },
+  "Entry_WH_Interaction": {
+    "doc": "事务所互动入口 - 进入事务所进行聊天框互动",
+    "next": [
+      "Flag_WH_Entry",
+      "WorkingHouceIcon_WH_Interaction"
+    ],
+    "interrupt": [
+      "CallOutMenu",
+      "BackMainInMenu",
+      "EH_EntryWorkingHouce"
+    ]
+  },
+  "Flag_WH_Entry": {
+    "doc": "检查是否已在事务所界面 - 识别动物广场按钮",
+    "timeout": 3000,
+    "recognition": "OCR",
+    "roi": [
+      350,
+      650,
+      110,
+      40
+    ],
+    "expected": "动物",
+    "next": "WH_Interaction_Run",
+    "interrupt": [
+      "EH_EntryWorkingHouce",
+      "Click_正中下端_关闭"
+    ]
+  },
+  "WorkingHouceIcon_WH_Interaction": {
+    "doc": "主界面的事务所icon - 互动版",
+    "recognition": "OCR",
+    "roi": [
+      824,
+      554,
+      188,
+      150
+    ],
+    "action": "Click",
+    "expected": "^\\事务所$",
+    "post_wait_freezes": {
+      "time": 2000,
+      "target": [
+        1071,
+        655,
+        209,
+        65
+      ]
+    },
+    "next": "WH_Interaction_Run",
+    "interrupt": "EH_EntryWorkingHouce"
+  },
+  "WH_Interaction_Run": {
+    "doc": "事务所界面 - 寻找并点击聊天框，有就点/没有就结束",
+    "timeout": 5000,
+    "roi": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "recognition": "TemplateMatch",
+    "template": "聊天框.png",
+    "green_mask": true,
+    "action": "Click",
+    "post_wait_freezes": {
+      "time": 2000,
+      "target": [
+        1071,
+        655,
+        209,
+        65
+      ]
+    },
+    "interrupt": [
+      "SKIP",
+      "点击屏幕获取奖励",
+      "EH_EntryWorkingHouce",
+      "Click_正中下端_关闭"
+    ],
+    "next": "WH_Wait_Dialogue_End",
+    "on_error": "WH_Interaction_Done_Bridge"
+  },
+  "WH_Wait_Dialogue_End": {
+    "doc": "等待对话结束 - 识别动物广场按钮确认回到事务所界面，期间处理SKIP和奖励",
+    "timeout": 10000,
+    "recognition": "OCR",
+    "roi": [
+      350,
+      650,
+      110,
+      40
+    ],
+    "expected": "动物",
+    "interrupt": [
+      "SKIP",
+      "点击屏幕获取奖励",
+      "EH_EntryWorkingHouce",
+      "Click_正中下端_关闭"
+    ],
+    "next": "WH_Interaction_Done",
+    "on_error": "WH_Wait_Timeout_Bridge"
+  },
+  "WH_Wait_Timeout_Bridge": {
+    "doc": "桥接节点 - 等待对话超时也正常结束",
+    "next": "WH_Interaction_Done"
+  },
+  "WH_Interaction_Done_Bridge": {
+    "doc": "桥接节点 - 没找到聊天框也正常结束",
+    "next": "WH_Interaction_Done"
+  },
+  "WH_Interaction_Done": {
+    "doc": "事务所互动完成",
+    "next": []
+  },
+  "Entry_Zoo_Interaction": {
+    "doc": "动物园互动入口 - 进入事务所后进入动物园进行互动",
+    "next": [
+      "Flag_InZoo",
+      "Flag_InWH_EnterZoo",
+      "WorkingHouceIcon_Zoo"
+    ],
+    "interrupt": [
+      "CallOutMenu",
+      "BackMainInMenu",
+      "EH_EntryWorkingHouce"
+    ]
+  },
+  "Flag_InZoo": {
+    "doc": "检查是否已在动物园界面 - 识别动物状态文字",
+    "timeout": 3000,
+    "recognition": "OCR",
+    "roi": [
+      953,
+      653,
+      103,
+      35
+    ],
+    "expected": "动物状态",
+    "next": "Zoo_Interaction"
+  },
+  "Flag_InWH_EnterZoo": {
+    "doc": "点击动物广场进入动物园 - 无超时快速重试",
+    "recognition": "OCR",
+    "roi": [
+      350,
+      650,
+      110,
+      40
+    ],
+    "expected": "动物",
+    "action": "Click",
+    "pre_wait_freezes": 500,
+    "post_wait_freezes": {
+      "time": 1000,
+      "target": [
+        1071,
+        655,
+        209,
+        65
+      ]
+    },
+    "interrupt": [
+      "EH_EntryWorkingHouce",
+      "点击屏幕获取奖励",
+      "OK_屏幕中央"
+    ],
+    "next": "Flag_VerifyEnterZoo"
+  },
+  "Flag_VerifyEnterZoo": {
+    "doc": "验证是否成功进入动物园 - 识别动物状态文字",
+    "timeout": 3000,
+    "recognition": "OCR",
+    "roi": [
+      953,
+      653,
+      103,
+      35
+    ],
+    "expected": "动物状态",
+    "next": "Zoo_Interaction",
+    "on_error": "Retry_EnterZoo_1"
+  },
+  "Retry_EnterZoo_1": {
+    "doc": "重试进入动物园 - 第1次重试",
+    "recognition": "OCR",
+    "roi": [
+      350,
+      650,
+      110,
+      40
+    ],
+    "expected": "动物",
+    "action": "Click",
+    "pre_wait_freezes": {
+      "time": 1000,
+      "target": [
+        1071,
+        655,
+        209,
+        65
+      ]
+    },
+    "post_wait_freezes": {
+      "time": 2000,
+      "target": [
+        1071,
+        655,
+        209,
+        65
+      ]
+    },
+    "next": "Flag_VerifyEnterZoo_1",
+    "interrupt": "EH_EntryWorkingHouce"
+  },
+  "Flag_VerifyEnterZoo_1": {
+    "doc": "验证是否成功进入动物园 - 第1次重试验证",
+    "timeout": 3000,
+    "recognition": "OCR",
+    "roi": [
+      953,
+      653,
+      103,
+      35
+    ],
+    "expected": "动物状态",
+    "next": "Zoo_Interaction",
+    "on_error": "Retry_EnterZoo_2"
+  },
+  "Retry_EnterZoo_2": {
+    "doc": "重试进入动物园 - 第2次重试",
+    "recognition": "OCR",
+    "roi": [
+      350,
+      650,
+      110,
+      40
+    ],
+    "expected": "动物",
+    "action": "Click",
+    "pre_wait_freezes": {
+      "time": 1000,
+      "target": [
+        1071,
+        655,
+        209,
+        65
+      ]
+    },
+    "post_wait_freezes": {
+      "time": 2000,
+      "target": [
+        1071,
+        655,
+        209,
+        65
+      ]
+    },
+    "next": "Flag_VerifyEnterZoo_2",
+    "interrupt": "EH_EntryWorkingHouce"
+  },
+  "Flag_VerifyEnterZoo_2": {
+    "doc": "验证是否成功进入动物园 - 第2次重试验证",
+    "timeout": 3000,
+    "recognition": "OCR",
+    "roi": [
+      953,
+      653,
+      103,
+      35
+    ],
+    "expected": "动物状态",
+    "next": "Zoo_Interaction"
+  },
+  "WorkingHouceIcon_Zoo": {
+    "doc": "主界面的事务所icon - 动物园版",
+    "recognition": "OCR",
+    "roi": [
+      824,
+      554,
+      188,
+      150
+    ],
+    "action": "Click",
+    "expected": "^\\事务所$",
+    "post_wait_freezes": {
+      "time": 2000,
+      "target": [
+        1071,
+        655,
+        209,
+        65
+      ]
+    },
+    "next": "WH_EnterZoo",
+    "interrupt": "EH_EntryWorkingHouce"
+  },
+  "WH_EnterZoo": {
+    "doc": "点击动物广场按钮进入动物园",
+    "recognition": "OCR",
+    "roi": [
+      350,
+      650,
+      110,
+      40
+    ],
+    "expected": "动物",
+    "action": "Click",
+    "pre_wait_freezes": {
+      "time": 1000,
+      "target": [
+        1071,
+        655,
+        209,
+        65
+      ]
+    },
+    "post_wait_freezes": {
+      "time": 2000,
+      "target": [
+        1071,
+        655,
+        209,
+        65
+      ]
+    },
+    "next": "Flag_VerifyEnterZoo_FromWH",
+    "interrupt": "EH_EntryWorkingHouce"
+  },
+  "Flag_VerifyEnterZoo_FromWH": {
+    "doc": "验证是否成功进入动物园 - 从事务所进入",
+    "timeout": 3000,
+    "recognition": "OCR",
+    "roi": [
+      953,
+      653,
+      103,
+      35
+    ],
+    "expected": "动物状态",
+    "next": "Zoo_Interaction",
+    "on_error": "Retry_EnterZoo_FromWH_1"
+  },
+  "Retry_EnterZoo_FromWH_1": {
+    "doc": "重试进入动物园 - 从事务所第1次重试",
+    "recognition": "OCR",
+    "roi": [
+      350,
+      650,
+      110,
+      40
+    ],
+    "expected": "动物",
+    "action": "Click",
+    "pre_wait_freezes": {
+      "time": 1000,
+      "target": [
+        1071,
+        655,
+        209,
+        65
+      ]
+    },
+    "post_wait_freezes": {
+      "time": 2000,
+      "target": [
+        1071,
+        655,
+        209,
+        65
+      ]
+    },
+    "next": "Flag_VerifyEnterZoo_FromWH_1",
+    "interrupt": "EH_EntryWorkingHouce"
+  },
+  "Flag_VerifyEnterZoo_FromWH_1": {
+    "doc": "验证是否成功进入动物园 - 从事务所第1次重试验证",
+    "timeout": 3000,
+    "recognition": "OCR",
+    "roi": [
+      953,
+      653,
+      103,
+      35
+    ],
+    "expected": "动物状态",
+    "next": "Zoo_Interaction",
+    "on_error": "Retry_EnterZoo_FromWH_2"
+  },
+  "Retry_EnterZoo_FromWH_2": {
+    "doc": "重试进入动物园 - 从事务所第2次重试",
+    "recognition": "OCR",
+    "roi": [
+      350,
+      650,
+      110,
+      40
+    ],
+    "expected": "动物",
+    "action": "Click",
+    "pre_wait_freezes": {
+      "time": 1000,
+      "target": [
+        1071,
+        655,
+        209,
+        65
+      ]
+    },
+    "post_wait_freezes": {
+      "time": 2000,
+      "target": [
+        1071,
+        655,
+        209,
+        65
+      ]
+    },
+    "next": "Flag_VerifyEnterZoo_FromWH_2",
+    "interrupt": "EH_EntryWorkingHouce"
+  },
+  "Flag_VerifyEnterZoo_FromWH_2": {
+    "doc": "验证是否成功进入动物园 - 从事务所第2次重试验证",
+    "timeout": 3000,
+    "recognition": "OCR",
+    "roi": [
+      953,
+      653,
+      103,
+      35
+    ],
+    "expected": "动物状态",
+    "next": "Zoo_Interaction"
+  },
+  "Zoo_Interaction": {
+    "doc": "动物园界面 - 寻找并点击聊天框，有就点/没有就结束",
+    "timeout": 5000,
+    "roi": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "recognition": "TemplateMatch",
+    "template": "聊天框.png",
+    "green_mask": true,
+    "action": "Click",
+    "post_wait_freezes": {
+      "time": 2000,
+      "target": [
+        1071,
+        655,
+        209,
+        65
+      ]
+    },
+    "interrupt": [
+      "SKIP",
+      "点击屏幕获取奖励",
+      "EH_EntryWorkingHouce",
+      "Click_正中下端_关闭"
+    ],
+    "next": "Zoo_Wait_Dialogue_End",
+    "on_error": "Zoo_Interaction_Done_Bridge"
+  },
+  "Zoo_Wait_Dialogue_End": {
+    "doc": "等待对话结束 - 识别动物状态文字确认回到动物园界面，期间处理SKIP和奖励",
+    "timeout": 10000,
+    "recognition": "OCR",
+    "roi": [
+      953,
+      653,
+      103,
+      35
+    ],
+    "expected": "动物状态",
+    "interrupt": [
+      "SKIP",
+      "点击屏幕获取奖励",
+      "EH_EntryWorkingHouce",
+      "Click_正中下端_关闭"
+    ],
+    "next": "Zoo_Interaction_Done",
+    "on_error": "Zoo_Wait_Timeout_Bridge"
+  },
+  "Zoo_Wait_Timeout_Bridge": {
+    "doc": "桥接节点 - 等待对话超时也正常结束",
+    "next": "Zoo_Interaction_Done"
+  },
+  "Zoo_Interaction_Done_Bridge": {
+    "doc": "桥接节点 - 没找到聊天框也正常结束",
+    "next": "Zoo_Interaction_Done"
+  },
+  "Zoo_Interaction_Done": {
+    "doc": "动物园互动完成",
+    "next": []
+  }
+}

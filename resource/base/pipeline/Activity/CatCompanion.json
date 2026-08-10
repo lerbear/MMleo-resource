@@ -1,0 +1,139 @@
+{
+    "Entry_CatCompanion": {
+        "doc": "入口00：从游戏首页开始；若已在活动页面则直接匹配开启一周陪伴",
+        "next": ["CC_喵喵日记入口", "CC_开启一周陪伴"]
+    },
+
+    "CC_喵喵日记入口": {
+        "doc": "入口00-1：首页点击喵喵日记，点击后可能直接进入活动页面或进入活动列表",
+        "roi": [970, 19, 88, 75],
+        "recognition": "OCR",
+        "expected": "喵喵日记",
+        "action": "Click",
+        "post_wait_freezes": 1500,
+        "next": ["CC_开启一周陪伴", "CC_陪伴喵喵日记"]
+    },
+
+    "CC_陪伴喵喵日记": {
+        "doc": "入口00-2：活动列表点击陪伴喵喵日记（若点击喵喵日记后直接进入活动页面则跳过此节点）",
+        "roi": [704, 184, 241, 128],
+        "recognition": "OCR",
+        "expected": "陪伴喵喵日记",
+        "action": "Click",
+        "post_wait_freezes": 1500,
+        "next": ["CC_开启一周陪伴", "CC_选择角色"]
+    },
+
+    "CC_选择角色": {
+        "doc": "入口00-3：选择角色（可选，若从中途进入无此界面则跳过）",
+        "roi": [552, 615, 192, 55],
+        "recognition": "OCR",
+        "expected": "选择角色",
+        "action": "Click",
+        "post_wait_freezes": 1500,
+        "next": ["CC_开启一周陪伴"]
+    },
+
+    "CC_开启一周陪伴": {
+        "doc": "节点01：活动主页，点击开启一周陪伴进入陪伴界面",
+        "roi": [1005, 546, 224, 61],
+        "recognition": "OCR",
+        "expected": "开启一周陪伴",
+        "action": "Click",
+        "post_wait_freezes": 1500,
+        "next": ["CC_投喂", "CC_玩耍", "CC_清洁", "CC_休息"],
+        "interrupt": ["CC_弹窗_触发事件", "CC_弹窗_恭喜获得", "CC_周度结算", "CC_道具不足"]
+    },
+
+    "CC_投喂": {
+        "doc": "节点02-动作1：投喂，ColorMatch检测橙色(可用B<100;不可用B>190)",
+        "roi": [662, 549, 125, 80],
+        "recognition": "ColorMatch",
+        "lower": [150, 80, 0],
+        "upper": [255, 200, 100],
+        "count": 500,
+        "action": "Click",
+        "post_wait_freezes": 1500,
+        "next": ["CC_投喂", "CC_玩耍", "CC_清洁", "CC_休息", "CC_开启一周陪伴", "CC_喵喵日记入口"],
+        "interrupt": ["CC_弹窗_触发事件", "CC_弹窗_恭喜获得", "CC_周度结算", "CC_道具不足"]
+    },
+
+    "CC_玩耍": {
+        "doc": "节点02-动作2：玩耍，ColorMatch检测绿色(可用B<60;不可用B偏高)",
+        "roi": [822, 552, 102, 77],
+        "recognition": "ColorMatch",
+        "lower": [0, 100, 0],
+        "upper": [120, 255, 80],
+        "count": 500,
+        "action": "Click",
+        "post_wait_freezes": 1500,
+        "next": ["CC_投喂", "CC_玩耍", "CC_清洁", "CC_休息", "CC_开启一周陪伴", "CC_喵喵日记入口"],
+        "interrupt": ["CC_弹窗_触发事件", "CC_弹窗_恭喜获得", "CC_周度结算", "CC_道具不足"]
+    },
+
+    "CC_清洁": {
+        "doc": "节点02-动作3：清洁，ColorMatch检测蓝色(可用R<100;不可用R>180)",
+        "roi": [970, 554, 105, 79],
+        "recognition": "ColorMatch",
+        "lower": [0, 100, 180],
+        "upper": [120, 230, 255],
+        "count": 500,
+        "action": "Click",
+        "post_wait_freezes": 1500,
+        "next": ["CC_投喂", "CC_玩耍", "CC_清洁", "CC_休息", "CC_开启一周陪伴", "CC_喵喵日记入口"],
+        "interrupt": ["CC_弹窗_触发事件", "CC_弹窗_恭喜获得", "CC_周度结算", "CC_道具不足"]
+    },
+
+    "CC_休息": {
+        "doc": "节点02-动作4：休息，ColorMatch检测紫色(可用G<150;不可用G>200)",
+        "roi": [1118, 555, 115, 77],
+        "recognition": "ColorMatch",
+        "lower": [100, 0, 180],
+        "upper": [220, 150, 255],
+        "count": 500,
+        "action": "Click",
+        "post_wait_freezes": 1500,
+        "next": ["CC_投喂", "CC_玩耍", "CC_清洁", "CC_休息", "CC_开启一周陪伴", "CC_喵喵日记入口"],
+        "interrupt": ["CC_弹窗_触发事件", "CC_弹窗_恭喜获得", "CC_周度结算", "CC_道具不足"]
+    },
+
+    "CC_弹窗_触发事件": {
+        "doc": "节点03a：触发事件弹窗，Click点击安全区域继续",
+        "roi": [0, 50, 1280, 480],
+        "recognition": "OCR",
+        "expected": ["触发事件", "触发特殊事件"],
+        "action": "Click",
+        "target": [333, 565, 625, 105],
+        "post_wait_freezes": 1500,
+        "next": ["CC_投喂", "CC_玩耍", "CC_清洁", "CC_休息", "CC_开启一周陪伴", "CC_喵喵日记入口"]
+    },
+
+    "CC_弹窗_恭喜获得": {
+        "doc": "节点03b：恭喜获得弹窗，Click点击安全区域继续",
+        "roi": [0, 50, 1280, 480],
+        "recognition": "OCR",
+        "expected": ["恭喜获得", "点击屏幕"],
+        "action": "Click",
+        "target": [333, 565, 625, 105],
+        "post_wait_freezes": 1500,
+        "next": ["CC_投喂", "CC_玩耍", "CC_清洁", "CC_休息", "CC_开启一周陪伴", "CC_喵喵日记入口"]
+    },
+
+    "CC_周度结算": {
+        "doc": "节点04：识别分享为结算页面，Click点击空白区域关闭",
+        "roi": [1167, 71, 70, 86],
+        "recognition": "OCR",
+        "expected": "分享",
+        "action": "Click",
+        "target": [1185, 178, 61, 136],
+        "post_wait_freezes": 2000,
+        "next": ["CC_开启一周陪伴", "CC_喵喵日记入口"]
+    },
+
+    "CC_道具不足": {
+        "doc": "检测到道具不足时终止任务",
+        "recognition": "OCR",
+        "expected": "道具不足",
+        "action": "StopTask"
+    }
+}

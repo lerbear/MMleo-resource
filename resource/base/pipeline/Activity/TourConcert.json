@@ -1,0 +1,738 @@
+{
+    "Entry_TourMap": {
+        "doc": "interface中连接在Entry演唱会后面，默认已在打歌界面",
+        "next": [
+            "Flag_特别演唱会_next",
+            "Flag_TourMap_next",
+            "巡演_custom启动_输入",
+            "巡演_custom启动"
+        ],
+        "interrupt": [
+            "ComeToConcert_ByMenu",
+            "ComeToConcert"
+        ]
+    },
+    "Flag_巡演曲目列表界面": {
+        "doc": "使用该界面左下角的放弃作为识别特征",
+        "roi": [
+            0,
+            529,
+            217,
+            163
+        ],
+        "recognition": "TemplateMatch",
+        "template": "巡演_放弃.png"
+    },
+    "Flag_特别演唱会_next": {
+        "doc": "寻找特别演唱会入口",
+        "roi": [
+            63,
+            0,
+            543,
+            133
+        ],
+        "recognition": "OCR",
+        "expected": "^\\特别演唱会$",
+        "action": "Click",
+        "post_wait_freezes": 2000,
+        "next": "Click_巡演地图"
+    },
+    "Flag_TourMap_next": {
+        "doc": "已在巡演地图，使用右下角公演一览作为标识",
+        "roi": [
+            1066,
+            560,
+            187,
+            116
+        ],
+        "recognition": "OCR",
+        "expected": "^\\公演一览$",
+        "next": "Feat_search巡演关卡"
+    },
+    "Flag_TourMap": {
+        "doc": "现已加入Feat_打歌结算豪华午餐：原因是打完巡演第四首会直接回主界面",
+        "roi": [
+            1066,
+            560,
+            187,
+            116
+        ],
+        "recognition": "OCR",
+        "expected": "^\\公演一览$"
+    },
+    "Click_巡演地图": {
+        "doc": "点击弹窗中的巡演地图",
+        "roi": [
+            243,
+            96,
+            785,
+            535
+        ],
+        "recognition": "OCR",
+        "expected": "^\\巡演地图$",
+        "action": "Click",
+        "post_wait_freezes": {
+            "time": 2000,
+            "target": [
+                1071,
+                655,
+                209,
+                65
+            ]
+        },
+        "next": "Feat_search巡演关卡"
+    },
+    "Feat_search巡演关卡": {
+        "doc": "搜寻目标关卡，接受interface指定，或者自动找最后一个没打的关卡",
+        "next": [
+            "Flag_目标关卡_next",
+            "Flag_最近巡演关卡_next"
+        ],
+        "interrupt": "search巡演关卡_向左01"
+    },
+    "search巡演关卡_向左01": {
+        "doc": "其实是右划，直到来到巡演地图最左端",
+        "roi": [
+            1066,
+            560,
+            187,
+            116
+        ],
+        "recognition": "OCR",
+        "expected": "^\\公演一览$",
+        "action": "Swipe",
+        "begin": [
+            149,
+            115,
+            70,
+            76
+        ],
+        "end": [
+            943,
+            139,
+            70,
+            76
+        ],
+        "post_wait_freezes": 1000,
+        "next": [
+            "search巡演关卡_向左01_01",
+            "search巡演关卡_向左01"
+        ]
+    },
+    "search巡演关卡_向左01_01": {
+        "doc": "找到01",
+        "roi": [
+            96,
+            196,
+            1184,
+            331
+        ],
+        "recognition": "TemplateMatch",
+        "template": "TourConcert/巡演01.png",
+        "next": [
+            "Flag_目标关卡_next",
+            "Flag_最近巡演关卡_next"
+        ],
+        "interrupt": "search巡演关卡_向右搜"
+    },
+    "search巡演关卡_向右搜": {
+        "doc": "左划，向右搜",
+        "roi": [
+            1066,
+            560,
+            187,
+            116
+        ],
+        "recognition": "OCR",
+        "expected": "^\\公演一览$",
+        "action": "Swipe",
+        "end": [
+            149,
+            115,
+            70,
+            76
+        ],
+        "begin": [
+            943,
+            139,
+            70,
+            76
+        ],
+        "duration": 1000,
+        "next": "search巡演关卡_纯点击"
+    },
+    "search巡演关卡_纯点击": {
+        "action": "Swipe",
+        "begin": [
+            149,
+            115,
+            70,
+            76
+        ],
+        "end": [
+            200,
+            115,
+            70,
+            76
+        ],
+        "duration": 500,
+        "post_wait_freezes": 1000
+    },
+    "Flag_目标关卡_next": {
+        "doc": "目标关卡，interface中更改",
+        "roi": [
+            96,
+            196,
+            1184,
+            331
+        ],
+        "recognition": "TemplateMatch",
+        "template": "TourConcert/巡演01.png",
+        "threshold": 0.9,
+        "action": "Click",
+        "post_wait_freezes": 1000,
+        "next": [
+            "巡演_custom启动_输入",
+            "巡演_custom启动"
+        ],
+        "interrupt": "Click_正中下端_开始演唱会"
+    },
+    "Flag_最近巡演关卡_next": {
+        "doc": "不同巡演覆盖不同icon进去,未在其他位置进行测试",
+        "recognition": "TemplateMatch",
+        "roi": [
+            96,
+            196,
+            1184,
+            331
+        ],
+        "template": "TourConcert/巡演最新关卡icon.png",
+        "action": "Click",
+        "post_wait_freezes": 1000,
+        "next": [
+            "巡演_custom启动_输入",
+            "巡演_custom启动"
+        ],
+        "interrupt": "Click_正中下端_开始演唱会"
+    },
+    "巡演_custom启动": {
+        "doc": "使用该界面左下角的放弃作为识别特征",
+        "roi": [
+            0,
+            529,
+            217,
+            163
+        ],
+        "recognition": "TemplateMatch",
+        "template": "巡演_放弃.png",
+        "action": "Custom",
+        "custom_action": "TourConcert",
+        "custom_action_param": {
+            "tour_count": 1
+        }
+    },
+    "巡演_custom启动_输入": {
+        "doc": "用于在interface中接收输入次数(为了使option的优先级高于advanced)",
+        "roi": [
+            0,
+            529,
+            217,
+            163
+        ],
+        "recognition": "TemplateMatch",
+        "template": "巡演_放弃.png",
+        "action": "Custom",
+        "custom_action": "TourConcert",
+        "custom_action_param": {
+            "tour_count": 1
+        },
+        "enabled": false
+    },
+    "Click_正中下端_开始演唱会": {
+        "doc": "目标关卡，interface中更改",
+        "roi": [
+            331,
+            413,
+            575,
+            307
+        ],
+        "recognition": "OCR",
+        "expected": "开始演唱会",
+        "threshold": 0.9,
+        "action": "Click",
+        "post_wait_freezes": 1000
+    },
+    "for_编队调整_巡演1": {
+        "roi": [
+            89,
+            158,
+            269,
+            150
+        ],
+        "recognition": "OCR",
+        "expected": [
+            "演唱会组队01"
+        ]
+    },
+    "for_编队调整_巡演2": {
+        "roi": [
+            89,
+            158,
+            269,
+            150
+        ],
+        "recognition": "OCR",
+        "expected": [
+            "演唱会组队01"
+        ]
+    },
+    "for_编队调整_巡演3": {
+        "roi": [
+            89,
+            158,
+            269,
+            150
+        ],
+        "recognition": "OCR",
+        "expected": [
+            "演唱会组队01"
+        ]
+    },
+    "for_编队调整_巡演4": {
+        "roi": [
+            89,
+            158,
+            269,
+            150
+        ],
+        "recognition": "OCR",
+        "expected": [
+            "演唱会组队01"
+        ]
+    },
+    "终止巡演进程": {
+        "doc": "在custom中识别到该节点被执行，作为终止进程的信号",
+        "recognition": "DirectHit",
+        "focus": "即将终止巡演进程..."
+    },
+    "Feat_巡演BP调整": {
+        "doc": "用于最后一首歌的BP调整,interface中选10就去切10修改enable",
+        "next": [
+            "Feat_巡演BP调整_切10",
+            "Feat_巡演BP调整_切3"
+        ]
+    },
+    "Feat_巡演BP调整_切10": {
+        "next": "巡演BP调整_组队界面10BP",
+        "interrupt": "切10_BPicon",
+        "enabled": false
+    },
+    "Feat_巡演BP调整_切3": {
+        "next": "巡演BP调整_组队界面3BP",
+        "interrupt": "切3_BPicon"
+    },
+    "巡演BP调整_组队界面3BP": {
+        "roi": [
+            532,
+            570,
+            305,
+            78
+        ],
+        "recognition": "OCR",
+        "expected": [
+            "BP -3$",
+            "BP-3$"
+        ]
+    },
+    "巡演BP调整_组队界面10BP": {
+        "roi": [
+            532,
+            570,
+            305,
+            78
+        ],
+        "recognition": "OCR",
+        "expected": [
+            "BP -10",
+            "BP-10"
+        ]
+    },
+    "切3_BPicon": {
+        "roi": [
+            563,
+            528,
+            220,
+            192
+        ],
+        "recognition": "OCR",
+        "expected": "BP消耗",
+        "action": "Click",
+        "post_wait_freezes": 1000,
+        "next": "切3_search3",
+        "interrupt": "BP消耗下划_NC"
+    },
+    "切10_BPicon": {
+        "roi": [
+            563,
+            528,
+            220,
+            192
+        ],
+        "recognition": "OCR",
+        "expected": "BP消耗",
+        "action": "Click",
+        "post_wait_freezes": 1000,
+        "next": "切10_search10",
+        "interrupt": "BP调整_上划"
+    },
+    "切3_search3": {
+        "doc": "找3",
+        "roi": [
+            276,
+            156,
+            181,
+            400
+        ],
+        "recognition": "OCR",
+        "expected": [
+            "消耗3BP",
+            "3BP"
+        ],
+        "target_offset": [
+            520,
+            0,
+            0,
+            0
+        ],
+        "action": "Click",
+        "post_wait_freezes": 1000,
+        "next": "Click_正中下端_关闭"
+    },
+    "切10_search10": {
+        "doc": "找10",
+        "roi": [
+            276,
+            156,
+            181,
+            400
+        ],
+        "recognition": "OCR",
+        "expected": [
+            "消耗10BP",
+            "10BP"
+        ],
+        "target_offset": [
+            520,
+            0,
+            0,
+            0
+        ],
+        "action": "Click",
+        "post_wait_freezes": 1000,
+        "next": "Click_正中下端_关闭"
+    },
+    "BP消耗下划_NC": {
+        "roi": [
+            464,
+            0,
+            349,
+            145
+        ],
+        "recognition": "OCR",
+        "expected": "BP消耗设置",
+        "action": "Swipe",
+        "begin": [
+            585,
+            209,
+            45,
+            38
+        ],
+        "end": [
+            585,
+            473,
+            45,
+            38
+        ],
+        "post_wait_freezes": {
+            "time": 1000,
+            "target": [
+                238,
+                106,
+                826,
+                498
+            ]
+        }
+    },
+    "巡演BP调整_3BP": {
+        "doc": "识别编队界面3BP的icon",
+        "next": [
+            "Flag_已在目标BP_巡演last"
+        ],
+        "interrupt": [
+            "BP调整_BP消耗icon"
+        ]
+    },
+    "Flag_已在目标BP_巡演last": {
+        "doc": "在interface中拿后续模版覆盖",
+        "roi": [
+            532,
+            570,
+            305,
+            78
+        ],
+        "recognition": "OCR",
+        "expected": [
+            "BP -10",
+            "BP-10"
+        ]
+    },
+    "BP调整_TO_巡演last": {
+        "doc": "不需要,识别范围为BP消耗弹窗内，找其他BP通过上下划设置出口",
+        "roi": [
+            276,
+            156,
+            181,
+            400
+        ],
+        "recognition": "OCR",
+        "expected": [
+            "消耗1OBP",
+            "消耗10BP",
+            "1OBP"
+        ],
+        "target_offset": [
+            520,
+            0,
+            0,
+            0
+        ],
+        "action": "Click",
+        "post_wait_freezes": 1000,
+        "next": "Click_正中下端_关闭"
+    },
+    "Entry_巡演后领取星光奖励": {
+        "doc": "点击奖励直到出现前往巡回地图",
+        "next": [
+            "巡演星光奖励领取_星光icon_on",
+            "巡演星光奖励领取_星光icon_off"
+        ],
+        "interrupt": [
+            "ComeToConcert_ByMenu",
+            "ComeToConcert"
+        ]
+    },
+    "巡演星光奖励领取_星光icon_on": {
+        "doc": "抄的Flag_StarConcertIcon_on",
+        "roi": [
+            291,
+            0,
+            212,
+            122
+        ],
+        "recognition": "TemplateMatch",
+        "template": [
+            "StartConcertIcon.png"
+        ],
+        "next": "Feat_巡演后领取星光奖励"
+    },
+    "巡演星光奖励领取_星光icon_off": {
+        "doc": "抄的Flag_StarConcertIcon_off",
+        "roi": [
+            291,
+            0,
+            212,
+            122
+        ],
+        "recognition": "TemplateMatch",
+        "template": [
+            "StarConcertIcon_off.png"
+        ],
+        "action": "Click",
+        "next": "巡演星光奖励领取_星光icon_on"
+    },
+    "Feat_巡演后领取星光奖励": {
+        "doc": "在interface中将Flag_StarConcertIcon_on的next接上这个",
+        "roi": [
+            496,
+            205,
+            173,
+            155
+        ],
+        "recognition": "TemplateMatch",
+        "threshold": 0.6,
+        "template": [
+            "钻石礼盒.png",
+            "通行证礼盒.png",
+            "宝石礼盒.png"
+        ],
+        "template_doc": "有时候这里会是通信证标志，找到icon放进template列表",
+        "action": "Click",
+        "post_wait_freezes": {
+            "time": 2000,
+            "target": [
+                1071,
+                655,
+                209,
+                65
+            ]
+        },
+        "next": [
+            "巡演星光奖励领取_flag四演出结束",
+            "巡演星光奖励领取_前往纪念音乐节地图",
+            "巡演星光奖励领取_前往巡回演唱会地图",
+            "Feat_巡演后领取星光奖励"
+        ],
+        "interrupt": [
+            "找回昨日次数",
+            "点击屏幕获取奖励",
+            "OK_pt增加时弹出的奖励界面",
+            "活动期间pt达标跳出的卡面领取",
+            "Click_正中下端_确认",
+            "Click_星光ver"
+        ]
+    },
+    "巡演星光奖励领取_flag四演出结束": {
+        "doc": "作为一个出口",
+        "roi": [
+            0,
+            70,
+            691,
+            584
+        ],
+        "recognition": "TemplateMatch",
+        "template": [
+            "四演出结束.png"
+        ],
+        "green_mask": true
+    },
+    "巡演星光奖励领取_前往巡回演唱会地图": {
+        "doc": "前往巡回演唱会地图",
+        "roi": [
+            790,
+            424,
+            372,
+            270
+        ],
+        "recognition": "OCR",
+        "expected": [
+            "前往巡回演唱"
+        ],
+        "action": "Click",
+        "post_wait_freezes": 1000,
+        "next": "Flag_TourMap"
+    },
+    "巡演星光奖励领取_前往纪念音乐节地图": {
+        "doc": "前往纪念音乐节地图",
+        "roi": [
+            790,
+            424,
+            372,
+            270
+        ],
+        "recognition": "OCR",
+        "expected": [
+            "前往纪念音乐"
+        ],
+        "action": "Click",
+        "post_wait_freezes": 1000,
+        "next": "Flag_TourMap"
+    },
+    "Feat_难度调整_巡演ver": {
+        "doc": "需要哪个难度就在interface中修改Flag的template和'难度调整'node的expected",
+        "next": "Flag_目标难度_巡演ver",
+        "interrupt": [
+            "Back难度调整_in选组_巡演ver",
+            "难度调整_巡演ver"
+        ]
+    },
+    "Feat_难度调整_End_巡演ver": {
+        "doc": "在interface中连接后续节点",
+        "next": []
+    },
+    "Back难度调整_in选组_巡演ver": {
+        "doc": "在组合选择界面",
+        "roi": [
+            29,
+            0,
+            279,
+            140
+        ],
+        "recognition": "OCR",
+        "expected": "^\\组合选择$",
+        "action": "Key",
+        "key": 111,
+        "post_wait_freezes": {
+            "time": 2000,
+            "target": [
+                1071,
+                655,
+                209,
+                65
+            ]
+        },
+        "next": "难度调整_巡演ver"
+    },
+    "难度调整_巡演ver": {
+        "doc": "在选曲界面，巡演可用",
+        "roi": [
+            603,
+            369,
+            677,
+            182
+        ],
+        "recognition": "OCR",
+        "expected": "^\\简单$",
+        "action": "Click",
+        "post_wait_freezes": {
+            "time": 500,
+            "target": [
+                1071,
+                655,
+                209,
+                65
+            ]
+        },
+        "next": [
+            "下载歌曲",
+            "确认歌曲"
+        ]
+    },
+    "Flag_目标难度_巡演ver": {
+        "doc": "编队界面左上标,在interface中修改难度",
+        "roi": [
+            46,
+            33,
+            348,
+            217
+        ],
+        "recognition": "TemplateMatch",
+        "template": "难度上标_简单.png",
+        "next": "Feat_难度调整_End"
+    },
+    "for_reco_原唱_in_tc": {
+        "doc": "原唱组合识别",
+        "roi": [
+            0,
+            145,
+            662,
+            274
+        ],
+        "recognition": "OCR",
+        "expected": [
+            "使用原唱组合的成员完成第4曲"
+        ]
+    },
+    "for_reco_last_in_tc": {
+        "doc": "只是作为验证最后一首歌的辅助手段,相等就设置10，不等不管，优先级依旧是顺位为最高",
+        "roi": [
+            905,
+            116,
+            328,
+            74
+        ],
+        "recognition": "OCR",
+        "expected": [
+            ""
+        ]
+    }
+}

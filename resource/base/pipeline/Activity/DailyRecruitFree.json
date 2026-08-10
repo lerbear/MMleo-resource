@@ -1,0 +1,56 @@
+{
+    "ScoutFreeInMain": {
+        "doc": "在主界面寻找免费送抽字样，找到就执行后续，没找到说明抽了，卡死，继续下个任务就好",
+        "roi": [
+            894,
+            500,
+            169,
+            142
+        ],
+        "recognition": "OCR",
+        "expected": [
+            "1日1次",
+            "免费！"
+        ],
+        "action": "Click",
+        "post_wait_freezes": {
+            "time": 2000,
+            "target": [
+                1071,
+                655,
+                209,
+                65
+            ]
+        },
+        "next": [
+            "ScoutFreeInRecruit"
+        ],
+        "interrupt": [
+            "Swipe1InReCruit"
+        ]
+    },
+    "ScoutFreeInRecruit": {
+        "doc": "在招募界面寻找免费1次招募，后接确认招募的标准流程",
+        "roi": [
+            846,
+            484,
+            252,
+            200
+        ],
+        "recognition": "OCR",
+        "expected": [
+            "免费招募"
+        ],
+        "action": "Click",
+        "target_offset": [
+            0,
+            50,
+            0,
+            0
+        ],
+        "next": [
+            "OKInRecruit"
+        ],
+        "focus": "每日免费单抽，抽取中ing"
+    }
+}
