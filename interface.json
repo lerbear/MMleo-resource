@@ -566,6 +566,18 @@
       ]
     },
     {
+      "name": "活动曲打歌",
+      "entry": "Entry_ActivitySongLoop",
+      "doc": "自动导航至活动曲打歌界面，消耗通行证循环打歌，通行证耗尽或达到次数时结束",
+      "option": [
+        "活动曲打歌执行次数",
+        "是否检测自动"
+      ],
+      "advanced": [
+        "手动输入活动曲打歌执行次数"
+      ]
+    },
+    {
       "name": "巡演代打_联动ver（未适配）",
       "entry": "Entry_TourMap",
       "doc": [
@@ -2115,6 +2127,89 @@
       ],
       "default_case": "体力耗尽（推荐）"
     },
+    "活动曲打歌执行次数": {
+      "doc": [
+        "活动曲打歌的次数",
+        "选择\"通行证耗尽\"会一直打歌直到通行证不足",
+        "选择\"前往高级设置\"可自定义输入次数"
+      ],
+      "cases": [
+        {
+          "name": "通行证耗尽（推荐）",
+          "doc": "持续打歌直到通行证耗尽",
+          "pipeline_override": {
+            "Entry_ActivitySongLoop": {
+              "custom_action_param": -1
+            }
+          }
+        },
+        {
+          "name": "1次",
+          "pipeline_override": {
+            "Entry_ActivitySongLoop": {
+              "custom_action_param": 1
+            }
+          }
+        },
+        {
+          "name": "3次",
+          "pipeline_override": {
+            "Entry_ActivitySongLoop": {
+              "custom_action_param": 3
+            }
+          }
+        },
+        {
+          "name": "5次",
+          "pipeline_override": {
+            "Entry_ActivitySongLoop": {
+              "custom_action_param": 5
+            }
+          }
+        },
+        {
+          "name": "7次",
+          "pipeline_override": {
+            "Entry_ActivitySongLoop": {
+              "custom_action_param": 7
+            }
+          }
+        },
+        {
+          "name": "前往高级设置自定义次数",
+          "pipeline_override": {}
+        }
+      ],
+      "default_case": "通行证耗尽（推荐）"
+    },
+    "是否检测自动": {
+      "doc": [
+        "是否在每轮打歌前检测并开启自动开关",
+        "开启：使用 OCR 识别自动开关状态并自动开启",
+        "关闭：跳过检测，保留当前自动状态（需手动提前开启自动）"
+      ],
+      "cases": [
+        {
+          "name": "开启",
+          "doc": "使用 OCR 检测自动开关状态",
+          "pipeline_override": {
+            "Entry_ActivitySongLoop": {
+              "custom_action_param_detect_auto": true
+            }
+          }
+        },
+        {
+          "name": "关闭",
+          "doc": "跳过自动开关检测，保留当前状态",
+          "pipeline_override": {
+            "Entry_ActivitySongLoop": {
+              "custom_action_param_detect_auto": false
+            }
+          }
+        }
+      ],
+      "default_case": "开启"
+    },
     "巡演BP规划": {
       "cases": [
         {
@@ -2354,6 +2449,17 @@
       "pipeline_override": {
         "Entry_AutoRegularConcert": {
           "custom_action_param": "{输入打歌次数}"
+        }
+      }
+    },
+    "手动输入活动曲打歌执行次数": {
+      "doc": "请输入不带标点符号和空格的纯数字，举例:5。输入-1表示通行证耗尽模式",
+      "field": "输入活动曲打歌次数",
+      "type": "int",
+      "default": "-1",
+      "pipeline_override": {
+        "Entry_ActivitySongLoop": {
+          "custom_action_param": "{输入活动曲打歌次数}"
         }
       }
     },

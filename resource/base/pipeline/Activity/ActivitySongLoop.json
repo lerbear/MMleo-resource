@@ -1,0 +1,216 @@
+{
+    "Entry_ActivitySongLoop": {
+        "doc": "活动曲打歌入口，从任意界面导航至活动曲选择界面后循环打歌",
+        "action": "Custom",
+        "custom_action": "ActivitySongAutoLoop",
+        "custom_action_param": -1,
+        "next": []
+    },
+    "Flag_活动曲选曲大厅": {
+        "doc": "State 1-2: 从任意界面进入选曲大厅并点击特别演唱会标签，interrupt 复用星光演唱会 ComeToConcert_ByMenu + ComeToConcert 机制",
+        "interrupt": [
+            "ComeToConcert_ByMenu",
+            "ComeToConcert"
+        ],
+        "next": [
+            "Feat_点击特别演唱会标签"
+        ]
+    },
+    "Feat_点击特别演唱会标签": {
+        "doc": "State 2: 在选曲大厅点击顶部'特别演唱会'标签",
+        "roi": [
+            498,
+            23,
+            117,
+            63
+        ],
+        "recognition": "OCR",
+        "expected": "特别演唱会",
+        "action": "Click",
+        "post_wait_freezes": 1500,
+        "next": [
+            "Feat_点击活动歌曲卡片"
+        ]
+    },
+    "Feat_点击活动歌曲卡片": {
+        "doc": "State 3: 在特别演唱会分类弹窗点击'活动歌曲'卡片",
+        "roi": [
+            515,
+            384,
+            260,
+            215
+        ],
+        "recognition": "OCR",
+        "expected": "活动歌曲",
+        "action": "Click",
+        "post_wait_freezes": 1500
+    },
+    "Feat_活动曲确定": {
+        "doc": "State 4: 在活动曲选择与难度界面点击右下角'确定'按钮",
+        "roi": [
+            1005,
+            588,
+            195,
+            61
+        ],
+        "recognition": "OCR",
+        "expected": "确定",
+        "action": "Click",
+        "post_wait_freezes": 1500,
+        "next": [
+            "活动曲确定完成"
+        ]
+    },
+    "活动曲确定完成": {
+        "doc": "State 4 确定完成汇聚点",
+        "recognition": "DirectHit"
+    },
+    "Flag_活动曲State4_查看奖励": {
+        "doc": "State 4 辅助识别: 活动曲选择界面的'查看奖励'按钮，仅识别不点击",
+        "roi": [
+            948,
+            322,
+            110,
+            37
+        ],
+        "recognition": "OCR",
+        "expected": "查看奖励",
+        "only_rec": true
+    },
+    "Feat_活动曲打歌开启自动": {
+        "doc": "State 5: 检查并开启活动曲 Live Unit 自动开关，OCR 文字识别方式，受 detect_auto 配置控制",
+        "next": [
+            "NoNeedToEnableAutomatic_活动曲",
+            "EnableAutomatic_活动曲"
+        ]
+    },
+    "NoNeedToEnableAutomatic_活动曲": {
+        "doc": "OCR 识别到'自动 ON'或'ON'文字（已开启状态），无需点击",
+        "roi": [
+            807,
+            598,
+            85,
+            91
+        ],
+        "recognition": "OCR",
+        "expected": [
+            "自动 ON",
+            "ON"
+        ],
+        "next": "活动曲自动已开启"
+    },
+    "EnableAutomatic_活动曲": {
+        "doc": "OCR 识别到'自动 OFF'或'OFF'文字（未开启状态），点击切换为ON",
+        "roi": [
+            807,
+            598,
+            85,
+            91
+        ],
+        "recognition": "OCR",
+        "expected": [
+            "自动 OFF",
+            "OFF"
+        ],
+        "action": "Click",
+        "post_wait_freezes": 500,
+        "next": "活动曲自动已开启"
+    },
+    "活动曲自动已开启": {
+        "doc": "自动开关已开启汇聚点",
+        "recognition": "DirectHit"
+    },
+    "Feat_活动曲开始演唱会": {
+        "doc": "State 5→6: 点击 Live Unit 的'开始演唱会'按钮，next 分流到通行证弹窗/打歌中/彩歌下载",
+        "roi": [
+            934,
+            580,
+            238,
+            109
+        ],
+        "recognition": "OCR",
+        "expected": "开始演唱会",
+        "action": "Click",
+        "next": [
+            "选择消耗通行证的数量_活动曲",
+            "活动曲演唱会打歌中",
+            "彩歌需要数据下载"
+        ]
+    },
+    "选择消耗通行证的数量_活动曲": {
+        "doc": "State 6: 识别通行证倍率弹窗",
+        "roi": [
+            419,
+            0,
+            442,
+            136
+        ],
+        "recognition": "OCR",
+        "expected": "选择消耗通行证的数量",
+        "next": [
+            "通行证确认_开始演唱会_活动曲"
+        ]
+    },
+    "通行证确认_开始演唱会_活动曲": {
+        "doc": "State 6: 点击通行证弹窗内的'开始演唱会'按钮，识别失败则判定通行证耗尽",
+        "roi": [
+            696,
+            589,
+            167,
+            59
+        ],
+        "recognition": "OCR",
+        "expected": "开始演唱会",
+        "action": "Click",
+        "next": "活动曲演唱会打歌中"
+    },
+    "活动曲演唱会打歌中": {
+        "doc": "State 7: 等待活动曲演唱会结束，复用普通演唱会的 OCR 识别特征",
+        "recognition": "OCR",
+        "roi": [
+            7,
+            7,
+            416,
+            71
+        ],
+        "expected": [
+            "演唱会热度",
+            "CLEAR"
+        ],
+        "next": [
+            "for_end_after_concert_1",
+            "for_end_after_concert_2",
+            "for_end_after_concert_3"
+        ]
+    },
+    "Feat_从活动主界面回State4": {
+        "doc": "State 8→4: 结算后回到活动主界面，点击'活动歌曲演唱会'按钮回到 State 4（循环中每轮结算后经过此界面，首次进入不经过）",
+        "roi": [
+            57,
+            585,
+            231,
+            51
+        ],
+        "recognition": "OCR",
+        "expected": "活动歌曲演唱会",
+        "action": "Click",
+        "post_wait_freezes": 1500,
+        "next": [
+            "Flag_活动曲State4确认"
+        ]
+    },
+    "Flag_活动曲State4确认": {
+        "doc": "State 8: 确认已回跳至 State 4（活动曲选择与难度界面），主识别'确定'按钮，辅助识别'查看奖励'按钮",
+        "roi": [
+            1005,
+            588,
+            195,
+            61
+        ],
+        "recognition": "OCR",
+        "expected": "确定",
+        "interrupt": [
+            "Flag_活动曲State4_查看奖励"
+        ]
+    }
+}
