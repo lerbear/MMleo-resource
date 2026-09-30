@@ -13,14 +13,15 @@
     "Flag_StarConcertIcon_on": {
         "doc": "已在星光演唱会界面的识别",
         "roi": [
-            291,
-            0,
-            212,
-            122
+            670,
+            31,
+            36,
+            39
         ],
         "recognition": "TemplateMatch",
+        "threshold": 0.85,
         "template": [
-            "StartConcertIcon.png"
+            "StarConcertAutoTicketIcon.png"
         ],
         "next": "星光打歌循环"
     },
@@ -287,14 +288,15 @@
     "Click_星光ver": {
         "doc": "不在星光界面也点(",
         "roi": [
-            291,
-            0,
-            212,
-            122
+            670,
+            31,
+            36,
+            39
         ],
         "recognition": "TemplateMatch",
+        "threshold": 0.85,
         "template": [
-            "StartConcertIcon.png"
+            "StarConcertAutoTicketIcon.png"
         ],
         "action": "Click",
         "target": [

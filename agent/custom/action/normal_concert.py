@@ -46,20 +46,20 @@ BP_RECOVERY_OVERRIDES = {
 # 调整消耗的BP数 -> pipeline_override 映射表
 BP_TARGET_OVERRIDES = {
     0: {  # 0BP
-        "Flag_已在目标BP": {"template": "BPicon-BP0.png"},
-        "BP调整_TO": {"template": ["消耗0BP.png", "消耗0BP1.png"]},
+        "Flag_已在目标BP": {"expected": ["BP -0$", "BP-0$", "^-0$"], "replace": ["O", "0"]},
+        "BP调整_TO": {"expected": ["^1倍$"]},
     },
     1: {  # 1BP
-        "Flag_已在目标BP": {"template": "BPicon-BP1.png"},
-        "BP调整_TO": {"template": ["消耗1BP.png", "消耗1BP1.png"]},
+        "Flag_已在目标BP": {"expected": ["BP -1$", "BP-1$", "^-1$"], "replace": ["O", "0"]},
+        "BP调整_TO": {"expected": ["^5倍$"]},
     },
     2: {  # 2BP
-        "Flag_已在目标BP": {"template": "BPicon-BP2.png"},
-        "BP调整_TO": {"template": ["消耗2BP.png", "消耗2BP1.png"]},
+        "Flag_已在目标BP": {"expected": ["BP -2$", "BP-2$", "^-2$"], "replace": ["O", "0"]},
+        "BP调整_TO": {"expected": ["^8倍$"]},
     },
     3: {  # 3BP
-        "Flag_已在目标BP": {"template": "BPicon-BP3.png"},
-        "BP调整_TO": {"template": ["消耗3BP.png", "消耗3BP1.png"]},
+        "Flag_已在目标BP": {"expected": ["BP -3$", "BP-3$", "^-3$"], "replace": ["O", "0"]},
+        "BP调整_TO": {"expected": ["^10倍$"]},
     },
 }
 

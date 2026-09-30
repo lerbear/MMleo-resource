@@ -314,11 +314,18 @@
             532,
             570,
             305,
-            130
+            78
         ],
-        "recognition": "TemplateMatch",
-        "threshold": 0.99,
-        "template": "BPicon-BP0.png",
+        "recognition": "OCR",
+        "expected": [
+            "BP -0$",
+            "BP-0$",
+            "^-0$"
+        ],
+        "replace": [
+            "O",
+            "0"
+        ],
         "next":"Feat_BP调整_End"
     },
     "Flag_已在目标BP-0": {
@@ -407,7 +414,7 @@
         //     400
         // ],
         "roi": [711,176,121,383],
-        "recognition": "TemplateMatch",
+        "recognition": "OCR",
         // "recognition": "OCR",
         // "expected": [
         //     "消耗OBP",
@@ -415,7 +422,9 @@
         //     "^\\0BP$",
         //     "^\\OBP$"
         // ],
-        "template":["消耗0BP.png","消耗0BP1.png"],
+        "expected": [
+            "^1倍$"
+        ],
         "target_offset": [
             100,
             0,
@@ -424,7 +433,7 @@
         ],
         "action": "Click",
         "post_wait_freezes": 1000,
-        "threshold":0.9,
+
         "next": "BP调整_Click_正中下端_关闭"
     },
         "BP调整_Click_正中下端_关闭": {
@@ -493,8 +502,10 @@
         //     "^\\OBP$"
         // ],
         "roi": [711,176,121,383],
-        "recognition": "TemplateMatch",
-        "template": ["消耗0BP.png","消耗0BP1.png"],
+        "recognition": "OCR",
+        "expected": [
+            "^1倍$"
+        ],
         "next": [
             "BP调整_TO",
             "BP调整_上划"

@@ -141,14 +141,15 @@
     "Flag_星光演唱会": {
         "doc": "回到星光演唱会界面的识别,要加next去interface加",
         "roi": [
-            63,
-            0,
-            544,
-            143
+            670,
+            31,
+            36,
+            39
         ],
         "recognition": "TemplateMatch",
+        "threshold": 0.85,
         "template": [
-            "StartConcertIcon.png"
+            "StarConcertAutoTicketIcon.png"
         ]
     },
     "Flag_演唱会": {

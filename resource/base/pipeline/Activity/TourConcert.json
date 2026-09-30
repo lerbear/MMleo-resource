@@ -524,14 +524,15 @@
     "巡演星光奖励领取_星光icon_on": {
         "doc": "抄的Flag_StarConcertIcon_on",
         "roi": [
-            291,
-            0,
-            212,
-            122
+            670,
+            31,
+            36,
+            39
         ],
         "recognition": "TemplateMatch",
+        "threshold": 0.85,
         "template": [
-            "StartConcertIcon.png"
+            "StarConcertAutoTicketIcon.png"
         ],
         "next": "Feat_巡演后领取星光奖励"
     },
