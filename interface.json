@@ -633,7 +633,8 @@
       "entry": "Entry_AutoContinuousReading",
       "option": [
         "连续阅读预设次数",
-        "阅读已读故事"
+        "阅读已读故事",
+        "偶像故事"
       ]
     },
     {
@@ -748,6 +749,26 @@
             "Entry_AutoContinuousReading": {
               "custom_action_param": {
                 "read_already_read": true
+              }
+            }
+          }
+        }
+      ],
+      "default_case": "No"
+    },
+    "偶像故事": {
+      "doc": "开启后进入偶像故事连读模式：不检查checkbox（沿用当前页面筛选），读完当前偶像的列表后点击右箭头切换下一个偶像，连续两个偶像都没有可读故事时才结束。到末尾会循环回第一个偶像",
+      "cases": [
+        {
+          "name": "No",
+          "pipeline_override": {}
+        },
+        {
+          "name": "Yes",
+          "pipeline_override": {
+            "Entry_AutoContinuousReading": {
+              "custom_action_param": {
+                "idol_story_mode": true
               }
             }
           }
