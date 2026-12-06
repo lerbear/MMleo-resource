@@ -200,7 +200,7 @@
         ]
     },
     "Flag_活动曲State4确认": {
-        "doc": "State 8: 确认已回跳至 State 4（活动曲选择与难度界面），主识别'确定'按钮，辅助识别'查看奖励'按钮",
+        "doc": "State 8: 确认已回跳至 State 4（活动曲选择与难度界面），OCR识别'确定'按钮。作为override next的第二候选：巡演经Feat_从活动主界面回State4点中间界面后到达此节点，箱活结算后直接fallback到此节点",
         "roi": [
             1005,
             588,
@@ -208,9 +208,6 @@
             61
         ],
         "recognition": "OCR",
-        "expected": "确定",
-        "interrupt": [
-            "Flag_活动曲State4_查看奖励"
-        ]
+        "expected": "确定"
     }
 }

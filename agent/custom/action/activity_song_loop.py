@@ -157,7 +157,8 @@ class ActivitySongAutoLoop(CustomAction):
             override = {
                 "Feat_演唱会结算": {
                     "next": [
-                        "Feat_从活动主界面回State4"
+                        "Feat_从活动主界面回State4",
+                        "Flag_活动曲State4确认"
                     ]
                 }
             }
