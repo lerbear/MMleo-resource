@@ -45,20 +45,21 @@ BP_RECOVERY_OVERRIDES = {
 
 # 调整消耗的BP数 -> pipeline_override 映射表
 BP_TARGET_OVERRIDES = {
-    0: {  # 0BP
-        "Flag_已在目标BP": {"expected": ["BP -0$", "BP-0$", "^-0$"], "replace": ["O", "0"]},
-        "BP调整_TO": {"expected": ["^1倍$"]},
+    0: {},  # 不调整BP（interface case index=0）
+    1: {  # 0BP
+        "Flag_已在目标BP": {"expected": ["BP -0$", "BP-0$", "^-0$", "^0$"], "replace": ["O", "0"]},
+        "BP调整_TO": {"expected": ["^0倍$"], "replace": ["O", "0"]},
     },
-    1: {  # 1BP
-        "Flag_已在目标BP": {"expected": ["BP -1$", "BP-1$", "^-1$"], "replace": ["O", "0"]},
+    2: {  # 1BP
+        "Flag_已在目标BP": {"expected": ["BP -1$", "BP-1$", "^-1$", "^1$"], "replace": ["O", "0"]},
         "BP调整_TO": {"expected": ["^5倍$"]},
     },
-    2: {  # 2BP
-        "Flag_已在目标BP": {"expected": ["BP -2$", "BP-2$", "^-2$"], "replace": ["O", "0"]},
+    3: {  # 2BP
+        "Flag_已在目标BP": {"expected": ["BP -2$", "BP-2$", "^-2$", "^2$"], "replace": ["O", "0"]},
         "BP调整_TO": {"expected": ["^8倍$"]},
     },
-    3: {  # 3BP
-        "Flag_已在目标BP": {"expected": ["BP -3$", "BP-3$", "^-3$"], "replace": ["O", "0"]},
+    4: {  # 3BP
+        "Flag_已在目标BP": {"expected": ["BP -3$", "BP-3$", "^-3$", "^3$"], "replace": ["O", "0"]},
         "BP调整_TO": {"expected": ["^10倍$"]},
     },
 }
