@@ -688,9 +688,75 @@
       "name": "陪伴猫咪",
       "entry": "Entry_CatCompanion",
       "doc": "自动完成喵喵日记陪伴流程，循环执行投喂/玩耍/清洁/休息"
+    },
+    {
+      "name": "合成游戏",
+      "entry": "Entry_CompositeGame",
+      "doc": "每年只活一个月",
+      "option": [
+        "订单与资源箱管理"
+      ]
+    },
+    {
+      "name": "SoloLive",
+      "entry": "Entry_SoloLive",
+      "doc": "自动打一场个人演唱会（SoloLive），支持从主界面导航、打歌与结算后回到主界面"
+    },
+    {
+      "name": "PhotoBattle",
+      "entry": "Entry_Photobattle",
+      "doc": "自动PhotoBattle，支持主界面导航及写真界面直接启动"
     }
   ],
   "option": {
+    "订单与资源箱管理": {
+      "cases": [
+        {
+          "name": "自动提交订单and使用药水资源箱",
+          "pipeline_override": {
+            "Entry_CompositeGame": {
+              "custom_action_param": {
+                "submit_order": 1,
+                "zyx4": 1
+              }
+            }
+          }
+        },
+        {
+          "name": "自动提交订单and不使用药水资源箱",
+          "pipeline_override": {
+            "Entry_CompositeGame": {
+              "custom_action_param": {
+                "submit_order": 1,
+                "zyx4": 0
+              }
+            }
+          }
+        },
+        {
+          "name": "不提交订单and使用药水资源箱",
+          "pipeline_override": {
+            "Entry_CompositeGame": {
+              "custom_action_param": {
+                "submit_order": 0,
+                "zyx4": 1
+              }
+            }
+          }
+        },
+        {
+          "name": "不提交订单and不使用药水资源箱",
+          "pipeline_override": {
+            "Entry_CompositeGame": {
+              "custom_action_param": {
+                "submit_order": 0,
+                "zyx4": 0
+              }
+            }
+          }
+        }
+      ]
+    },
     "连续阅读预设次数": {
       "cases": [
         {
