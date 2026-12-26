@@ -101,6 +101,28 @@ def _deep_merge(base: dict, override: dict) -> dict:
     return result
 
 
+def _extract_next_names(raw_next) -> list:
+    """把 get_node_data 返回的 next 统一成节点名列表。
+
+    注意：运行时接口可能返回字符串数组，也可能返回对象数组
+    （形如 {'anchor':…, 'jump_back':…, 'name':…}）。若直接把 dict str() 成
+    字符串再传给 override，会被 PipelineChecker 判为非法节点名而整段拒收。
+    """
+    if isinstance(raw_next, str):
+        return [raw_next]
+    if isinstance(raw_next, list):
+        names = []
+        for item in raw_next:
+            if isinstance(item, dict):
+                name = item.get("name")
+                if isinstance(name, str):
+                    names.append(name)
+            elif isinstance(item, str):
+                names.append(item)
+        return names
+    return []
+
+
 def _load_task_config() -> tuple:
     """从 config.json 读取 自动普通演唱会 的选项索引和高级设置
     Returns: (option_map, advanced_data)
@@ -292,13 +314,8 @@ class NormalConcertAutoLoop(CustomAction):
             # 若在这里整段硬编码 next，会把资源里升级后新增的 [JumpBack] 兜底链一起冲掉
             # （迁移前这些节点挂在独立的 interrupt 字段上，不受 next 覆写影响）。
             # 因此保留资源原有 next，只把自定义锚点插入到 [JumpBack] 链之前。
-            base_next = []
             node_def = context.get_node_data("Feat_演唱会结算") or {}
-            raw_next = node_def.get("next", [])
-            if isinstance(raw_next, str):
-                base_next = [raw_next]
-            elif isinstance(raw_next, list):
-                base_next = [str(x) for x in raw_next]
+            base_next = _extract_next_names(node_def.get("next"))
             if not base_next:
                 # 读不到节点定义时退化为原有选歌锚点，行为与上一版一致
                 base_next = [

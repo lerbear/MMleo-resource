@@ -8,6 +8,28 @@ from maa.custom_action import CustomAction
 from maa.context import Context
 
 
+def _extract_next_names(raw_next) -> list:
+    """把 get_node_data 返回的 next 统一成节点名列表。
+
+    运行时接口可能返回字符串数组，也可能返回对象数组
+    （形如 {'anchor':…, 'jump_back':…, 'name':…}）；直接 str() 会把 dict 变成
+    字符串而被 PipelineChecker 拒收。
+    """
+    if isinstance(raw_next, str):
+        return [raw_next]
+    if isinstance(raw_next, list):
+        names = []
+        for item in raw_next:
+            if isinstance(item, dict):
+                name = item.get("name")
+                if isinstance(name, str):
+                    names.append(name)
+            elif isinstance(item, str):
+                names.append(item)
+        return names
+    return []
+
+
 # 活动曲打歌执行次数选项索引 -> loop_count 映射表
 LOOP_COUNT_MAP = {
     0: -1,  # 通行证耗尽（推荐）
@@ -157,13 +179,8 @@ class ActivitySongAutoLoop(CustomAction):
 
             # 同 normal_concert：v5.1 起 interrupt 并入 next，
             # 整段覆写会丢掉资源的 [JumpBack] 退出链，这里只取退出链拼在自定义锚点之后
-            base_next = []
             node_def = context.get_node_data("Feat_演唱会结算") or {}
-            raw_next = node_def.get("next", [])
-            if isinstance(raw_next, str):
-                base_next = [raw_next]
-            elif isinstance(raw_next, list):
-                base_next = [str(x) for x in raw_next]
+            base_next = _extract_next_names(node_def.get("next"))
             if not base_next:
                 base_next = [
                     "Flag_星光演唱会",
