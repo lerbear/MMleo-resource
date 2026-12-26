@@ -287,17 +287,41 @@ class NormalConcertAutoLoop(CustomAction):
                 logger.info(f"Round {j+1}: BP sufficient, concert starting normally...")
 
             logger.info("Concert in progress, waiting for settlement...")
+
+            # 动态读取资源当前定义：MaaFramework v5.1 起 interrupt 已并入 next，
+            # 若在这里整段硬编码 next，会把资源里升级后新增的 [JumpBack] 兜底链一起冲掉
+            # （迁移前这些节点挂在独立的 interrupt 字段上，不受 next 覆写影响）。
+            # 因此保留资源原有 next，只把自定义锚点插入到 [JumpBack] 链之前。
+            base_next = []
+            node_def = context.get_node_data("Feat_演唱会结算") or {}
+            raw_next = node_def.get("next", [])
+            if isinstance(raw_next, str):
+                base_next = [raw_next]
+            elif isinstance(raw_next, list):
+                base_next = [str(x) for x in raw_next]
+            if not base_next:
+                # 读不到节点定义时退化为原有选歌锚点，行为与上一版一致
+                base_next = [
+                    "Flag_星光演唱会",
+                    "Flag_演唱会",
+                    "Flag_巡演曲目列表界面",
+                    "Flag_TourMap",
+                ]
+
+            anchor = "Flag_普通演唱会确认"
+            merged = [x for x in base_next if x != anchor]
+            insert_at = len(merged)
+            for i, item in enumerate(merged):
+                if item.startswith("[JumpBack]"):
+                    insert_at = i
+                    break
+            merged.insert(insert_at, anchor)
+
             override = {
                 "Feat_演唱会结算": {
-                    "next": [
-                        "Flag_星光演唱会",
-                        "Flag_演唱会",
-                        "Flag_巡演曲目列表界面",
-                        "Flag_TourMap",
-                        "Flag_普通演唱会确认"
-                    ]
+                    "next": merged
                 },
-                "Flag_普通演唱会确认": {
+                anchor: {
                     "roi": [886, 491, 394, 229],
                     "recognition": "OCR",
                     "expected": ["确定", "确认"]

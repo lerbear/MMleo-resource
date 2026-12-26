@@ -154,12 +154,28 @@ class ActivitySongAutoLoop(CustomAction):
 
             # State 7→8: 等待结算并回跳 State 4
             logger.info("Concert in progress, waiting for settlement...")
+
+            # 同 normal_concert：v5.1 起 interrupt 并入 next，
+            # 整段覆写会丢掉资源的 [JumpBack] 退出链，这里只取退出链拼在自定义锚点之后
+            base_next = []
+            node_def = context.get_node_data("Feat_演唱会结算") or {}
+            raw_next = node_def.get("next", [])
+            if isinstance(raw_next, str):
+                base_next = [raw_next]
+            elif isinstance(raw_next, list):
+                base_next = [str(x) for x in raw_next]
+            if not base_next:
+                base_next = [
+                    "Flag_星光演唱会",
+                    "Flag_演唱会",
+                    "Flag_巡演曲目列表界面",
+                    "Flag_TourMap",
+                ]
+
+            jump_chain = [x for x in base_next if x.startswith("[JumpBack]")]
             override = {
                 "Feat_演唱会结算": {
-                    "next": [
-                        "Feat_从活动主界面回State4",
-                        "Flag_活动曲State4确认"
-                    ]
+                    "next": ["Feat_从活动主界面回State4", "Flag_活动曲State4确认"] + jump_chain
                 }
             }
             nodes3 = context.run_task("Feat_演唱会结算", pipeline_override=override).nodes
