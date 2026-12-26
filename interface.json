@@ -642,16 +642,6 @@
       "entry": "StartReading"
     },
     {
-      "name": "Test_OCR_自动按钮",
-      "entry": "Test_OCR_AutoButton",
-      "doc": "全屏OCR测试:检测自动按钮位置(ON/OFF/自动)。必须在演唱会界面运行"
-    },
-    {
-      "name": "Test_OCR_Checkbox",
-      "entry": "Test_OCR_Checkbox",
-      "doc": "全屏OCR测试:检测'仅显示未读'checkbox位置。必须在故事界面运行"
-    },
-    {
       "name": "生日纪念活动",
       "entry": "Entry_BirthdayActivity",
       "doc": "自动导航到纪念活动界面并上交礼物，不提供礼物购买功能",
@@ -683,11 +673,6 @@
           "template": "temp_activity/九周年系列/九周年火组活动主界面icon.png"
         }
       }
-    },
-    {
-      "name": "陪伴猫咪",
-      "entry": "Entry_CatCompanion",
-      "doc": "自动完成喵喵日记陪伴流程，循环执行投喂/玩耍/清洁/休息"
     },
     {
       "name": "合成游戏",
