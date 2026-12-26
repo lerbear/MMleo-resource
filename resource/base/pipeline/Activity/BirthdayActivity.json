@@ -3,12 +3,10 @@
         "doc": "找寻生日界面入口，只有banner",
         "next": [
             "Flag_Main",
-            "BA_ComeToPho"
+            "BA_ComeToPho",
+            "[JumpBack]BackMainInMenu",
+            "[JumpBack]BackMainByMenu"
         ],
-        "interrupt": [
-            "BackMainInMenu",
-            "BackMainByMenu"
-        ]
     },
     "Swipe_forBA": {
         "doc": "划动左下角banner",
@@ -77,8 +75,10 @@
         "recognition": "OCR",
         "expected": "公告",
         "action": "Click",
-        "next": "BA_fromAnn",
-        "interrupt": "SwipeInAnn"
+        "next": [
+            "BA_fromAnn",
+            "[JumpBack]SwipeInAnn"
+        ],
     },
     "BA_fromAnn": {
         "roi": [
@@ -231,8 +231,10 @@
         ],
         "recognition": "TemplateMatch",
         "template": "BA_拍摄icon.png",
-        "next": "Flag_结束拍摄",
-        "interrupt": "Click_拍摄"
+        "next": [
+            "Flag_结束拍摄",
+            "[JumpBack]Click_拍摄"
+        ],
     },
     "Flag_结束拍摄": {
         "roi": [

@@ -52,13 +52,11 @@
         "action": "Click",
         "next": [
             "新卡片移入休息室提示",
-            "Flag_Recruit"
+            "Flag_Recruit",
+            "[JumpBack]跳过，在招募结算",
+            "[JumpBack]OK,在招募结算",
+            "[JumpBack]Click_正中下端_关闭"
         ],
-        "interrupt": [
-            "跳过，在招募结算",
-            "OK,在招募结算",
-            "Click_正中下端_关闭"
-        ]
     },
     "跳过，在招募结算": {
         "doc": "跳过，已适配新ui",
@@ -72,9 +70,9 @@
         "expected": "SKIP",
         "action": "Click",
         "next": [
-            "OK,在招募结算"
+            "OK,在招募结算",
+            "[JumpBack]Click_正中下端_关闭"
         ],
-        "interrupt": "Click_正中下端_关闭"
     },
     "OK,在招募结算": {
         "doc": "OK",

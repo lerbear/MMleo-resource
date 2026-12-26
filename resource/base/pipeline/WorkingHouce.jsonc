@@ -2,12 +2,10 @@
   "Entry_WorkingHouce": {
     "doc": "找寻事务所入口",
     "next": [
-      "WorkingHouceIcon"
+      "WorkingHouceIcon",
+      "[JumpBack]CallOutMenu",
+      "[JumpBack]BackMainInMenu"
     ],
-    "interrupt": [
-      "CallOutMenu",
-      "BackMainInMenu"
-    ]
   },
   "WorkingHouceIcon": {
     "doc": "主界面的事务所icon",
@@ -29,8 +27,10 @@
         65
       ]
     },
-    "next": "Flag_WorkingHouce_next",
-    "interrupt": "EH_EntryWorkingHouce"
+    "next": [
+      "Flag_WorkingHouce_next",
+      "[JumpBack]EH_EntryWorkingHouce"
+    ],
   },
   "EH_EntryWorkingHouce": {
     "doc": "有时候会跳出活动提示框,EH等异常处理仅作为interrup使用，不连接后续节点也不在interface中进行更改",
@@ -43,8 +43,10 @@
     ],
     "action": "Click",
     "expected": "^\\关闭$",
-    "next": "EH_EntryWorkingHouce_End",
-    "interrupt": "EH_EntryWorkingHouce_1"
+    "next": [
+      "EH_EntryWorkingHouce_End",
+      "[JumpBack]EH_EntryWorkingHouce_1"
+    ],
   },
   "EH_EntryWorkingHouce_1": {
     "doc": "有时候会跳出活动提示框",
@@ -93,11 +95,11 @@
       130
     ],
     "expected": "拜访事务所",
-    "next": "Flag_选择偶像工作_next",
-    "interrupt": [
-      "Click_正中下端_关闭",
-      "WH_偶像工作"
-    ]
+    "next": [
+      "Flag_选择偶像工作_next",
+      "[JumpBack]Click_正中下端_关闭",
+      "[JumpBack]WH_偶像工作"
+    ],
   },
   "WH_偶像工作": {
     "doc": "单击偶像工作图标",
@@ -234,9 +236,9 @@
     ],
     "expected": "参加工作成员",
     "next": [
-      "参加工作成员_开始连续工作"
+      "参加工作成员_开始连续工作",
+      "[JumpBack]参加工作成员_连续工作"
     ],
-    "interrupt": "参加工作成员_连续工作"
   },
   "Click_辅助工作": {
     "doc": "识别OFF按钮",
@@ -284,9 +286,9 @@
     "action": "Click",
     "expected": "推荐编队",
     "next": [
-      "参加工作成员_消耗检测"
+      "参加工作成员_消耗检测",
+      "[JumpBack]参加工作成员_连续工作"
     ],
-    "interrupt": "参加工作成员_连续工作"
   },
   "参加工作成员_连续工作": {
     "doc": "同样没做人员调整",
@@ -447,12 +449,12 @@
         65
       ]
     },
-    "next": "拜访事务所_随机拜访",
-    "interrupt": [
-      "Click_正中下端_关闭",
-      "Start_拜访事务所_NC",
-      "EH_EntryWorkingHouce"
-    ]
+    "next": [
+      "拜访事务所_随机拜访",
+      "[JumpBack]Click_正中下端_关闭",
+      "[JumpBack]Start_拜访事务所_NC",
+      "[JumpBack]EH_EntryWorkingHouce"
+    ],
   },
   "Start_拜访事务所_NC": {
     "doc": "找寻拜访事务所入口,纯interrupt会造成嵌套，回溯时会回到循环内,所以后面不接next就行",
@@ -509,10 +511,10 @@
     }
   },
   "Back_事务所_By_ESC": {
-    "next": "Flag_WorkingHouce_nonext",
-    "interrupt": [
-      "Press_ESC"
-    ]
+    "next": [
+      "Flag_WorkingHouce_nonext",
+      "[JumpBack]Press_ESC"
+    ],
   },
   "Flag_WorkingHouce_nonext": {
     "doc": "用拜访事务所作为标志，正好复制一份进拜访",
@@ -621,10 +623,10 @@
     ],
     "action": "Click",
     "post_wait_freezes": 2000,
-    "interrupt": [
-      "点击屏幕获取奖励"
-    ],
-    "next": "WH_Interaction_Run"
+    "next": [
+      "WH_Interaction_Run",
+      "[JumpBack]点击屏幕获取奖励"
+    ]
   },
   "动物园_点击聊天框": {
     "doc": "动物园界面的聊天框互动",
@@ -641,10 +643,10 @@
     ],
     "action": "Click",
     "post_wait_freezes": 2000,
-    "next": "Zoo_Interaction",
-    "interrupt": [
-      "点击屏幕获取奖励"
-    ]
+    "next": [
+      "Zoo_Interaction",
+      "[JumpBack]点击屏幕获取奖励"
+    ],
   },
   "收音符": {
     "doc": "动物园界面的音符收集",
@@ -662,12 +664,13 @@
     ],
     "action": "Click",
     "post_wait_freezes": 1000,
-    "next": "Zoo_Interaction",
-    "interrupt": [
-      "点击屏幕获取奖励"
-    ]
+    "next": [
+      "Zoo_Interaction",
+      "[JumpBack]点击屏幕获取奖励"
+    ],
   },
   "点击聊天框_无限制版": {
+    "next": ["[JumpBack]点击屏幕获取奖励"],
     "timeout": 60000,
     "roi": [
       0,
@@ -680,22 +683,16 @@
       "聊天框.png"
     ],
     "threshold": 0.47,
-    "action": "Click",
-    "interrupt": [
-      "点击屏幕获取奖励"
-    ]
-  },
+    "action": "Click"  },
   "Entry_WH_Interaction": {
     "doc": "事务所互动入口 - 进入事务所进行聊天框互动",
     "next": [
       "Flag_WH_Entry",
-      "WorkingHouceIcon_WH_Interaction"
+      "WorkingHouceIcon_WH_Interaction",
+      "[JumpBack]CallOutMenu",
+      "[JumpBack]BackMainInMenu",
+      "[JumpBack]EH_EntryWorkingHouce"
     ],
-    "interrupt": [
-      "CallOutMenu",
-      "BackMainInMenu",
-      "EH_EntryWorkingHouce"
-    ]
   },
   "Flag_WH_Entry": {
     "doc": "检查是否已在事务所界面 - 识别动物广场按钮",
@@ -708,11 +705,11 @@
       40
     ],
     "expected": "动物",
-    "next": "WH_Interaction_Run",
-    "interrupt": [
-      "EH_EntryWorkingHouce",
-      "Click_正中下端_关闭"
-    ]
+    "next": [
+      "WH_Interaction_Run",
+      "[JumpBack]EH_EntryWorkingHouce",
+      "[JumpBack]Click_正中下端_关闭"
+    ],
   },
   "WorkingHouceIcon_WH_Interaction": {
     "doc": "主界面的事务所icon - 互动版",
@@ -734,8 +731,10 @@
         65
       ]
     },
-    "next": "WH_Interaction_Run",
-    "interrupt": "EH_EntryWorkingHouce"
+    "next": [
+      "WH_Interaction_Run",
+      "[JumpBack]EH_EntryWorkingHouce"
+    ],
   },
   "WH_Interaction_Run": {
     "doc": "事务所界面 - 寻找并点击聊天框，有就点/没有就结束",
@@ -759,13 +758,13 @@
         65
       ]
     },
-    "interrupt": [
-      "SKIP",
-      "点击屏幕获取奖励",
-      "EH_EntryWorkingHouce",
-      "Click_正中下端_关闭"
+    "next": [
+      "WH_Wait_Dialogue_End",
+      "[JumpBack]SKIP",
+      "[JumpBack]点击屏幕获取奖励",
+      "[JumpBack]EH_EntryWorkingHouce",
+      "[JumpBack]Click_正中下端_关闭"
     ],
-    "next": "WH_Wait_Dialogue_End",
     "on_error": "WH_Interaction_Done_Bridge"
   },
   "WH_Wait_Dialogue_End": {
@@ -779,13 +778,13 @@
       40
     ],
     "expected": "动物",
-    "interrupt": [
-      "SKIP",
-      "点击屏幕获取奖励",
-      "EH_EntryWorkingHouce",
-      "Click_正中下端_关闭"
+    "next": [
+      "WH_Interaction_Done",
+      "[JumpBack]SKIP",
+      "[JumpBack]点击屏幕获取奖励",
+      "[JumpBack]EH_EntryWorkingHouce",
+      "[JumpBack]Click_正中下端_关闭"
     ],
-    "next": "WH_Interaction_Done",
     "on_error": "WH_Wait_Timeout_Bridge"
   },
   "WH_Wait_Timeout_Bridge": {
@@ -805,13 +804,11 @@
     "next": [
       "Flag_InZoo",
       "Flag_InWH_EnterZoo",
-      "WorkingHouceIcon_Zoo"
+      "WorkingHouceIcon_Zoo",
+      "[JumpBack]CallOutMenu",
+      "[JumpBack]BackMainInMenu",
+      "[JumpBack]EH_EntryWorkingHouce"
     ],
-    "interrupt": [
-      "CallOutMenu",
-      "BackMainInMenu",
-      "EH_EntryWorkingHouce"
-    ]
   },
   "Flag_InZoo": {
     "doc": "检查是否已在动物园界面 - 识别动物状态文字",
@@ -847,12 +844,12 @@
         65
       ]
     },
-    "interrupt": [
-      "EH_EntryWorkingHouce",
-      "点击屏幕获取奖励",
-      "OK_屏幕中央"
-    ],
-    "next": "Flag_VerifyEnterZoo"
+    "next": [
+      "Flag_VerifyEnterZoo",
+      "[JumpBack]EH_EntryWorkingHouce",
+      "[JumpBack]点击屏幕获取奖励",
+      "[JumpBack]OK_屏幕中央"
+    ]
   },
   "Flag_VerifyEnterZoo": {
     "doc": "验证是否成功进入动物园 - 识别动物状态文字",
@@ -897,8 +894,10 @@
         65
       ]
     },
-    "next": "Flag_VerifyEnterZoo_1",
-    "interrupt": "EH_EntryWorkingHouce"
+    "next": [
+      "Flag_VerifyEnterZoo_1",
+      "[JumpBack]EH_EntryWorkingHouce"
+    ],
   },
   "Flag_VerifyEnterZoo_1": {
     "doc": "验证是否成功进入动物园 - 第1次重试验证",
@@ -943,8 +942,10 @@
         65
       ]
     },
-    "next": "Flag_VerifyEnterZoo_2",
-    "interrupt": "EH_EntryWorkingHouce"
+    "next": [
+      "Flag_VerifyEnterZoo_2",
+      "[JumpBack]EH_EntryWorkingHouce"
+    ],
   },
   "Flag_VerifyEnterZoo_2": {
     "doc": "验证是否成功进入动物园 - 第2次重试验证",
@@ -979,8 +980,10 @@
         65
       ]
     },
-    "next": "WH_EnterZoo",
-    "interrupt": "EH_EntryWorkingHouce"
+    "next": [
+      "WH_EnterZoo",
+      "[JumpBack]EH_EntryWorkingHouce"
+    ],
   },
   "WH_EnterZoo": {
     "doc": "点击动物广场按钮进入动物园",
@@ -1011,8 +1014,10 @@
         65
       ]
     },
-    "next": "Flag_VerifyEnterZoo_FromWH",
-    "interrupt": "EH_EntryWorkingHouce"
+    "next": [
+      "Flag_VerifyEnterZoo_FromWH",
+      "[JumpBack]EH_EntryWorkingHouce"
+    ],
   },
   "Flag_VerifyEnterZoo_FromWH": {
     "doc": "验证是否成功进入动物园 - 从事务所进入",
@@ -1057,8 +1062,10 @@
         65
       ]
     },
-    "next": "Flag_VerifyEnterZoo_FromWH_1",
-    "interrupt": "EH_EntryWorkingHouce"
+    "next": [
+      "Flag_VerifyEnterZoo_FromWH_1",
+      "[JumpBack]EH_EntryWorkingHouce"
+    ],
   },
   "Flag_VerifyEnterZoo_FromWH_1": {
     "doc": "验证是否成功进入动物园 - 从事务所第1次重试验证",
@@ -1103,8 +1110,10 @@
         65
       ]
     },
-    "next": "Flag_VerifyEnterZoo_FromWH_2",
-    "interrupt": "EH_EntryWorkingHouce"
+    "next": [
+      "Flag_VerifyEnterZoo_FromWH_2",
+      "[JumpBack]EH_EntryWorkingHouce"
+    ],
   },
   "Flag_VerifyEnterZoo_FromWH_2": {
     "doc": "验证是否成功进入动物园 - 从事务所第2次重试验证",
@@ -1141,13 +1150,13 @@
         65
       ]
     },
-    "interrupt": [
-      "SKIP",
-      "点击屏幕获取奖励",
-      "EH_EntryWorkingHouce",
-      "Click_正中下端_关闭"
+    "next": [
+      "Zoo_Wait_Dialogue_End",
+      "[JumpBack]SKIP",
+      "[JumpBack]点击屏幕获取奖励",
+      "[JumpBack]EH_EntryWorkingHouce",
+      "[JumpBack]Click_正中下端_关闭"
     ],
-    "next": "Zoo_Wait_Dialogue_End",
     "on_error": "Zoo_Interaction_Done_Bridge"
   },
   "Zoo_Wait_Dialogue_End": {
@@ -1161,13 +1170,13 @@
       35
     ],
     "expected": "动物状态",
-    "interrupt": [
-      "SKIP",
-      "点击屏幕获取奖励",
-      "EH_EntryWorkingHouce",
-      "Click_正中下端_关闭"
+    "next": [
+      "Zoo_Interaction_Done",
+      "[JumpBack]SKIP",
+      "[JumpBack]点击屏幕获取奖励",
+      "[JumpBack]EH_EntryWorkingHouce",
+      "[JumpBack]Click_正中下端_关闭"
     ],
-    "next": "Zoo_Interaction_Done",
     "on_error": "Zoo_Wait_Timeout_Bridge"
   },
   "Zoo_Wait_Timeout_Bridge": {

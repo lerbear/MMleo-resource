@@ -30,11 +30,9 @@
         "doc": "找寻入口",
         "next": [
             "TaleIcon",
-            "Flag_Tale_next"
-        ],
-        "interrupt": [
-            "CallOutMenu",
-            "BackMainInMenu"
+            "Flag_Tale_next",
+            "[JumpBack]CallOutMenu",
+            "[JumpBack]BackMainInMenu"
         ],
         "enabled": false
     },
@@ -172,8 +170,10 @@
             0,
             0
         ],
-        "next": "RequiredClickForMenu",
-        "interrupt": "语音下载_无语音"
+        "next": [
+            "RequiredClickForMenu",
+            "[JumpBack]语音下载_无语音"
+        ],
     },
     "语音下载_无语音": {
         "doc": "语音下载提示，选择无语音模式",
@@ -217,8 +217,10 @@
         "recognition": "TemplateMatch",
         "template": "菜单icon_tale.png",
         "action": "Click",
-        "next": "Flag_EndReading",
-        "interrupt": "SkipInTale"
+        "next": [
+            "Flag_EndReading",
+            "[JumpBack]SkipInTale"
+        ],
     },
     "Flag_EndReading": {
         "doc": "终止阅读的标志",

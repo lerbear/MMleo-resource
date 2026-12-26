@@ -33,11 +33,9 @@
         "recognition": "OCR",
         "expected": "属性",
         "next": [
-            "全部歌曲_属性"
+            "全部歌曲_属性",
+            "[JumpBack]属性_切换"
         ],
-        "interrupt": [
-            "属性_切换"
-        ]
     },
     "属性_切换": {
         "roi": [
@@ -71,11 +69,9 @@
         "recognition": "OCR",
         "expected": "类别",
         "next": [
-            "全部歌曲_类别"
+            "全部歌曲_类别",
+            "[JumpBack]类别_切换"
         ],
-        "interrupt": [
-            "类别_切换"
-        ]
     },
     "类别_切换": {
         "roi": [

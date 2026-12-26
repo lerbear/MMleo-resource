@@ -75,9 +75,9 @@
         ],
         "expected": "^\\高级自动组队$",
         "next": [
-            "Feat_自动组队_End"
+            "Feat_自动组队_End",
+            "[JumpBack]高级自动组队_确认组队"
         ],
-        "interrupt": "高级自动组队_确认组队"
     },
     "高级自动组队_确认组队": {
         "doc": "click确认组队",
@@ -190,20 +190,18 @@
     "Feat_BP回复_End": {
         "doc": "连接打歌",
         "next": [
-            "Feat_打歌"
+            "Feat_打歌",
+            "[JumpBack]开始演唱会_通行证的数量",
+            "[JumpBack]彩歌需要数据下载"
         ],
-        "interrupt": [
-            "开始演唱会_通行证的数量",
-            "彩歌需要数据下载"
-        ]
     },
     "Feat_难度调整": {
         "doc": "需要哪个难度就在interface中修改Flag的template和'难度调整'node的expected",
-        "next": "Flag_目标难度",
-        "interrupt": [
-            "Back难度调整_in选组",
-            "难度调整"
-        ]
+        "next": [
+            "Flag_目标难度",
+            "[JumpBack]Back难度调整_in选组",
+            "[JumpBack]难度调整"
+        ],
     },
     "Feat_难度调整_End": {
         "doc": "在interface中连接后续节点",
@@ -558,12 +556,16 @@
         "next": "调整_回到编队01"
     },
     "调整_寻找目标编队": {
-        "next": "Flag_目标编队",
-        "interrupt": "调整_Click右箭头"
+        "next": [
+            "Flag_目标编队",
+            "[JumpBack]调整_Click右箭头"
+        ],
     },
     "调整_回到编队01": {
-        "next": "调整_Flag_编队01",
-        "interrupt": "调整_Click左箭头"
+        "next": [
+            "调整_Flag_编队01",
+            "[JumpBack]调整_Click左箭头"
+        ],
     },
     "Feat_编队调整_End": {
         "doc": "作为出口，便于在interface中连接",
@@ -733,12 +735,10 @@
         "action": "Click",
         "next": [
             "Feat_打歌",
-            "Feat_BP回复"
+            "Feat_BP回复",
+            "[JumpBack]开始演唱会_通行证的数量",
+            "[JumpBack]彩歌需要数据下载"
         ],
-        "interrupt": [
-            "开始演唱会_通行证的数量",
-            "彩歌需要数据下载"
-        ]
     },
     "Feat_打歌": {
         "doc": "中途退出和中途暂停都丢入内层了",

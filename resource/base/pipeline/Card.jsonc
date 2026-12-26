@@ -3,11 +3,9 @@
         "doc": "找寻卡片仓库入口",
         "next": [
             "CardIcon",
-            "Flag_Card_next"
-        ],
-        "interrupt": [
-            "CallOutMenu",
-            "BackMainInMenu"
+            "Flag_Card_next",
+            "[JumpBack]CallOutMenu",
+            "[JumpBack]BackMainInMenu"
         ],
         "enabled": false
     },

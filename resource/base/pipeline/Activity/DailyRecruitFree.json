@@ -23,11 +23,9 @@
             ]
         },
         "next": [
-            "ScoutFreeInRecruit"
+            "ScoutFreeInRecruit",
+            "[JumpBack]Swipe1InReCruit"
         ],
-        "interrupt": [
-            "Swipe1InReCruit"
-        ]
     },
     "ScoutFreeInRecruit": {
         "doc": "在招募界面寻找免费1次招募，后接确认招募的标准流程",

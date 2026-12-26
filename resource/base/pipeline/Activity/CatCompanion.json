@@ -41,8 +41,16 @@
         "expected": "开启一周陪伴",
         "action": "Click",
         "post_wait_freezes": 1500,
-        "next": ["CC_投喂", "CC_玩耍", "CC_清洁", "CC_休息"],
-        "interrupt": ["CC_弹窗_触发事件", "CC_弹窗_恭喜获得", "CC_周度结算", "CC_道具不足"]
+        "next": [
+            "CC_投喂",
+            "CC_玩耍",
+            "CC_清洁",
+            "CC_休息",
+            "[JumpBack]CC_弹窗_触发事件",
+            "[JumpBack]CC_弹窗_恭喜获得",
+            "[JumpBack]CC_周度结算",
+            "[JumpBack]CC_道具不足"
+        ],
     },
 
     "CC_投喂": {
@@ -54,8 +62,18 @@
         "count": 500,
         "action": "Click",
         "post_wait_freezes": 1500,
-        "next": ["CC_投喂", "CC_玩耍", "CC_清洁", "CC_休息", "CC_开启一周陪伴", "CC_喵喵日记入口"],
-        "interrupt": ["CC_弹窗_触发事件", "CC_弹窗_恭喜获得", "CC_周度结算", "CC_道具不足"]
+        "next": [
+            "CC_投喂",
+            "CC_玩耍",
+            "CC_清洁",
+            "CC_休息",
+            "CC_开启一周陪伴",
+            "CC_喵喵日记入口",
+            "[JumpBack]CC_弹窗_触发事件",
+            "[JumpBack]CC_弹窗_恭喜获得",
+            "[JumpBack]CC_周度结算",
+            "[JumpBack]CC_道具不足"
+        ],
     },
 
     "CC_玩耍": {
@@ -67,8 +85,18 @@
         "count": 500,
         "action": "Click",
         "post_wait_freezes": 1500,
-        "next": ["CC_投喂", "CC_玩耍", "CC_清洁", "CC_休息", "CC_开启一周陪伴", "CC_喵喵日记入口"],
-        "interrupt": ["CC_弹窗_触发事件", "CC_弹窗_恭喜获得", "CC_周度结算", "CC_道具不足"]
+        "next": [
+            "CC_投喂",
+            "CC_玩耍",
+            "CC_清洁",
+            "CC_休息",
+            "CC_开启一周陪伴",
+            "CC_喵喵日记入口",
+            "[JumpBack]CC_弹窗_触发事件",
+            "[JumpBack]CC_弹窗_恭喜获得",
+            "[JumpBack]CC_周度结算",
+            "[JumpBack]CC_道具不足"
+        ],
     },
 
     "CC_清洁": {
@@ -80,8 +108,18 @@
         "count": 500,
         "action": "Click",
         "post_wait_freezes": 1500,
-        "next": ["CC_投喂", "CC_玩耍", "CC_清洁", "CC_休息", "CC_开启一周陪伴", "CC_喵喵日记入口"],
-        "interrupt": ["CC_弹窗_触发事件", "CC_弹窗_恭喜获得", "CC_周度结算", "CC_道具不足"]
+        "next": [
+            "CC_投喂",
+            "CC_玩耍",
+            "CC_清洁",
+            "CC_休息",
+            "CC_开启一周陪伴",
+            "CC_喵喵日记入口",
+            "[JumpBack]CC_弹窗_触发事件",
+            "[JumpBack]CC_弹窗_恭喜获得",
+            "[JumpBack]CC_周度结算",
+            "[JumpBack]CC_道具不足"
+        ],
     },
 
     "CC_休息": {
@@ -93,8 +131,18 @@
         "count": 500,
         "action": "Click",
         "post_wait_freezes": 1500,
-        "next": ["CC_投喂", "CC_玩耍", "CC_清洁", "CC_休息", "CC_开启一周陪伴", "CC_喵喵日记入口"],
-        "interrupt": ["CC_弹窗_触发事件", "CC_弹窗_恭喜获得", "CC_周度结算", "CC_道具不足"]
+        "next": [
+            "CC_投喂",
+            "CC_玩耍",
+            "CC_清洁",
+            "CC_休息",
+            "CC_开启一周陪伴",
+            "CC_喵喵日记入口",
+            "[JumpBack]CC_弹窗_触发事件",
+            "[JumpBack]CC_弹窗_恭喜获得",
+            "[JumpBack]CC_周度结算",
+            "[JumpBack]CC_道具不足"
+        ],
     },
 
     "CC_弹窗_触发事件": {

@@ -7,11 +7,9 @@
     "Entry_Store": {
         "doc": "在不同地方找到商店入口",
         "next": [
-            "StoreIcon"
-        ],
-        "interrupt": [
-            "CallOutMenu",
-            "BackMainInMenu"
+            "StoreIcon",
+            "[JumpBack]CallOutMenu",
+            "[JumpBack]BackMainInMenu"
         ],
         "enabled": false
     },
@@ -189,23 +187,19 @@
     "Entry_Recruit": {
         "doc": "在不同地方找到招募入口",
         "next": [
-            "RecruitIcon"
-        ],
-        "interrupt": [
-            "CallOutMenu",
-            "BackMainInMenu"
+            "RecruitIcon",
+            "[JumpBack]CallOutMenu",
+            "[JumpBack]BackMainInMenu"
         ],
         "enabled": false
     },
     "Entry_NormalAward": {
         "doc": "日常奖励入口",
         "next": [
-            "NormalAwardIcon"
+            "NormalAwardIcon",
+            "[JumpBack]BackMainInMenu",
+            "[JumpBack]CallOutMenu"
         ],
-        "interrupt": [
-            "BackMainInMenu",
-            "CallOutMenu"
-        ]
     },
     "NormalAwardIcon": {
         "doc": "日常奖励",
@@ -277,8 +271,10 @@
                 65
             ]
         },
-        "next": "Flag_日常事务_next",
-        "interrupt": "Click_日常事务"
+        "next": [
+            "Flag_日常事务_next",
+            "[JumpBack]Click_日常事务"
+        ],
     },
     "Flag_日常事务_next": {
         "doc": "日常事务Flag,左上角能量棒",
@@ -342,8 +338,10 @@
                 65
             ]
         },
-        "next": "Flag_专项事务_next",
-        "interrupt": "Click_专项事务"
+        "next": [
+            "Flag_专项事务_next",
+            "[JumpBack]Click_专项事务"
+        ],
     },
     "Click_专项事务": {
         "doc": "专项事务",
@@ -407,8 +405,10 @@
                 65
             ]
         },
-        "next": "Flag_Main",
-        "interrupt": "Click_工作计划退出"
+        "next": [
+            "Flag_Main",
+            "[JumpBack]Click_工作计划退出"
+        ],
     },
     "Click_工作计划退出": {
         "doc": "点击退出按钮",
@@ -443,11 +443,9 @@
         "expected": "招募",
         "action": "Click",
         "next": [
-            "AuditionInRecruit"
+            "AuditionInRecruit",
+            "[JumpBack]SwipeMaxInReCruit"
         ],
-        "interrupt": [
-            "SwipeMaxInReCruit"
-        ]
     },
     "AuditionInRecruit": {
         "doc": "找到海选招募",
@@ -462,7 +460,9 @@
         "action": "Click"
     },
     "CountTask_RunNode": {
-        "next": "拜访_红心已点",
-        "interrupt": "拜访_点击红心"
+        "next": [
+            "拜访_红心已点",
+            "[JumpBack]拜访_点击红心"
+        ],
     }
 }

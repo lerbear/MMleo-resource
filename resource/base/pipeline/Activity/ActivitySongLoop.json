@@ -8,12 +8,10 @@
     },
     "Flag_活动曲选曲大厅": {
         "doc": "State 1-2: 从任意界面进入选曲大厅并点击特别演唱会标签，interrupt 复用星光演唱会 ComeToConcert_ByMenu + ComeToConcert 机制",
-        "interrupt": [
-            "ComeToConcert_ByMenu",
-            "ComeToConcert"
-        ],
         "next": [
-            "Feat_点击特别演唱会标签"
+            "Feat_点击特别演唱会标签",
+            "[JumpBack]ComeToConcert_ByMenu",
+            "[JumpBack]ComeToConcert"
         ]
     },
     "Feat_点击特别演唱会标签": {

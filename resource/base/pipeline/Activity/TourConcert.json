@@ -5,12 +5,10 @@
             "Flag_特别演唱会_next",
             "Flag_TourMap_next",
             "巡演_custom启动_输入",
-            "巡演_custom启动"
+            "巡演_custom启动",
+            "[JumpBack]ComeToConcert_ByMenu",
+            "[JumpBack]ComeToConcert"
         ],
-        "interrupt": [
-            "ComeToConcert_ByMenu",
-            "ComeToConcert"
-        ]
     },
     "Flag_巡演曲目列表界面": {
         "doc": "使用该界面左下角的放弃作为识别特征",
@@ -86,9 +84,9 @@
         "doc": "搜寻目标关卡，接受interface指定，或者自动找最后一个没打的关卡",
         "next": [
             "Flag_目标关卡_next",
-            "Flag_最近巡演关卡_next"
+            "Flag_最近巡演关卡_next",
+            "[JumpBack]search巡演关卡_向左01"
         ],
-        "interrupt": "search巡演关卡_向左01"
     },
     "search巡演关卡_向左01": {
         "doc": "其实是右划，直到来到巡演地图最左端",
@@ -131,9 +129,9 @@
         "template": "TourConcert/巡演01.png",
         "next": [
             "Flag_目标关卡_next",
-            "Flag_最近巡演关卡_next"
+            "Flag_最近巡演关卡_next",
+            "[JumpBack]search巡演关卡_向右搜"
         ],
-        "interrupt": "search巡演关卡_向右搜"
     },
     "search巡演关卡_向右搜": {
         "doc": "左划，向右搜",
@@ -193,9 +191,9 @@
         "post_wait_freezes": 1000,
         "next": [
             "巡演_custom启动_输入",
-            "巡演_custom启动"
+            "巡演_custom启动",
+            "[JumpBack]Click_正中下端_开始演唱会"
         ],
-        "interrupt": "Click_正中下端_开始演唱会"
     },
     "Flag_最近巡演关卡_next": {
         "doc": "不同巡演覆盖不同icon进去,未在其他位置进行测试",
@@ -211,9 +209,9 @@
         "post_wait_freezes": 1000,
         "next": [
             "巡演_custom启动_输入",
-            "巡演_custom启动"
+            "巡演_custom启动",
+            "[JumpBack]Click_正中下端_开始演唱会"
         ],
-        "interrupt": "Click_正中下端_开始演唱会"
     },
     "巡演_custom启动": {
         "doc": "使用该界面左下角的放弃作为识别特征",
@@ -323,13 +321,17 @@
         ]
     },
     "Feat_巡演BP调整_切10": {
-        "next": "巡演BP调整_组队界面10BP",
-        "interrupt": "切10_BPicon",
+        "next": [
+            "巡演BP调整_组队界面10BP",
+            "[JumpBack]切10_BPicon"
+        ],
         "enabled": false
     },
     "Feat_巡演BP调整_切3": {
-        "next": "巡演BP调整_组队界面3BP",
-        "interrupt": "切3_BPicon"
+        "next": [
+            "巡演BP调整_组队界面3BP",
+            "[JumpBack]切3_BPicon"
+        ],
     },
     "巡演BP调整_组队界面3BP": {
         "roi": [
@@ -368,8 +370,10 @@
         "expected": "BP消耗",
         "action": "Click",
         "post_wait_freezes": 1000,
-        "next": "切3_search3",
-        "interrupt": "BP消耗下划_NC"
+        "next": [
+            "切3_search3",
+            "[JumpBack]BP消耗下划_NC"
+        ],
     },
     "切10_BPicon": {
         "roi": [
@@ -382,8 +386,10 @@
         "expected": "BP消耗",
         "action": "Click",
         "post_wait_freezes": 1000,
-        "next": "切10_search10",
-        "interrupt": "BP调整_上划"
+        "next": [
+            "切10_search10",
+            "[JumpBack]BP调整_上划"
+        ],
     },
     "切3_search3": {
         "doc": "找3",
@@ -466,11 +472,9 @@
     "巡演BP调整_3BP": {
         "doc": "识别编队界面3BP的icon",
         "next": [
-            "Flag_已在目标BP_巡演last"
+            "Flag_已在目标BP_巡演last",
+            "[JumpBack]BP调整_BP消耗icon"
         ],
-        "interrupt": [
-            "BP调整_BP消耗icon"
-        ]
     },
     "Flag_已在目标BP_巡演last": {
         "doc": "在interface中拿后续模版覆盖",
@@ -514,12 +518,10 @@
         "doc": "点击奖励直到出现前往巡回地图",
         "next": [
             "巡演星光奖励领取_星光icon_on",
-            "巡演星光奖励领取_星光icon_off"
+            "巡演星光奖励领取_星光icon_off",
+            "[JumpBack]ComeToConcert_ByMenu",
+            "[JumpBack]ComeToConcert"
         ],
-        "interrupt": [
-            "ComeToConcert_ByMenu",
-            "ComeToConcert"
-        ]
     },
     "巡演星光奖励领取_星光icon_on": {
         "doc": "抄的Flag_StarConcertIcon_on",
@@ -581,16 +583,14 @@
             "巡演星光奖励领取_flag四演出结束",
             "巡演星光奖励领取_前往纪念音乐节地图",
             "巡演星光奖励领取_前往巡回演唱会地图",
-            "Feat_巡演后领取星光奖励"
+            "Feat_巡演后领取星光奖励",
+            "[JumpBack]找回昨日次数",
+            "[JumpBack]点击屏幕获取奖励",
+            "[JumpBack]OK_pt增加时弹出的奖励界面",
+            "[JumpBack]活动期间pt达标跳出的卡面领取",
+            "[JumpBack]Click_正中下端_确认",
+            "[JumpBack]Click_星光ver"
         ],
-        "interrupt": [
-            "找回昨日次数",
-            "点击屏幕获取奖励",
-            "OK_pt增加时弹出的奖励界面",
-            "活动期间pt达标跳出的卡面领取",
-            "Click_正中下端_确认",
-            "Click_星光ver"
-        ]
     },
     "巡演星光奖励领取_flag四演出结束": {
         "doc": "作为一个出口",
@@ -640,11 +640,11 @@
     },
     "Feat_难度调整_巡演ver": {
         "doc": "需要哪个难度就在interface中修改Flag的template和'难度调整'node的expected",
-        "next": "Flag_目标难度_巡演ver",
-        "interrupt": [
-            "Back难度调整_in选组_巡演ver",
-            "难度调整_巡演ver"
-        ]
+        "next": [
+            "Flag_目标难度_巡演ver",
+            "[JumpBack]Back难度调整_in选组_巡演ver",
+            "[JumpBack]难度调整_巡演ver"
+        ],
     },
     "Feat_难度调整_End_巡演ver": {
         "doc": "在interface中连接后续节点",
