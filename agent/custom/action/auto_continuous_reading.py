@@ -1,11 +1,7 @@
 import json
 import numpy as np
 from utils import logger
-from utils.pipeline_override import (
-    merge_keep_resource_next,
-    merge_with_resource_jumps,
-    to_jump_item,
-)
+from utils.pipeline_override import merge_keep_resource_next, to_jump_item
 from maa.agent.agent_server import AgentServer
 from maa.custom_action import CustomAction
 from maa.context import Context
@@ -70,14 +66,18 @@ class AutoContinuousReadingLoop(CustomAction):
             # （表现为 run_task 返回 None）。这里把旧的失败跳转目标改写为 [JumpBack]
             # 项，同时用资源里现有的兜底链补齐，避免升级后新增节点再次丢失。
             override_param = {
+                # 官方 v0.9.9 起跳过后的链路是 [ClickScreenForSkip, ContinueRead]：
+                # 弹出「继续阅读」时由 ContinueRead 点击「阅读」进入下一话，随后本轮子任务结束，
+                # 由外层循环开启下一篇。因此这里只补 [JumpBack] 兜底，不再自造后继列表
+                # （旧的自造列表缺少 ContinueRead，会导致确认弹窗无人处理而卡在原地）。
                 "SureSkip": {
-                    "next": merge_with_resource_jumps(
-                        context, "SureSkip", ["ClickScreenForSkip", "StopRead", "Flag_EndReading"]
+                    "next": merge_keep_resource_next(
+                        context, "SureSkip", [to_jump_item("Feat_关闭钻石页面")]
                     )
                 },
                 "ClickScreenForSkip": {
-                    "next": merge_with_resource_jumps(
-                        context, "ClickScreenForSkip", ["ClickScreenForSkip", "StopRead", "Flag_EndReading"]
+                    "next": merge_keep_resource_next(
+                        context, "ClickScreenForSkip", [to_jump_item("Feat_关闭钻石页面")]
                     )
                 },
                 # 旧 interrupt 只是「额外的失败跳转目标」，原有的普通后继必须保留，
