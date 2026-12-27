@@ -1,7 +1,11 @@
 import json
 import numpy as np
 from utils import logger
-from utils.pipeline_override import merge_with_resource_jumps, to_jump_item
+from utils.pipeline_override import (
+    merge_keep_resource_next,
+    merge_with_resource_jumps,
+    to_jump_item,
+)
 from maa.agent.agent_server import AgentServer
 from maa.custom_action import CustomAction
 from maa.context import Context
@@ -76,19 +80,21 @@ class AutoContinuousReadingLoop(CustomAction):
                         context, "ClickScreenForSkip", ["ClickScreenForSkip", "StopRead", "Flag_EndReading"]
                     )
                 },
+                # 旧 interrupt 只是「额外的失败跳转目标」，原有的普通后继必须保留，
+                # 否则点完「详情」后就不会进入呼出菜单/跳过的流程了。
                 "StartReading": {
-                    "next": merge_with_resource_jumps(
+                    "next": merge_keep_resource_next(
                         context, "StartReading",
                         [to_jump_item("语音下载_无语音"), to_jump_item("Feat_关闭钻石页面")]
                     )
                 },
                 "RequiredClickForMenu": {
-                    "next": merge_with_resource_jumps(
+                    "next": merge_keep_resource_next(
                         context, "RequiredClickForMenu", [to_jump_item("Feat_关闭钻石页面")]
                     )
                 },
                 "ClickMenuIntale": {
-                    "next": merge_with_resource_jumps(
+                    "next": merge_keep_resource_next(
                         context, "ClickMenuIntale",
                         [to_jump_item("SkipInTale"), to_jump_item("Feat_关闭钻石页面")]
                     )

@@ -51,6 +51,20 @@ def merge_with_resource_jumps(context, node_name: str, head_items) -> list:
     return merged
 
 
+def merge_keep_resource_next(context, node_name: str, extra_items) -> list:
+    """保留资源当前 next 的全部内容（普通项与 [JumpBack] 都在），再追加额外项（去重）。
+
+    适用场景：旧代码用 interrupt 指定「失败跳转目标」，迁移后这些目标要作为
+    [JumpBack] 项追加到 next，而不能因此丢掉原本的普通后继节点。
+    """
+    node_def = context.get_node_data(node_name) or {}
+    merged = extract_next_names(node_def.get("next"))
+    for item in extra_items or []:
+        if isinstance(item, str) and item not in merged:
+            merged.append(item)
+    return merged
+
+
 def to_jump_item(target: str) -> str:
     """把旧 interrupt 的跳转目标写成新版 [JumpBack] 项。"""
     return target if str(target).startswith("[JumpBack]") else "[JumpBack]" + str(target)
