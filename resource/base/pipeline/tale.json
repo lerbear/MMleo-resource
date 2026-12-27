@@ -56,7 +56,9 @@
                 65
             ]
         },
-        "next": "Flag_Tale_next"
+        "next": [
+            "Flag_Tale_next"
+        ]
     },
     "Flag_Tale": {
         "doc": "已在故事界面的标志",
@@ -79,7 +81,9 @@
         ],
         "recognition": "OCR",
         "expected": "^\\故事$",
-        "next": "Tale_选择_活动故事"
+        "next": [
+            "Tale_选择_活动故事"
+        ]
     },
     "Tale_选择_活动故事": {
         "doc": "选择活动故事",
@@ -95,7 +99,9 @@
                 65
             ]
         },
-        "next": "Flag_活动故事_next"
+        "next": [
+            "Flag_活动故事_next"
+        ]
     },
     "Flag_活动故事_next": {
         "doc": "已在活动故事界面的标志",
@@ -107,14 +113,24 @@
         ],
         "recognition": "OCR",
         "expected": "^\\活动故事$",
-        "next": "Tale_活动故事_选择左上"
+        "next": [
+            "Tale_活动故事_选择左上"
+        ]
     },
     "Tale_活动故事_选择左上": {
+        "roi": [
+            0,
+            0,
+            359,
+            172
+        ],
+        "recognition": "OCR",
+        "expected": "^\\活动故事$",
         "target": [
-            269,
-            130,
-            183,
-            146
+            245,
+            163,
+            256,
+            95
         ],
         "action": "Click",
         "post_wait_freezes": {
@@ -126,7 +142,9 @@
                 65
             ]
         },
-        "next": "StartReading"
+        "next": [
+            "StartReading"
+        ]
     },
     "Tale_活动故事_红点匹配": {
         "doc": "开发环境下count200能识别到红点，不行捏，有颜色相近的",
@@ -171,9 +189,9 @@
             0
         ],
         "next": [
-            "RequiredClickForMenu",
+            "[JumpBack]RequiredClickForMenu",
             "[JumpBack]语音下载_无语音"
-        ],
+        ]
     },
     "语音下载_无语音": {
         "doc": "语音下载提示，选择无语音模式",
@@ -193,18 +211,47 @@
         "roi": [
             909,
             578,
-            156,
+            200,
             142
         ],
         "recognition": "TemplateMatch",
         "template": [
             "talestar1.png",
             "talestar2.png",
-            "talestar3.png"
+            "talestar3.png",
+            "talestar_sp1.png",
+            "talestar_sp2.png",
+            "talestar_sp3.png"
         ],
         "threshold": 0.6,
         "action": "Click",
-        "next": "ClickMenuIntale"
+        "next": [
+            "Flag_EndReading",
+            "[JumpBack]ClickMenuIntale",
+            "SkipInTale",
+            "[JumpBack]RequiredClickForMenu_NC"
+        ]
+    },
+    "RequiredClickForMenu_NC": {
+        "timeout": 60000,
+        "doc": "呼出菜单，启动跳过，但是要先点击",
+        "roi": [
+            909,
+            578,
+            200,
+            142
+        ],
+        "recognition": "TemplateMatch",
+        "template": [
+            "talestar1.png",
+            "talestar2.png",
+            "talestar3.png",
+            "talestar_sp1.png",
+            "talestar_sp2.png",
+            "talestar_sp3.png"
+        ],
+        "threshold": 0.6,
+        "action": "Click"
     },
     "ClickMenuIntale": {
         "doc": "点击菜单图标，好执行后续跳过",
@@ -218,9 +265,8 @@
         "template": "菜单icon_tale.png",
         "action": "Click",
         "next": [
-            "Flag_EndReading",
-            "[JumpBack]SkipInTale"
-        ],
+            "SkipInTale"
+        ]
     },
     "Flag_EndReading": {
         "doc": "终止阅读的标志",
@@ -244,7 +290,9 @@
         "recognition": "OCR",
         "expected": "跳过",
         "action": "Click",
-        "next": "Flag_SureSkip"
+        "next": [
+            "Flag_SureSkip"
+        ]
     },
     "Flag_SureSkip": {
         "doc": "先识别后点确定，避免bug",
@@ -256,7 +304,9 @@
         ],
         "recognition": "OCR",
         "expected": "即将跳过故事。",
-        "next": "SureSkip"
+        "next": [
+            "SureSkip"
+        ]
     },
     "SureSkip": {
         "doc": "确定跳过(原版)。之后可能遇到：1)ClickScreenForSkip(奖励页) 2)ContinueRead(继续弹窗) 3)Flag_EndReading(回到列表)",
@@ -269,16 +319,14 @@
         "recognition": "OCR",
         "expected": "好的",
         "action": "Click",
-        "post_wait_freezes": 2000,
+        "post_wait_freezes": 500,
         "next": [
             "ClickScreenForSkip",
-            "ContinueRead",
-            "Flag_EndReading"
+            "ContinueRead"
         ]
     },
     "ClickScreenForSkip": {
         "doc": "点击屏幕关闭钻石页面,只有未阅读过的故事有",
-        "timeout": 5000,
         "roi": [
             578,
             599,
@@ -291,9 +339,9 @@
         "post_wait_freezes": 1000,
         "next": [
             "ClickScreenForSkip",
-            "ContinueRead",
-            "Flag_EndReading"
-        ]
+            "ContinueRead"
+        ],
+        "timeout": 5000
     },
     "ContinueRead": {
         "doc": "继续阅读",
@@ -305,8 +353,7 @@
         ],
         "recognition": "OCR",
         "expected": "阅读",
-        "action": "Click",
-        "next": "RequiredClickForSkip"
+        "action": "Click"
     },
     "Feat_关闭钻石页面": {
         "doc": "作为interrupt使用，关闭延迟出现的钻石奖励页面。无next，执行后返回被中断的节点",
@@ -340,14 +387,17 @@
         "roi": [
             909,
             578,
-            156,
+            200,
             142
         ],
         "recognition": "TemplateMatch",
         "template": [
             "talestar1.png",
             "talestar2.png",
-            "talestar3.png"
+            "talestar3.png",
+            "talestar_sp1.png",
+            "talestar_sp2.png",
+            "talestar_sp3.png"
         ],
         "threshold": 0.6,
         "action": "Click"
