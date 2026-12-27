@@ -1,14 +1,18 @@
-import os
 import json
-import time
+import re
 
 from utils import logger
 
 from maa.agent.agent_server import AgentServer
 from maa.custom_action import CustomAction
 from maa.context import Context
-@AgentServer.custom_action("TourConcert")
-class   TourConcert(CustomAction):
+from maa.pipeline import JOCR, JRecognitionType
+
+
+# 6.0.0 下重复注册会抛 RuntimeError；本文件当前未被 __init__ 导入（活跃版是 tour_concert_new.py），
+# 故暂注释注册，待验收通过后再决定启用/合并。
+# @AgentServer.custom_action("TourConcert")
+class TourConcert(CustomAction):
     def run(
         self,
         context: Context,
@@ -20,23 +24,34 @@ class   TourConcert(CustomAction):
         }
         默认会打完一天的四首歌，不满四首时识别是否回到主页作为中断条件
         起点：打歌界面第一首，不是也无所谓，反正打完一天或是不满一天都会中断
-        tour_count为-1时表示体力耗尽模式，持续巡演直到BP耗尽
         '''
-        argv: dict = json.loads(argv.custom_action_param)
-        degree="Feat_难度调整"
-        tour_count=argv.get("tour_count")
-        is_infinite = (tour_count == -1)
-        actual_tour_count = tour_count if tour_count and tour_count > 0 else 999999
-        for j in range(actual_tour_count):
+        try:
+            params: dict = json.loads(argv.custom_action_param)
+        except (TypeError, ValueError):
+            logger.warning("custom_action_param 解析失败, 按默认参数处理")
+            params = {}
+        if not isinstance(params, dict):
+            params = {}
+
+        degree = "Feat_难度调整"
+        raw_count = params.get("tour_count")
+        try:
+            tour_count = int(raw_count) if raw_count not in (None, "") else 1
+        except (TypeError, ValueError):
+            logger.warning(f"tour_count 非法({raw_count!r}), 回退为 1 轮")
+            tour_count = 1
+        if tour_count < 1:
+            logger.warning(f"tour_count={tour_count} 无效, 回退为 1 轮")
+            tour_count = 1
+        for j in range(tour_count):
             image = context.tasker.controller.post_screencap().wait().get()
             key ="巡演_custom启动"
             #巡演界面识别
-            if context.run_recognition(key,image):
+            reco = context.run_recognition(key, image)
+            if reco is not None and reco.hit:
                 logger.info(f"即将开始第{j+1}轮巡演打歌...")
             else:
                 logger.warning(f"识别失败, 不在巡演选歌界面，即将终止巡演打歌进程...")
-                if is_infinite:
-                    logger.info("体力耗尽模式: 无法继续巡演，结束任务")
                 return CustomAction.RunResult(success=True)
             
             for i in range(4):
@@ -75,7 +90,8 @@ class   TourConcert(CustomAction):
                 image = context.tasker.controller.post_screencap().wait().get()
                 key ="Feat_开始演唱会"
 
-                if context.run_recognition(key,image):
+                reco = context.run_recognition(key, image)
+                if reco is not None and reco.hit:
                     logger.info(f"即将开始第{j+1}轮，第{i+1}次打歌...")
                     tour_check=context.run_task(key).nodes
                 else:
@@ -94,7 +110,7 @@ class   TourConcert(CustomAction):
                 logger.info(f"第{j+1}轮巡演，第{i+1}次打歌结束...")
             
             context.run_task("Entry_巡演后领取星光奖励")
-            if j<actual_tour_count-1:context.run_task("Entry_TourMap",pipeline_override=
+            if j<tour_count-1:context.run_task("Entry_TourMap",pipeline_override=
                                                 {
                                                     "巡演_custom启动":{
                                                         "action": "DoNothing"
@@ -103,7 +119,53 @@ class   TourConcert(CustomAction):
                                                 )
                 #回到循环开始时状态(巡演打歌界面)
         return CustomAction.RunResult(success=True)
-                
+
+    def tour_task(
+        self,
+        context: Context,
+        roi: tuple[int, int, int, int],
+        tasks: dict[str, str],
+    ) -> str | None:
+        '''
+        巡演过程中的通用任务分流入口（框架）。
+
+        在指定 roi 内做一次 OCR，把识别到的文本与 tasks 的 key（正则）逐一匹配，
+        命中即通过 context.run_task 启动对应的 entry 工作流，并返回该 entry 名；
+        未命中返回 None。
+
+        Args:
+            context: 当前任务上下文（由 run() 传入）。
+            roi: OCR 识别区域 (x, y, w, h)，与 pipeline 的 roi 同语义（左上角为原点）。
+            tasks: {识别内容正则: 工作流 entry 节点名} 的映射，按字典插入顺序优先匹配（先匹配先触发）。
+
+        Returns:
+            命中的 entry 节点名；未命中返回 None。
+        '''
+        image = context.tasker.controller.post_screencap().wait().get()
+
+        reco = context.run_recognition_direct(
+            JRecognitionType.OCR,
+            JOCR(roi=tuple(roi)),
+            image,
+        )
+        if reco is None or not reco.hit:
+            logger.info("tour_task: roi 内未识别到任何文本")
+            return None
+
+        for result in reco.filtered_results:
+            text = getattr(result, "text", "")
+            if not text:
+                continue
+            for pattern, entry in tasks.items():
+                if re.search(pattern, text):
+                    logger.info(f"tour_task: 命中「{pattern}」，启动工作流 {entry}")
+                    context.run_task(entry)
+                    return entry
+
+        texts = [getattr(r, "text", "") for r in reco.filtered_results]
+        logger.info(f"tour_task: 未匹配到任何任务，识别文本={texts}")
+        return None
+
     def Check_Completed(self,run_detail,completed_node):
         '''
         Args:

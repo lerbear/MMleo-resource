@@ -20,18 +20,19 @@ class   TourConcert(CustomAction):
         }
         默认会打完一天的四首歌，不满四首时识别是否回到主页作为中断条件
         起点：打歌界面第一首，不是也无所谓，反正打完一天或是不满一天都会中断
-        tour_count为-1时表示体力耗尽模式，持续巡演直到BP耗尽
         '''
         argv: dict = json.loads(argv.custom_action_param)
         degree="Feat_难度调整"
         tour_count=argv.get("tour_count")
+        # tour_count为-1时表示体力耗尽模式，持续巡演直到BP耗尽
         is_infinite = (tour_count == -1)
         actual_tour_count = tour_count if tour_count and tour_count > 0 else 999999
         for j in range(actual_tour_count):
             image = context.tasker.controller.post_screencap().wait().get()
             key ="巡演_custom启动"
             #巡演界面识别
-            if context.run_recognition(key,image):
+            reco = context.run_recognition(key, image)
+            if reco is not None and reco.hit:
                 logger.info(f"即将开始第{j+1}轮巡演打歌...")
             else:
                 logger.warning(f"识别失败, 不在巡演选歌界面，即将终止巡演打歌进程...")
@@ -75,7 +76,8 @@ class   TourConcert(CustomAction):
                 image = context.tasker.controller.post_screencap().wait().get()
                 key ="Feat_开始演唱会"
 
-                if context.run_recognition(key,image):
+                reco = context.run_recognition(key, image)
+                if reco is not None and reco.hit:
                     logger.info(f"即将开始第{j+1}轮，第{i+1}次打歌...")
                     tour_check=context.run_task(key).nodes
                 else:
