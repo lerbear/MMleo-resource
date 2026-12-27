@@ -1,6 +1,7 @@
 import json
 import numpy as np
 from utils import logger
+from utils.pipeline_override import merge_with_resource_jumps, to_jump_item
 from maa.agent.agent_server import AgentServer
 from maa.custom_action import CustomAction
 from maa.context import Context
@@ -61,35 +62,36 @@ class AutoContinuousReadingLoop(CustomAction):
                 logger.info("检测到停止任务, 开始退出agent")
                 return CustomAction.RunResult(success=False)
 
+            # MaaFramework v5.1 起 interrupt 已移除，该字段会让 override 整段被拒
+            # （表现为 run_task 返回 None）。这里把旧的失败跳转目标改写为 [JumpBack]
+            # 项，同时用资源里现有的兜底链补齐，避免升级后新增节点再次丢失。
             override_param = {
                 "SureSkip": {
-                    "next": [
-                        "ClickScreenForSkip",
-                        "StopRead",
-                        "Flag_EndReading"
-                    ]
+                    "next": merge_with_resource_jumps(
+                        context, "SureSkip", ["ClickScreenForSkip", "StopRead", "Flag_EndReading"]
+                    )
                 },
                 "ClickScreenForSkip": {
-                    "next": [
-                        "ClickScreenForSkip",
-                        "StopRead",
-                        "Flag_EndReading"
-                    ]
+                    "next": merge_with_resource_jumps(
+                        context, "ClickScreenForSkip", ["ClickScreenForSkip", "StopRead", "Flag_EndReading"]
+                    )
                 },
                 "StartReading": {
-                    "interrupt": [
-                        "语音下载_无语音",
-                        "Feat_关闭钻石页面"
-                    ]
+                    "next": merge_with_resource_jumps(
+                        context, "StartReading",
+                        [to_jump_item("语音下载_无语音"), to_jump_item("Feat_关闭钻石页面")]
+                    )
                 },
                 "RequiredClickForMenu": {
-                    "interrupt": "Feat_关闭钻石页面"
+                    "next": merge_with_resource_jumps(
+                        context, "RequiredClickForMenu", [to_jump_item("Feat_关闭钻石页面")]
+                    )
                 },
                 "ClickMenuIntale": {
-                    "interrupt": [
-                        "SkipInTale",
-                        "Feat_关闭钻石页面"
-                    ]
+                    "next": merge_with_resource_jumps(
+                        context, "ClickMenuIntale",
+                        [to_jump_item("SkipInTale"), to_jump_item("Feat_关闭钻石页面")]
+                    )
                 }
             }
 
