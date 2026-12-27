@@ -93,7 +93,20 @@
       "doc": "当前版本不会处理BP不足和编队有空位的情况，请酌情使用",
       "pipeline_override": {
         "for_end_after_concert_1": {
-          "next": "Flag_星光演唱会"
+          "next": [
+            "Flag_星光演唱会",
+            "[JumpBack]歌曲奖励达成_NC",
+            "[JumpBack]更新记录界面_NC",
+            "[JumpBack]退出打歌结算界面_NC",
+            "[JumpBack]粉丝数up_NC",
+            "[JumpBack]活动奖励领取_NC",
+            "[JumpBack]FlagandAction_迷你对话_1",
+            "[JumpBack]FlagandAction_迷你对话_2",
+            "[JumpBack]OK_pt增加时弹出的奖励界面",
+            "[JumpBack]活动期间pt达标跳出的卡面领取",
+            "[JumpBack]Temp_Hallowen_rps_NC",
+            "[JumpBack]点击屏幕获取奖励"
+          ]
         },
         "Flag_星光演唱会": {
           "next": "奖励领取_星光ver"
@@ -102,8 +115,12 @@
           "next": "星光演唱会打歌中"
         },
         "奖励领取_星光ver": {
-          "next": "for_search_music_in_star",
-          "interrupt": []
+          "next": [
+            "for_search_music_in_star"
+          ],
+          "on_error": [
+            "星光打歌循环"
+          ]
         },
         "确认歌曲_星光ver": {
           "next": [
@@ -129,6 +146,18 @@
           "next": [
             "StartTheConcert_星光ver"
           ]
+        },
+        "寻找打歌入口": {
+          "doc": "熔断：max_hit 是任务内累计命中数，此处等价于「单次任务最多打 30 首」。防「找歌→确认→打歌→结算→回到找歌」多节点空转（每个节点重入都会重置自己的 timeout，只有 max_hit 是只增不减的）",
+          "max_hit": 30
+        },
+        "Click_星光ver": {
+          "doc": "熔断：它本身是「找歌」用的点击（找到一首歌前最多重复 4 次），同时是历史死循环点（fe7cd0f，只要星光 icon 可见就会命中，空转约 1 次/秒）。上限按 4 次/首 × 30 首 = 120，取 200 留余量：正常打满 30 首不会耗尽，真空转时约 3 分钟自停",
+          "max_hit": 200
+        },
+        "礼包提示_REC_星光": {
+          "doc": "熔断：打几首就会命中几次（每打完一首都会弹礼包提示），按 30 首取 2 倍余量；只有弹窗关不掉、一首歌内反复重命中时才会触发",
+          "max_hit": 60
         }
       },
       "option": [
@@ -142,17 +171,39 @@
       "doc": "使用大光球优化策略的星光演唱会，当前版本不会处理BP不足和编队有空位的情况，请酌情使用",
       "pipeline_override": {
         "for_end_after_concert_1": {
-          "next": "Flag_星光演唱会"
+          "next": [
+            "Flag_星光演唱会",
+            "[JumpBack]歌曲奖励达成_NC",
+            "[JumpBack]更新记录界面_NC",
+            "[JumpBack]退出打歌结算界面_NC",
+            "[JumpBack]粉丝数up_NC",
+            "[JumpBack]活动奖励领取_NC",
+            "[JumpBack]FlagandAction_迷你对话_1",
+            "[JumpBack]FlagandAction_迷你对话_2",
+            "[JumpBack]OK_pt增加时弹出的奖励界面",
+            "[JumpBack]活动期间pt达标跳出的卡面领取",
+            "[JumpBack]点击屏幕获取奖励"
+          ]
         },
         "Flag_星光演唱会": {
-          "next": "奖励领取_星光ver"
+          "next": [
+            "奖励领取_星光ver"
+          ]
         },
         "彩歌需要数据下载_好的": {
-          "next": "星光演唱会打歌中_测试"
+          "next": [
+            "星光演唱会打歌中_测试"
+          ]
         },
         "奖励领取_星光ver": {
-          "next": "for_search_music_in_star",
-          "interrupt": []
+          "next": [
+            "for_search_music_in_star",
+            "[JumpBack]点击屏幕获取奖励",
+            "[JumpBack]OK_pt增加时弹出的奖励界面",
+            "[JumpBack]活动期间pt达标跳出的卡面领取",
+            "[JumpBack]Click_星光ver",
+            "[JumpBack]礼包提示_REC_星光"
+          ]
         },
         "确认歌曲_星光ver": {
           "next": [
@@ -235,14 +286,34 @@
       "doc": "使用游戏自带自动券开启内置自动演出，不执行maa精密打歌，遇到活动曲点击取消退出。面向平板有线ADB出差场景。增量扩展：新增使用自动券开关（关闭=大光球优化版maa打歌流程，开启=自动券版流程）、活动曲单独编队能力（活动曲使用'活动曲使用的编队'option 独立配置编队）",
       "pipeline_override": {
         "for_end_after_concert_1": {
-          "next": "Flag_星光演唱会"
+          "next": [
+            "Flag_星光演唱会",
+            "[JumpBack]歌曲奖励达成_NC",
+            "[JumpBack]更新记录界面_NC",
+            "[JumpBack]退出打歌结算界面_NC",
+            "[JumpBack]粉丝数up_NC",
+            "[JumpBack]活动奖励领取_NC",
+            "[JumpBack]FlagandAction_迷你对话_1",
+            "[JumpBack]FlagandAction_迷你对话_2",
+            "[JumpBack]OK_pt增加时弹出的奖励界面",
+            "[JumpBack]活动期间pt达标跳出的卡面领取",
+            "[JumpBack]点击屏幕获取奖励"
+          ]
         },
         "Flag_星光演唱会": {
-          "next": "奖励领取_星光ver"
+          "next": [
+            "奖励领取_星光ver"
+          ]
         },
         "奖励领取_星光ver": {
-          "next": "for_search_music_in_star",
-          "interrupt": []
+          "next": [
+            "for_search_music_in_star",
+            "[JumpBack]点击屏幕获取奖励",
+            "[JumpBack]OK_pt增加时弹出的奖励界面",
+            "[JumpBack]活动期间pt达标跳出的卡面领取",
+            "[JumpBack]Click_星光ver",
+            "[JumpBack]礼包提示_REC_星光"
+          ]
         },
         "确认歌曲_星光ver": {
           "next": [
@@ -270,7 +341,9 @@
           ]
         },
         "彩歌需要数据下载_好的": {
-          "next": "等待演唱会结束_自动券版"
+          "next": [
+            "等待演唱会结束_自动券版"
+          ]
         },
         "自动券版_检查自动": {
           "doc": "自动券版入口：检测星光演唱会自动按钮ON/OFF状态，复用普通演唱会Feat_普通打歌开启自动的亮/暗双模板分流模式",
@@ -376,7 +449,12 @@
         },
         "非活动曲_自动按钮存在": {
           "doc": "OCR识别到'自动'文字说明当前为非活动曲（自动按钮存在），仅识别曲目类型不点击",
-          "roi": [495, 599, 124, 93],
+          "roi": [
+            495,
+            599,
+            124,
+            93
+          ],
           "recognition": "OCR",
           "expected": "自动",
           "next": "非活动曲_分流命中"
@@ -402,9 +480,16 @@
         },
         "调整_活动曲_Flag_编队01": {
           "doc": "活动曲编队调整：识别编队01，复用原版调整_Flag_编队01的roi/recognition/expected",
-          "roi": [89, 158, 269, 150],
+          "roi": [
+            89,
+            158,
+            269,
+            150
+          ],
           "recognition": "OCR",
-          "expected": ["演唱会组队01"],
+          "expected": [
+            "演唱会组队01"
+          ],
           "next": "调整_活动曲_寻找目标编队"
         },
         "调整_活动曲_寻找目标编队": {
@@ -414,9 +499,16 @@
         },
         "Flag_活动曲目标编队": {
           "doc": "活动曲目标编队识别，复用原版Flag_目标编队的roi/recognition/expected，但expected由'活动曲使用的编队'option覆盖",
-          "roi": [89, 158, 269, 150],
+          "roi": [
+            89,
+            158,
+            269,
+            150
+          ],
           "recognition": "OCR",
-          "expected": ["演唱会组队01"],
+          "expected": [
+            "演唱会组队01"
+          ],
           "next": "Feat_活动曲编队调整_End"
         },
         "Feat_活动曲编队调整_End": {
@@ -427,11 +519,19 @@
         "Feat_活动曲难度调整": {
           "doc": "活动曲难度调整入口，复用原版Feat_难度调整的interrupt逻辑，但next指向活动曲专属节点",
           "next": "Flag_活动曲目标难度",
-          "interrupt": ["Back难度调整_in选组", "难度调整"]
+          "interrupt": [
+            "Back难度调整_in选组",
+            "难度调整"
+          ]
         },
         "Flag_活动曲目标难度": {
           "doc": "活动曲目标难度识别，复用原版Flag_目标难度，但next指向活动曲专属出口",
-          "roi": [46, 33, 348, 217],
+          "roi": [
+            46,
+            33,
+            348,
+            217
+          ],
           "recognition": "TemplateMatch",
           "template": "难度上标_简单.png",
           "next": "Feat_活动曲难度调整_End"
@@ -443,29 +543,50 @@
         },
         "Feat_活动曲BP调整": {
           "doc": "活动曲BP调整入口，复用原版Feat_BP调整的next列表，但指向活动曲专属节点",
-          "next": ["Flag_活动曲BP消耗icon_next", "Flag_活动曲开始演唱会_next"]
+          "next": [
+            "Flag_活动曲BP消耗icon_next",
+            "Flag_活动曲开始演唱会_next"
+          ]
         },
         "Flag_活动曲BP消耗icon_next": {
           "doc": "活动曲BP消耗icon识别，复用原版Flag_BP消耗icon_next，但next指向活动曲专属节点",
-          "roi": [563, 528, 220, 192],
+          "roi": [
+            563,
+            528,
+            220,
+            192
+          ],
           "recognition": "OCR",
           "expected": "BP消耗",
           "next": "Feat_活动曲BP调整_true"
         },
         "Feat_活动曲BP调整_true": {
           "doc": "活动曲BP调整true分支，复用原版Feat_BP调整_true的next列表，但指向活动曲专属节点",
-          "next": ["Flag_活动曲已在目标BP", "BP调整_活动曲BP消耗icon"]
+          "next": [
+            "Flag_活动曲已在目标BP",
+            "BP调整_活动曲BP消耗icon"
+          ]
         },
         "Flag_活动曲已在目标BP": {
           "doc": "活动曲已在目标BP识别，复用原版Flag_已在目标BP，但next指向活动曲专属出口",
-          "roi": [563, 528, 220, 192],
+          "roi": [
+            563,
+            528,
+            220,
+            192
+          ],
           "recognition": "OCR",
           "expected": "BP消耗",
           "next": "Feat_活动曲BP调整_End"
         },
         "BP调整_活动曲BP消耗icon": {
           "doc": "活动曲BP消耗icon点击，复用原版BP调整_BP消耗icon，但next指向活动曲专属出口",
-          "roi": [563, 528, 220, 192],
+          "roi": [
+            563,
+            528,
+            220,
+            192
+          ],
           "recognition": "OCR",
           "expected": "BP消耗",
           "action": "Click",
@@ -473,7 +594,12 @@
         },
         "Flag_活动曲开始演唱会_next": {
           "doc": "活动曲开始演唱会next识别，复用原版Flag_开始演唱会_next，但next指向活动曲专属出口",
-          "roi": [934, 580, 238, 109],
+          "roi": [
+            934,
+            580,
+            238,
+            109
+          ],
           "recognition": "OCR",
           "expected": "开始演唱会",
           "next": "Feat_活动曲BP调整_End"
@@ -485,30 +611,55 @@
         },
         "StartTheConcert_活动曲": {
           "doc": "活动曲开始演唱会，OCR识别'开始演唱会'并Click，next默认指向开关关闭分支（由'使用自动券'option开启case覆盖为开关开启分支）",
-          "roi": [934, 580, 238, 109],
+          "roi": [
+            934,
+            580,
+            238,
+            109
+          ],
           "recognition": "OCR",
           "expected": "开始演唱会",
           "action": "Click",
-          "next": ["选择消耗通行证的数量_活动曲_开关关闭", "彩歌需要数据下载"]
+          "next": [
+            "选择消耗通行证的数量_活动曲_开关关闭",
+            "彩歌需要数据下载"
+          ]
         },
         "选择消耗通行证的数量_活动曲_开关关闭": {
           "doc": "活动曲弹窗识别（开关关闭）：识别到选择消耗通行证的数量弹窗，点击弹窗内'开始演唱会'按钮消耗通行证后maa打歌",
-          "roi": [419, 0, 442, 136],
+          "roi": [
+            419,
+            0,
+            442,
+            136
+          ],
           "recognition": "OCR",
           "expected": "选择消耗通行证的数量",
           "next": "通行证确认_开始演唱会_活动曲"
         },
         "通行证确认_开始演唱会_活动曲": {
           "doc": "活动曲弹窗内'开始演唱会'按钮（开关关闭），OCR识别'开始演唱会'并Click，消耗通行证后进入maa打歌",
-          "roi": [651, 548, 240, 139],
+          "roi": [
+            651,
+            548,
+            240,
+            139
+          ],
           "recognition": "OCR",
           "expected": "开始演唱会",
           "action": "Click",
-          "next": "星光演唱会打歌中_测试"
+          "next": [
+            "星光演唱会打歌中_测试"
+          ]
         },
         "选择消耗通行证的数量_活动曲_开关开启": {
           "doc": "活动曲弹窗识别（开关开启）：识别到选择消耗通行证的数量弹窗，点击弹窗'取消'按钮退出/自动停止任务",
-          "roi": [419, 0, 442, 136],
+          "roi": [
+            419,
+            0,
+            442,
+            136
+          ],
           "recognition": "OCR",
           "expected": "选择消耗通行证的数量",
           "next": "自动券版_点击取消退出"
@@ -520,15 +671,29 @@
         },
         "StartTheConcert_非活动曲_开关关闭": {
           "doc": "非活动曲开始演唱会（开关关闭），OCR识别'开始演唱会'并Click，next分流到非活动曲误判兜底/maa打歌/彩歌数据下载",
-          "roi": [934, 580, 238, 109],
+          "roi": [
+            934,
+            580,
+            238,
+            109
+          ],
           "recognition": "OCR",
           "expected": "开始演唱会",
           "action": "Click",
-          "next": ["选择消耗通行证的数量_非活动曲误判兜底", "星光演唱会打歌中_测试", "彩歌需要数据下载"]
+          "next": [
+            "选择消耗通行证的数量_非活动曲误判兜底",
+            "星光演唱会打歌中_测试",
+            "彩歌需要数据下载"
+          ]
         },
         "选择消耗通行证的数量_非活动曲误判兜底": {
           "doc": "非活动曲误判为活动曲的兜底处理：开关关闭时非活动曲误判为活动曲（自动按钮未及时渲染导致分流误判），点击开始演唱会后出现弹窗，按活动曲开关关闭处理（消耗通行证maa打歌）",
-          "roi": [419, 0, 442, 136],
+          "roi": [
+            419,
+            0,
+            442,
+            136
+          ],
           "recognition": "OCR",
           "expected": "选择消耗通行证的数量",
           "next": "通行证确认_开始演唱会_活动曲"
@@ -624,7 +789,9 @@
       "pipeline_override": {
         "确认歌曲": {
           "doc": "确认歌曲被BP调整使用了，不应有next",
-          "next": "换上原唱"
+          "next": [
+            "换上原唱"
+          ]
         }
       }
     },
@@ -660,8 +827,9 @@
       "doc": "比如夏活",
       "pipeline_override": {
         "Flag_Main": {
-          "next": "ScoutFreeInMain",
-          "interrupt": []
+          "next": [
+            "ScoutFreeInMain"
+          ]
         }
       }
     },
@@ -856,7 +1024,9 @@
               "enabled": true
             },
             "AuditionInRecruit": {
-              "next": "Scout1InAudition"
+              "next": [
+                "Scout1InAudition"
+              ]
             }
           }
         },
@@ -867,7 +1037,9 @@
               "enabled": true
             },
             "AuditionInRecruit": {
-              "next": "Scout10InAudition"
+              "next": [
+                "Scout10InAudition"
+              ]
             }
           }
         },
@@ -878,7 +1050,9 @@
               "enabled": true
             },
             "AuditionInRecruit": {
-              "next": "Scout100InAudition"
+              "next": [
+                "Scout100InAudition"
+              ]
             }
           }
         }
@@ -990,8 +1164,9 @@
               "enabled": true
             },
             "ClickMenuIntale": {
-              "next": "SkipInTale",
-              "interrupt": []
+              "next": [
+                "SkipInTale"
+              ]
             },
             "SureSkip": {
               "next": [
@@ -1147,7 +1322,8 @@
           "pipeline_override": {
             "Feat_search巡演关卡": {
               "next": [
-                "Flag_最近巡演关卡_next"
+                "Flag_最近巡演关卡_next",
+                "[JumpBack]search巡演关卡_向左01"
               ]
             },
             "Flag_目标关卡_next": {
@@ -1188,7 +1364,9 @@
               ]
             },
             "Feat_自动组队_End": {
-              "next": "Feat_编队调整_End"
+              "next": [
+                "Feat_编队调整_End"
+              ]
             }
           }
         },
@@ -1319,7 +1497,10 @@
               "next": "StartTheConcert_非活动曲_开关关闭"
             },
             "StartTheConcert_活动曲": {
-              "next": ["选择消耗通行证的数量_活动曲_开关关闭", "彩歌需要数据下载"]
+              "next": [
+                "选择消耗通行证的数量_活动曲_开关关闭",
+                "彩歌需要数据下载"
+              ]
             }
           }
         },
@@ -1330,7 +1511,10 @@
               "next": "自动券版_检查自动"
             },
             "StartTheConcert_活动曲": {
-              "next": ["选择消耗通行证的数量_活动曲_开关开启", "彩歌需要数据下载"]
+              "next": [
+                "选择消耗通行证的数量_活动曲_开关开启",
+                "彩歌需要数据下载"
+              ]
             }
           }
         }
@@ -1344,10 +1528,14 @@
           "name": "不调整编队",
           "pipeline_override": {
             "Feat_活动曲编队调整": {
-              "next": ["Flag_活动曲目标编队"]
+              "next": [
+                "Flag_活动曲目标编队"
+              ]
             },
             "Flag_活动曲目标编队": {
-              "expected": [".*"]
+              "expected": [
+                ".*"
+              ]
             }
           }
         },
@@ -1355,10 +1543,14 @@
           "name": "在当前编队使用自动组队",
           "pipeline_override": {
             "Feat_活动曲编队调整": {
-              "next": ["Feat_自动组队"]
+              "next": [
+                "Feat_自动组队"
+              ]
             },
             "Feat_自动组队_End": {
-              "next": "Feat_活动曲编队调整_End"
+              "next": [
+                "Feat_活动曲编队调整_End"
+              ]
             }
           }
         },
@@ -1370,7 +1562,9 @@
           "name": "演唱会组队02",
           "pipeline_override": {
             "Flag_活动曲目标编队": {
-              "expected": ["演唱会组队02"]
+              "expected": [
+                "演唱会组队02"
+              ]
             }
           }
         },
@@ -1378,7 +1572,9 @@
           "name": "演唱会组队03",
           "pipeline_override": {
             "Flag_活动曲目标编队": {
-              "expected": ["演唱会组队03"]
+              "expected": [
+                "演唱会组队03"
+              ]
             }
           }
         },
@@ -1386,7 +1582,9 @@
           "name": "演唱会组队04",
           "pipeline_override": {
             "Flag_活动曲目标编队": {
-              "expected": ["演唱会组队04"]
+              "expected": [
+                "演唱会组队04"
+              ]
             }
           }
         },
@@ -1394,7 +1592,9 @@
           "name": "演唱会组队05",
           "pipeline_override": {
             "Flag_活动曲目标编队": {
-              "expected": ["演唱会组队05"]
+              "expected": [
+                "演唱会组队05"
+              ]
             }
           }
         },
@@ -1402,7 +1602,9 @@
           "name": "演唱会组队06",
           "pipeline_override": {
             "Flag_活动曲目标编队": {
-              "expected": ["演唱会组队06"]
+              "expected": [
+                "演唱会组队06"
+              ]
             }
           }
         },
@@ -1410,7 +1612,9 @@
           "name": "演唱会组队07",
           "pipeline_override": {
             "Flag_活动曲目标编队": {
-              "expected": ["演唱会组队07"]
+              "expected": [
+                "演唱会组队07"
+              ]
             }
           }
         },
@@ -1418,7 +1622,9 @@
           "name": "演唱会组队08",
           "pipeline_override": {
             "Flag_活动曲目标编队": {
-              "expected": ["演唱会组队08"]
+              "expected": [
+                "演唱会组队08"
+              ]
             }
           }
         },
@@ -1426,7 +1632,9 @@
           "name": "演唱会组队09",
           "pipeline_override": {
             "Flag_活动曲目标编队": {
-              "expected": ["演唱会组队09"]
+              "expected": [
+                "演唱会组队09"
+              ]
             }
           }
         },
@@ -1434,7 +1642,9 @@
           "name": "演唱会组队10",
           "pipeline_override": {
             "Flag_活动曲目标编队": {
-              "expected": ["演唱会组队10"]
+              "expected": [
+                "演唱会组队10"
+              ]
             }
           }
         },
@@ -1442,7 +1652,9 @@
           "name": "演唱会组队11",
           "pipeline_override": {
             "Flag_活动曲目标编队": {
-              "expected": ["演唱会组队11"]
+              "expected": [
+                "演唱会组队11"
+              ]
             }
           }
         },
@@ -1450,7 +1662,9 @@
           "name": "演唱会组队12",
           "pipeline_override": {
             "Flag_活动曲目标编队": {
-              "expected": ["演唱会组队12"]
+              "expected": [
+                "演唱会组队12"
+              ]
             }
           }
         }
@@ -2050,19 +2264,28 @@
               "action": "DoNothing"
             },
             "Feat_难度调整": {
-              "next": "Feat_难度调整_巡演ver",
-              "interrupt": []
+              "next": [
+                "Feat_难度调整_巡演ver",
+                "[JumpBack]Back难度调整_in选组",
+                "[JumpBack]难度调整"
+              ]
             },
             "Feat_难度调整_End_巡演ver": {
-              "next": "Feat_Check自动"
+              "next": [
+                "Feat_Check自动"
+              ]
             },
             "Feat_Check自动_End": {
               "doc": "在难度调整时顺带启用了自动，巡演限定",
-              "next": "Feat_难度调整_End"
+              "next": [
+                "Feat_难度调整_End"
+              ]
             },
             "Entry_巡演后领取星光奖励": {
-              "next": [],
-              "interrupt": []
+              "next": [
+                "[JumpBack]ComeToConcert_ByMenu",
+                "[JumpBack]ComeToConcert"
+              ]
             }
           }
         }
@@ -2326,7 +2549,9 @@
           "name": "只打前3首",
           "pipeline_override": {
             "Feat_巡演BP调整": {
-              "next": "终止巡演进程"
+              "next": [
+                "终止巡演进程"
+              ]
             }
           }
         }
@@ -2385,8 +2610,10 @@
           "name": "No",
           "pipeline_override": {
             "Entry_巡演后领取星光奖励": {
-              "next": [],
-              "interrupt": []
+              "next": [
+                "[JumpBack]ComeToConcert_ByMenu",
+                "[JumpBack]ComeToConcert"
+              ]
             }
           }
         }
@@ -2423,7 +2650,9 @@
           "name": "每日工作_最后一个",
           "pipeline_override": {
             "选择偶像工作_每日工作": {
-              "next": "Swipe_最后_1"
+              "next": [
+                "Swipe_最后_1"
+              ]
             }
           }
         },
@@ -2445,7 +2674,9 @@
               ]
             },
             "Click_辅助工作": {
-              "next": "Flag_参加工作成员_next"
+              "next": [
+                "Flag_参加工作成员_next"
+              ]
             }
           }
         },
@@ -2461,7 +2692,10 @@
           "name": "Yes",
           "pipeline_override": {
             "Flag_参加工作成员_next": {
-              "next": "Click_推荐编队"
+              "next": [
+                "Click_推荐编队",
+                "[JumpBack]参加工作成员_连续工作"
+              ]
             }
           }
         },
@@ -2477,14 +2711,21 @@
           "name": "Yes",
           "pipeline_override": {
             "WorkingHouceIcon": {
-              "next": "Start_拜访事务所"
+              "next": [
+                "Start_拜访事务所",
+                "[JumpBack]EH_EntryWorkingHouce"
+              ]
             },
             "拜访_Count5次": {
-              "next": "Flag_WorkingHouce_next"
+              "next": [
+                "Flag_WorkingHouce_next"
+              ]
             },
             "CountTask_RunNode": {
-              "next": "拜访_红心已点",
-              "interrupt": "拜访_点击红心"
+              "next": [
+                "拜访_红心已点",
+                "[JumpBack]拜访_点击红心"
+              ]
             }
           }
         },
@@ -2501,19 +2742,27 @@
           "name": "Yes",
           "pipeline_override": {
             "Zoo_Interaction": {
-              "interrupt": [
-                "收音符",
-                "SKIP",
-                "点击屏幕获取奖励",
-                "EH_EntryWorkingHouce",
-                "Click_正中下端_关闭"
+              "next": [
+                "[JumpBack]收音符",
+                "[JumpBack]SKIP",
+                "[JumpBack]点击屏幕获取奖励",
+                "[JumpBack]EH_EntryWorkingHouce",
+                "[JumpBack]Click_正中下端_关闭"
               ]
             },
             "Zoo_Wait_Dialogue_End": {
-              "next": "Zoo_Interaction"
+              "next": [
+                "Zoo_Interaction",
+                "[JumpBack]SKIP",
+                "[JumpBack]点击屏幕获取奖励",
+                "[JumpBack]EH_EntryWorkingHouce",
+                "[JumpBack]Click_正中下端_关闭"
+              ]
             },
             "Zoo_Wait_Timeout_Bridge": {
-              "next": "Zoo_Interaction"
+              "next": [
+                "Zoo_Interaction"
+              ]
             }
           }
         },
