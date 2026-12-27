@@ -3,8 +3,8 @@
   "url": "https://github.com/fictionalflaw/MMleo",
   "mirrorchyan_rid": "MMleo",
   "mirrorchyan_multiplatform": true,
-  "mfa_min_version": "v1.6.9",
-  "mfa_max_version": "v1.6.9",
+  "mfa_min_version": "v2.16.6",
+  "mfa_max_version": "v2.16.6",
   "controller": [
     {
       "name": "安卓端",

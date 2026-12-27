@@ -1,0 +1,4 @@
+maafw==5.16.1
+loguru
+pillow
+pytz
