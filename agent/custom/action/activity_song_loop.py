@@ -40,6 +40,10 @@ LOOP_COUNT_MAP = {
     5: -2,  # 前往高级设置自定义次数（从高级设置读取）
 }
 
+# 结算兑底链是一串节点：v5.1 起一轮 next 命中一个 [JumpBack] 节点执行完即结束本轮子任务，
+# 不会顺手处理后续弹窗，因此需多轮调用逐个吃掉，直到回到 State4 锚点。
+SETTLE_MAX_ROUNDS = 8
+
 # 是否检测自动选项索引 -> detect_auto 映射表
 DETECT_AUTO_MAP = {
     0: True,   # 开启
@@ -195,8 +199,21 @@ class ActivitySongAutoLoop(CustomAction):
                     "next": ["Feat_从活动主界面回State4", "Flag_活动曲State4确认"] + jump_chain
                 }
             }
-            nodes3 = context.run_task("Feat_演唱会结算", pipeline_override=override).nodes
-            if not self.Check_Completed(nodes3, "Flag_活动曲State4确认"):
+            settled = False
+            for attempt in range(SETTLE_MAX_ROUNDS):
+                if context.tasker.stopping:
+                    break
+                detail3 = context.run_task("Feat_演唱会结算", pipeline_override=override)
+                nodes3 = detail3.nodes if detail3 else []
+                if not nodes3:
+                    logger.warning("结算子任务无返回，中止")
+                    break
+                logger.info(f"结算第 {attempt + 1} 轮完成节点: " + ", ".join(n.name for n in nodes3))
+                if self.Check_Completed(nodes3, "Flag_活动曲State4确认"):
+                    settled = True
+                    break
+
+            if not settled:
                 logger.warning("Failed to return to State 4 (timeout or UI stuck)")
                 return CustomAction.RunResult(success=True)
 

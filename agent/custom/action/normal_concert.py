@@ -18,6 +18,11 @@ LOOP_COUNT_MAP = {
     5: -2,  # 前往高级设置自定义次数（从高级设置读取）
 }
 
+# 结算兜底链是一串节点：MaaFramework v5.1 起，一轮 next 中命中一个 [JumpBack]
+# 节点并执行完 action 后，本轮子任务即结束（不会顺手处理点掉「继续」后弹出的后续界面）。
+# 因此需要多轮调用，逐个吃掉结算/弹窗，直到命中「已回到选歌界面」锚点。
+SETTLE_MAX_ROUNDS = 8
+
 # BP回复选项 -> pipeline_override 映射表
 # 与巡演使用完全相同的逻辑：启用 Feat_BP回复 + 对应分支节点
 BP_RECOVERY_OVERRIDES = {
@@ -344,12 +349,24 @@ class NormalConcertAutoLoop(CustomAction):
                     "expected": ["确定", "确认"]
                 }
             }
-            nodes4 = context.run_task("Feat_演唱会结算", pipeline_override=override).nodes
-            if not self.Check_Completed(nodes4, "Flag_普通演唱会确认") and not self.Check_Completed(nodes4, "Flag_演唱会"):
+            settled = False
+            for attempt in range(SETTLE_MAX_ROUNDS):
+                if context.tasker.stopping:
+                    break
+                detail4 = context.run_task("Feat_演唱会结算", pipeline_override=override)
+                nodes4 = detail4.nodes if detail4 else []
+                if not nodes4:
+                    logger.warning("结算子任务无返回，中止")
+                    break
+                logger.info(f"结算第 {attempt + 1} 轮完成节点: " + ", ".join(n.name for n in nodes4))
+                if self.Check_Completed(nodes4, "Flag_普通演唱会确认") or self.Check_Completed(nodes4, "Flag_演唱会"):
+                    settled = True
+                    break
+
+            if not settled:
                 logger.warning("Failed to return to concert start page (timeout or UI stuck)")
                 if is_infinite_loop:
                     logger.info("Infinite mode: Settlement abnormal, ending task")
-                    return CustomAction.RunResult(success=True)
                 return CustomAction.RunResult(success=True)
 
             logger.info(f"Round {j+1} completed successfully! Back to main screen.")
